@@ -1,0 +1,60 @@
+{  
+  "plant_field": "garden list",         "plant_field_value": "yes",  
+  "default_map_zoom": "17",
+  "configurations":     
+  [
+    {
+        "component": "studies",               "project": "157918",
+        "study_title": "Moth Sheeting",       "study_desc": "Attracting moths and other critters to a lighted sheet at night.  Ideally these should be added to Project PorchLight which tracks three related observation fields.\n\nProject PorchLight:\n10826 - Attractant light(s)\n8139 - Lighting type:\n8144 - Count or estimate of individuals of this same species present.",         
+        "field_id": "10826",                  "obs_fields": "10826,8139,8144",
+        "field_name": "attractant light(s)"
+    },
+    {
+        "component": "studies",               "project": "157918",        "utf8": "&#128038;",
+        "study_title": "Animals",             "study_desc": "List of observations of animals that were observed on plants.  Allows filtering by plant or animal.",         
+        "field_id": "7623",                   "obs_fields": "7623",
+        "field_name": "plant that the organism was found on",
+        "taxa":
+            [
+              { "taxon_name": "insects",     "taxon_id": "47158", "icon": "&#129439;" }, 
+              { "taxon_name": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+              { "taxon_name": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+              { "taxon_name": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+              { "taxon_name": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+              { "taxon_name": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+              { "taxon_name": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+              { "taxon_name": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" }, 
+              { "taxon_name": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+              { "taxon_name": "beetles",     "taxon_id": "47208", "icon": "&#129714;" },
+              { "taxon_name": "bees",        "taxon_id": "47222", "icon": "&#128029;" }
+            ]
+    },
+    {
+        "component": "studies",               "project": "157918",       "utf8": "&#127793;",
+        "study_title": "Propagated By",       "study_desc": "Name of the organization that propagated the initial plant that we re-established the colony from.  Year it was planted and year it first bloomed.",         
+        "field_id": "16769",                  "obs_fields": "16769,8217,21753",
+        "field_name": "Propagated By"
+    },
+    {
+        "component": "studies",               "project": "157918",       
+        "study_title": "Matrix",              "study_desc": "Flora / Fauna interactions matrix.",         
+        "field_id": "7623",                   "obs_fields": "7623,21273,21998",
+        "identify_enabled": "yes",            "show_study_grid": "yes",
+        "field_name": "plant that the organism was found on"
+    }
+  ],
+  "default_sub_icons": 
+  [
+              { "nm": "insects",     "taxon_id": "47158", "icon": "&#129439;" }, 
+              { "nm": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+              { "nm": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+              { "nm": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+              { "nm": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+              { "nm": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+              { "nm": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+              { "nm": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" }, 
+              { "nm": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+              { "nm": "beetles",     "taxon_id": "47208", "icon": "&#129714;" },
+              { "nm": "bees",        "taxon_id": "47222", "icon": "&#128029;" }
+  ]
+}
