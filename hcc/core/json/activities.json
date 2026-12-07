@@ -8,7 +8,7 @@
         "study_title": "Moth Sheeting",       "study_desc": "Attracting moths and other critters to a lighted sheet at night.  Ideally these should be added to Project PorchLight which tracks three related observation fields.\n\nProject PorchLight:\n10826 - Attractant light(s)\n8139 - Lighting type:\n8144 - Count or estimate of individuals of this same species present.",         
         "field_id": "10826",                  "obs_fields": "10826,8139,8144",
         "field_name": "attractant light(s)",  "show_study_grid": "yes",
-        "show_month": "yes",
+        "show_month": "yes",                  "filter_show": "no",
         "sub_icons": 
         [
               { "nm": "noctuoidea",     "taxon_id": "47607",     "icon": "&#129419;" }, 
