@@ -13,7 +13,8 @@
         "component": "studies",               "project": "157918",
         "study_title": "Fireflies at Night",  "study_desc": "Firefly flash pattern photography at night.  \n\nRequires the following obervation fields:\n22372 - Flash Pattern Image\n8139 - Lighting type:\n8144 - Count or estimate of individuals of this same species present.",         
         "field_id": "22372",                  "obs_fields": "22372",
-        "field_name": "flash pattern image",  "show_study_grid": "yes"
+        "field_name": "flash pattern image",  "show_study_grid": "yes",
+        "show_month": "yes"
     },
     {
         "component": "studies",               "project": "157918",        "utf8": "&#128038;",
