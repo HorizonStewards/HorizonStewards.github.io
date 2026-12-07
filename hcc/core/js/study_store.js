@@ -40,6 +40,7 @@ const ATTRIBUTE_FIELDVALUE   = 'fieldvalue';
 const ATTRIBUTE_LIFESTAGE       = 'lifestage';
 const ATTRIBUTE_SEX             = 'sx';
 const ATTRIBUTE_EVIDENCE        = 'evidence';
+const ATTRIBUTE_MONTH           = 'month';
 const ATTRIBUTE_PAGE            = 'page';
 const ATTRIBUTE_PER_PAGE        = 'per_page';
 
@@ -73,6 +74,7 @@ let appState = {
   [ATTRIBUTE_LIFESTAGE]: '',
   [ATTRIBUTE_SEX]: '',
   [ATTRIBUTE_EVIDENCE]: '',
+  [ATTRIBUTE_MONTH]: '',
   [ATTRIBUTE_PAGE]:      '',
   [ATTRIBUTE_PER_PAGE]:  ''
 
@@ -115,6 +117,7 @@ function createNewStateInstance(initialValues = {}) {
     [ATTRIBUTE_LIFESTAGE]: '',
     [ATTRIBUTE_SEX]: '',
     [ATTRIBUTE_EVIDENCE]: '',
+    [ATTRIBUTE_MONTH]: '',
     [ATTRIBUTE_PAGE]:      '',
     [ATTRIBUTE_PER_PAGE]:  ''
   };
@@ -315,6 +318,7 @@ function getActivityFilter(state)  { return (getAttribute(state, ATTRIBUTE_ACTIV
 function getLifeStage(state)       { return (getAttribute(state, ATTRIBUTE_LIFESTAGE)); }
 function getSex(state)             { return (getAttribute(state, ATTRIBUTE_SEX)); }
 function getEvidence(state)        { return (getAttribute(state, ATTRIBUTE_EVIDENCE)); }
+function getMonth(state)           { return (getAttribute(state, ATTRIBUTE_MONTH)); }
 function getPage(state)            { return (getAttribute(state, ATTRIBUTE_PAGE)); }
 function getPerPage(state)         { return (getAttribute(state, ATTRIBUTE_PER_PAGE)); }
 
@@ -360,6 +364,7 @@ function setActivityFilter(state, value)  { return (setAttribute(state, ATTRIBUT
 function setLifeStage(state, value)       { return (setAttribute(state, ATTRIBUTE_LIFESTAGE, value)); }
 function setSex(state, value)             { return (setAttribute(state, ATTRIBUTE_SEX, value)); }
 function setEvidence(state, value)        { return (setAttribute(state, ATTRIBUTE_EVIDENCE, value)); }
+function setMonth(state, value)           { return (setAttribute(state, ATTRIBUTE_MONTH, value)); }
 function setPage(state, value)            { return (setAttribute(state, ATTRIBUTE_PAGE, value)); }
 function setPerPage(state, value)         { return (setAttribute(state, ATTRIBUTE_PER_PAGE, value)); }
 
@@ -984,6 +989,7 @@ function clearForDashParams(state) {
   urlState = setLifeStage(urlState, '');
   urlState = setSex(urlState, '');
   urlState = setEvidence(urlState, '');
+  urlState = setMonth(urlState, '');
   urlState = setStudyTitle(urlState, '');
   urlState = setActivityFilter(urlState, '');
   
