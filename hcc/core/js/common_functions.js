@@ -130,26 +130,6 @@ function initHistoryBlocker() {
             return;
         }
 
-      // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
-/*        if (link.href && link.href.includes('goBackWithFallback')) {
-            event.preventDefault();
-            
-            // Read the cached matrix parameters safely preserved from the dashboard
-            const savedParams = sessionStorage.getItem('active_table_params');
-            
-            let returnUrl = '../admin/dashboard.html';
-            if (savedParams) {
-                returnUrl += savedParams;
-            } else if (link.href.includes("'")) {
-                // Safe string parsing fallback
-                const parts = link.href.split("'");
-                if (parts[1]) returnUrl = parts[1];
-            }
-            
-            window.location.replace(returnUrl);
-            return;
-        }*/
-
         // 2. Clear regular skips for blank anchors/new tabs
         if (link.target === '_blank' || !link.href || link.href.startsWith('#')) return;
 
