@@ -900,19 +900,13 @@ function goBackWithFallback(fallbackUrl) {
 // Create the home link inside the header bar
 // add a fallback in case they entered this page directly thereby bypassing the ui flow.
 // Create the home link inside the header bar
-let cleanParams = new URLSearchParams(window.location.search);
-cleanParams.delete('taxon_id');
-cleanParams.delete('taxon_name');
-cleanParams.delete('ls_taxon_id');
-
-let queryString = cleanParams.toString();
-let basePage = cleanParams.get('user') ? './observer_activity.html' : '../admin/dashboard.html';
-let fallbackUrl = basePage + (queryString ? '?' + queryString : '');
-
 let returnToParam = new URLSearchParams(window.location.search).get('return_to');
 let dashboardUrl = returnToParam ? returnToParam : ('../admin/dashboard.html?params=' + appParams);
-let hLink = faddelemLocal('a', headerBar, { href: `javascript:goBackWithFallback('${dashboardUrl}');`, id: 'home-link' });
-	
+let hLink = faddelemLocal('a', headerBar, {
+    href: returnToParam ? returnToParam : `javascript:goBackWithFallback('${dashboardUrl}');`,
+    id: 'home-link'
+});
+
 // Add the leaf icon
 faddelemLocal('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
 
