@@ -39,7 +39,7 @@ function buildMenu( config ) {
   let navbar = document.createElement('div');    
   navbar.className = 'navbar v2-menu';
  
-  let title = getPlaceMenuName(appState) || config.getSubTitle() || config.title;        
+  let title = getPlaceMenuName(appState); // || config.getSubTitle() || config.title;        
   buildNavTitle( navbar, title );
 
   // build the choose plant link
