@@ -71,7 +71,8 @@ function buildMenu( config ) {
 
           buildNavDD( navbar, 'Maps', links );
       } else {   
-          let url = '../admin/map.html' + setupAPIParams(config) + getMapZoom(config) + '&params=' + getParams(appState);
+          let returnTo = encodeURIComponent(window.location.href);
+          let url = '../admin/map.html' + setupAPIParams(config) + getMapZoom(config) + '&params=' + getParams(appState) + '&return_to=' + returnTo;
           buildNavURL( navbar, url, CONST_MAP );
       }
   }  
