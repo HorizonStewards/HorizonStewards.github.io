@@ -237,8 +237,9 @@
 .image-modal-content-box {
   position: relative;
   display: inline-block;
-  max-width: 90%;
-  max-height: 90%;
+  max-width: calc(100vw - 44px);
+  max-height: 90vh;
+  box-sizing: border-box;
 }
 
 .image-modal-content {
@@ -290,13 +291,14 @@
 }
 
 .user-modal-card {
+  box-sizing: border-box;
   background-color: #1e1e1e;
   color: #f0f0f0;
-  padding: 24px;
+  padding: 20px;
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  width: 100%;
   max-width: 400px;
-  width: 85vw;
   text-align: center;
   cursor: default;
   animation: scaleInImg 0.2s cubic-bezier(0.1, 0.8, 0.2, 1);
@@ -331,6 +333,9 @@
   max-height: 40vh;
   overflow-y: auto;
   white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
   color: #e0e0e0;
 }
+
 
