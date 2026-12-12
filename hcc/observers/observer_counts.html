@@ -173,7 +173,7 @@ function buildPage( xobj, config ) {
          let url = './observer_activity.html'+buildParameterList(urlState);
        
          // Column: Counts
-         buildObservationCounts( brow, rec, url );
+         buildObservationCounts( brow, rec, url, config.blankTargets );
       };
 
       // buttons to go to prev or next page
