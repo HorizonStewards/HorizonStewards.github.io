@@ -76,33 +76,28 @@ function buildMenu( config ) {
       }
   }  
 
-  // Build the Home Link without mutating appState or touching common_functions.js
-  let cleanParams = new URLSearchParams(window.location.search);
-  cleanParams.delete('taxon_id');
-  cleanParams.delete('taxon_name');
-  cleanParams.delete('ls_taxon_id');
-
-  let homeUrl = './observer_activity.html?' + cleanParams.toString();
-  let homeDiv = faddelem('div', navbar, { id: 'home' });
-  let hLink = faddelem('a', homeDiv, { href: homeUrl });
-  faddelem('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
-
-
   // Build the Home Link
-  /*let homeState = clearForSpeciesCountsParams(appState);
+  let homeState = clearForSpeciesCountsParams(appState);
   let homeUrl = './observer_activity.html';
   buildNavHome( navbar, homeUrl, homeState );
   
-  faddelem('p', document.body).appendChild(navbar);*/
+  faddelem('p', document.body).appendChild(navbar);
 
 }
-    
+
 function buildPage( data, config ) {  
    buildMenu( config ); 
 
-   buildGrid(data, setupAPIParams(config), null, p_outlinks );    
-};
+   buildGrid(data, setupAPIParams(config), null, p_outlinks );
 
+   // Restore the correct observer_activity.html link after grid.js overwrites #home-link
+   let homeState = clearForSpeciesCountsParams(appState);
+   let homeLink = document.getElementById('home-link');
+   if (homeLink) {
+       homeLink.href = './observer_activity.html' + buildParameterList(homeState);
+   }
+};
+    
 function setupAPIParams( config ) {
     
     let api_params = '';
