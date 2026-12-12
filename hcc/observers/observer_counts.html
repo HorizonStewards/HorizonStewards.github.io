@@ -158,11 +158,12 @@ function buildPage( xobj, config ) {
          buildObserver( brow, rec );
          let obsCell = brow.lastElementChild;
          obsCell.style.cursor = 'pointer';
-         obsCell.addEventListener('click', (e) => {
+            obsCell.addEventListener('click', (e) => {
             e.preventDefault();
+            e.stopPropagation();
             openUserBioModal(rec.user);
          });
-       
+ 
          // this page uses taxon id/name wrt to flora, the next page, fauna
          // plant id (the selected taxon on this page) is passed to the next to search for in the &field:some+field=value.
          let urlState = appState;
