@@ -115,12 +115,14 @@ function buildPage( xobj, config ) {
       let page_next = ((page_curr<page_max)?page_curr+1:null);
 
       let title_1 = '', title_2 = '', title_3 = '';
+    
+      const inat_logo = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />';
 
       if( getPlantName(appState) ) {
           let tc = capitalizeWords(getPlantName(appState));
           title_3  = faddelem('a', null, { href: './observer_activity.html' + buildParameterList(appState), textContent: tc });
       } else {
-          title_3  = getPlaceMenuName(appState) || config.title;
+          title_3  = getPlaceMenuName(appState) || (inat_logo + config.title);
           //title_3  = faddelem('a', null, { href: './observer_activity.html' + buildParameterList(appState), textContent: tc });
       }
 
