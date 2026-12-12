@@ -285,3 +285,49 @@
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+.user-modal-card {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  max-width: 400px;
+  width: 85vw;
+  text-align: center;
+  cursor: default;
+  animation: scaleInImg 0.2s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.user-modal-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  margin-bottom: 12px;
+}
+
+.user-modal-name {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.user-modal-login {
+  margin: 0 0 14px 0;
+  font-size: 0.9rem;
+  color: #bababa;
+}
+
+.user-modal-bio {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+  max-height: 40vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: #e0e0e0;
+}
+
