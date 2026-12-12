@@ -899,8 +899,23 @@ function goBackWithFallback(fallbackUrl) {
 
 // Create the home link inside the header bar
 // add a fallback in case they entered this page directly thereby bypassing the ui flow.
-let dashboardUrl = '../admin/dashboard.html?params='+appParams; 
-let hLink = faddelemLocal('a', headerBar, { href: `javascript:goBackWithFallback('${dashboardUrl}');`, id: 'home-link' });	
+let fallbackUrl = '';
+if (typeof appState !== 'undefined' && appState) {
+    let homeState = (typeof clearForSpeciesCountsParams === 'function')
+        ? clearForSpeciesCountsParams(Object.assign({}, appState))
+        : appState;
+    let basePage = (typeof getUser === 'function' && getUser(homeState))
+        ? './observer_activity.html'
+        : '../admin/dashboard.html';
+    fallbackUrl = basePage + buildParameterList(homeState);
+} else {
+    fallbackUrl = '../admin/dashboard.html?params=' + (typeof appParams !== 'undefined' ? appParams : '');
+}
+
+let hLink = faddelemLocal('a', headerBar, { href: "javascript:goBackWithFallback('" + fallbackUrl + "');", id: 'home-link' });
+
+//let dashboardUrl = '../admin/dashboard.html?params='+appParams; 
+//let hLink = faddelemLocal('a', headerBar, { href: `javascript:goBackWithFallback('${dashboardUrl}');`, id: 'home-link' });	
 	
 // Add the leaf icon
 faddelemLocal('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
