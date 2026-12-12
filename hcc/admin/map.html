@@ -909,10 +909,9 @@ let queryString = cleanParams.toString();
 let basePage = cleanParams.get('user') ? './observer_activity.html' : '../admin/dashboard.html';
 let fallbackUrl = basePage + (queryString ? '?' + queryString : '');
 
-let hLink = faddelemLocal('a', headerBar, { href: "javascript:goBackWithFallback('" + fallbackUrl + "');", id: 'home-link' });
-
-//let dashboardUrl = '../admin/dashboard.html?params='+appParams; 
-//let hLink = faddelemLocal('a', headerBar, { href: `javascript:goBackWithFallback('${dashboardUrl}');`, id: 'home-link' });	
+let returnToParam = new URLSearchParams(window.location.search).get('return_to');
+let dashboardUrl = returnToParam ? returnToParam : ('../admin/dashboard.html?params=' + appParams);
+let hLink = faddelemLocal('a', headerBar, { href: `javascript:goBackWithFallback('${dashboardUrl}');`, id: 'home-link' });
 	
 // Add the leaf icon
 faddelemLocal('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
