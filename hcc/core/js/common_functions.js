@@ -627,7 +627,7 @@ function buildObserver( brow, rec ) {
 }
 
 // Observers Table Column - Observation Counts
-function buildObservationCounts( brow, rec, url ) {
+function buildObservationCounts( brow, rec, url, blankTargets = null ) {
     let tdName = faddelem('td', brow);
     let a = faddelem('a', tdName, { href: url });
     
