@@ -81,6 +81,80 @@ const CONST_OBSERVATIONS_PER_PAGE           = '100';
 const CONST_SPECIES_COUNTS_PER_PAGE         = '100';
 const CONST_OBSERVATIONS_OBSERVERS_PER_PAGE = '100';
 
+//*************************************************
+// --- GLOBAL HISTORY FIX FOR iNATURALIST EMBED ---
+//*************************************************
+// --- GLOBAL HISTORY FIX FOR iNATURALIST EMBED ---
+function initHistoryBlocker() {
+    
+    // FIX: Only save parameters if the user is explicitly on the dashboard file
+    const isCurrentlyOnDashboard = window.location.pathname.includes('dashboard.html');
+    if (window.self !== window.top && window.location.search && isCurrentlyOnDashboard) {
+        sessionStorage.setItem('active_table_params', window.location.search);
+    }
+
+    // B. Hijack the global navigation routing
+    document.addEventListener('click', function (event) {
+        if (window.self === window.top) return;
+
+        const link = event.target.closest('a');
+        if (!link) return;
+
+        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
+        if (link.href && link.href.includes('goBackWithFallback')) {
+            event.preventDefault();
+            
+            // Read the cached matrix parameters safely preserved from the dashboard
+            const savedParams = sessionStorage.getItem('active_table_params');
+            
+            let returnUrl = '../admin/dashboard.html';
+            if (savedParams) {
+                returnUrl += savedParams;
+            } else if (link.href.includes("'")) {
+                // Safe string parsing fallback
+                const parts = link.href.split("'");
+                if (parts[1]) returnUrl = parts[1];
+            }
+            
+            window.location.replace(returnUrl);
+            return;
+        }
+
+        // 2. Clear regular skips for blank anchors/new tabs
+        if (link.target === '_blank' || !link.href || link.href.startsWith('#')) return;
+
+        // 3. Keep standard table cell matrix filtering link-pushes clean
+        event.preventDefault();
+        window.location.replace(link.href);
+    });
+
+    // C. Intercept Search Boxes & Filter Forms
+    document.addEventListener('submit', function (event) {
+        if (window.self === window.top) return;
+
+        const form = event.target.closest('form');
+        if (!form || form.method.toLowerCase() === 'post') return;
+
+        event.preventDefault();
+        
+        const formData = new URLSearchParams(new FormData(form)).toString();
+        const actionUrl = form.action || window.location.pathname;
+        const finalUrl = `${actionUrl}?${formData}`;
+
+        window.location.replace(finalUrl);
+    });
+}
+
+// Automatically runs itself safely based on page load state
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHistoryBlocker);
+} else {
+    initHistoryBlocker();
+}
+//**********************************
+// --- END OF GLOBAL HISTORY FIX ---
+//**********************************
+
 function fcomnum(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',') }; 
 
 function furl(url, txt = url, config = null) {
@@ -627,15 +701,10 @@ function buildObserver( brow, rec ) {
 }
 
 // Observers Table Column - Observation Counts
-function buildObservationCounts( brow, rec, url, blankTargets = 'no' ) {
+function buildObservationCounts( brow, rec, url ) {
     let tdName = faddelem('td', brow);
     let a = faddelem('a', tdName, { href: url });
 
-    if (blankTargets === 'yes') {
-       a.target = '_blank';
-       a.rel = 'noopener noreferrer';
-    }
-  
     // Observation Count 
     faddelem('span', a, { textContent: rec.observation_count });    
 }
