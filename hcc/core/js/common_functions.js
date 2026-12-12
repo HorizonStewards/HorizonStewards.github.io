@@ -83,11 +83,15 @@ const CONST_OBSERVATIONS_OBSERVERS_PER_PAGE = '100';
 
 function fcomnum(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',') }; 
 
-function furl(url, txt = url) {
+function furl(url, txt = url, config = null) {
     const a = document.createElement('a');
     const safeUrl = (url.trim().toLowerCase().startsWith('javascript:')) ? '#' : url;
     a.href = safeUrl;
     a.textContent = txt; 
+    if( config && config.blankTargets === 'yes' ) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    }
     return a;
 }
 
