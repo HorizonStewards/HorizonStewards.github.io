@@ -902,7 +902,7 @@ function goBackWithFallback(fallbackUrl) {
 let fallbackUrl = '';
 if (typeof appState !== 'undefined' && appState) {
     let homeState = (typeof clearForSpeciesCountsParams === 'function')
-        ? clearForSpeciesCountsParams(Object.assign({}, appState))
+        ? clearForSpeciesCountsParams(appState)
         : appState;
     let basePage = (typeof getUser === 'function' && getUser(homeState))
         ? './observer_activity.html'
