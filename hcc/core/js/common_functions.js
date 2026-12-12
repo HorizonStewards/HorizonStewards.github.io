@@ -101,24 +101,22 @@ function initHistoryBlocker() {
         const link = event.target.closest('a');
         if (!link) return;
 
-        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
-        if (link.href && link.href.includes('goBackWithFallback')) {
-            event.preventDefault();
-            
-            let returnUrl = '';
-            // Extract whatever URL argument was passed inside goBackWithFallback(...)
-            const match = decodeURIComponent(link.href).match(/goBackWithFallback\(\s*['"]([^'"]+)['"]/);
-            if (match && match[1]) {
-                returnUrl = match[1];
-            } else {
-                const savedParams = sessionStorage.getItem('active_table_params');
-                returnUrl = '../admin/dashboard.html' + (savedParams || '');
-            }
-            
-            window.location.replace(returnUrl);
-            return;
-        }
-/*        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
+// 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
+if (link.href && link.href.includes('goBackWithFallback')) {
+event.preventDefault();
+let returnUrl = '';
+const decodedHref = decodeURIComponent(link.href);
+const match = decodedHref.match(/goBackWithFallback(\s*'"['"]/);
+if (match && match[1]) {
+returnUrl = match[1];
+} else {
+const savedParams = sessionStorage.getItem('active_table_params');
+returnUrl = '../admin/dashboard.html' + (savedParams || '');
+}
+window.location.replace(returnUrl);
+return;
+}
+      /*        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
         if (link.href && link.href.includes('goBackWithFallback')) {
             event.preventDefault();
             
