@@ -101,31 +101,7 @@ function initHistoryBlocker() {
         const link = event.target.closest('a');
         if (!link) return;
 
-// 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
-if (link.href && link.href.includes('goBackWithFallback')) {
-event.preventDefault();
-let returnUrl = '';
-const decoded = decodeURIComponent(link.href);
-const openParen = decoded.indexOf('(');
-const closeParen = decoded.lastIndexOf(')');
-if (openParen !== -1 && closeParen > openParen) {
-// Grab what is inside the parentheses and strip quotes/spaces
-let inner = decoded.slice(openParen + 1, closeParen).trim();
-if ((inner.startsWith("'") && inner.endsWith("'")) || (inner.startsWith('"') && inner.endsWith('"'))) {
-inner = inner.slice(1, -1);
-}
-if (inner && !inner.includes(')')) {
-returnUrl = inner;
-}
-}
-if (!returnUrl) {
-const savedParams = sessionStorage.getItem('active_table_params');
-returnUrl = '../admin/dashboard.html' + (savedParams && savedParams.startsWith('?') ? savedParams : '');
-}
-window.location.replace(returnUrl);
-return;
-}
-      /*        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
+        // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
         if (link.href && link.href.includes('goBackWithFallback')) {
             event.preventDefault();
             
@@ -143,7 +119,7 @@ return;
             
             window.location.replace(returnUrl);
             return;
-        */
+        }
 
         // 2. Clear regular skips for blank anchors/new tabs
         if (link.target === '_blank' || !link.href || link.href.startsWith('#')) return;
