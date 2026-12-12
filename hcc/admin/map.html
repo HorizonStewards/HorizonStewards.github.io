@@ -899,18 +899,15 @@ function goBackWithFallback(fallbackUrl) {
 
 // Create the home link inside the header bar
 // add a fallback in case they entered this page directly thereby bypassing the ui flow.
-let fallbackUrl = '';
-if (typeof appState !== 'undefined' && appState) {
-    let homeState = (typeof clearForSpeciesCountsParams === 'function')
-        ? clearForSpeciesCountsParams(appState)
-        : appState;
-    let basePage = (typeof getUser === 'function' && getUser(homeState))
-        ? './observer_activity.html'
-        : '../admin/dashboard.html';
-    fallbackUrl = basePage + buildParameterList(homeState);
-} else {
-    fallbackUrl = '../admin/dashboard.html?params=' + (typeof appParams !== 'undefined' ? appParams : '');
-}
+// Create the home link inside the header bar
+let cleanParams = new URLSearchParams(window.location.search);
+cleanParams.delete('taxon_id');
+cleanParams.delete('taxon_name');
+cleanParams.delete('ls_taxon_id');
+
+let queryString = cleanParams.toString();
+let basePage = cleanParams.get('user') ? './observer_activity.html' : '../admin/dashboard.html';
+let fallbackUrl = basePage + (queryString ? '?' + queryString : '');
 
 let hLink = faddelemLocal('a', headerBar, { href: "javascript:goBackWithFallback('" + fallbackUrl + "');", id: 'home-link' });
 
