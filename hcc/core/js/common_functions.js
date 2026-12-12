@@ -95,11 +95,12 @@ function initHistoryBlocker() {
 
     // B. Hijack the global navigation routing
     document.addEventListener('click', function (event) {
+        if (event.defaultPrevented) return;
         if (window.self === window.top) return;
-
+      
         const link = event.target.closest('a');
         if (!link) return;
-
+      
         // 1. UNIQUE FIX FOR YOUR CUSTOM BACK BUTTON
         if (link.href && link.href.includes('goBackWithFallback')) {
             event.preventDefault();
