@@ -96,7 +96,7 @@ class ConfigurationItem {
         this.identifyEnabled = configData.identify_enabled ?? null;
         this.filterShow      = configData.filter_show ?? 'yes';
         this.showMonth       = configData.show_month ?? 'no';
-        this.blankTargets    = (configData.blank_targets === 'yes') ?? false; 
+        this.blankTargets    = configData.blank_targets ?? 'no';
 
         this.obsFields = configData.obs_fields ?? configData.field_id ?? null;
         
