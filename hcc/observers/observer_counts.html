@@ -56,6 +56,49 @@ function buildMenu( config ) {
   faddelem('p', document.body).appendChild(navbar);
 
 }
+
+async function openUserBioModal(user) {
+  // Remove any existing modal
+  const existing = document.querySelector('.image-modal-backdrop');
+  if (existing) existing.remove();
+
+  // Create backdrop & box using your existing CSS classes
+  const backdrop = faddelem('div', document.body, { className: 'image-modal-backdrop' });
+  const box = faddelem('div', backdrop, { className: 'image-modal-content-box' });
+  const closeBtn = faddelem('button', box, { className: 'image-modal-close', innerHTML: '&times;' });
+  const card = faddelem('div', box, { className: 'user-modal-card' });
+
+  // Use higher-res icon_url if available, fallback to icon or default avatar
+  const imgSrc = user.icon_url || user.icon || '../core/assets/plant-icon-192.png';
+  faddelem('img', card, { className: 'user-modal-avatar', src: imgSrc, alt: user.login });
+
+  faddelem('h3', card, { className: 'user-modal-name', textContent: user.name || user.login });
+  faddelem('div', card, { className: 'user-modal-login', textContent: '@' + user.login });
+
+  const bioEl = faddelem('p', card, {
+    className: 'user-modal-bio',
+    textContent: user.description || 'Loading bio...'
+  });
+
+  // Close handlers (clicking close button, backdrop, or pressing Escape)
+  const closeModal = () => backdrop.remove();
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  // Fetch full user profile if description wasn't included in the observers response
+  if (!user.description && user.id) {
+    try {
+      const res = await fetch('https://inaturalist.org' + user.id);
+      const data = await res.json();
+      const fullUser = data.results && data.results[0];
+      bioEl.textContent = (fullUser && fullUser.description) ? fullUser.description : 'No bio provided.';
+    } catch (err) {
+      bioEl.textContent = 'Unable to load bio.';
+    }
+  }
+}
  
 function buildPage( xobj, config ) {
    let results = xobj.results;
@@ -111,7 +154,13 @@ function buildPage( xobj, config ) {
 
          // Column: Observer
          buildObserver( brow, rec );
-
+         let obsCell = brow.lastElementChild;
+         obsCell.style.cursor = 'pointer';
+         obsCell.addEventListener('click', (e) => {
+            e.preventDefault();
+            openUserBioModal(rec.user);
+         });
+       
          // this page uses taxon id/name wrt to flora, the next page, fauna
          // plant id (the selected taxon on this page) is passed to the next to search for in the &field:some+field=value.
          let urlState = appState;
