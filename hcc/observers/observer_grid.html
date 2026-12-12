@@ -78,7 +78,7 @@ function buildMenu( config ) {
 
   // Build the Home Link
   let homeState = clearForSpeciesCountsParams(appState);
-  let homeUrl = './species_counts.html';
+  let homeUrl = './observer_activity.html';
   buildNavHome( navbar, homeUrl, homeState );
   
   faddelem('p', document.body).appendChild(navbar);
@@ -95,7 +95,7 @@ function setupAPIParams( config ) {
     
     let api_params = '';
 
-    api_params += '?project_id='+config.project;
+    api_params += '?project_id='+config.insectProject;
 
     if( getTaxonId(appState) ) {
         api_params += getTaxonIdParam(appState, '&taxon_id='); 
@@ -103,24 +103,13 @@ function setupAPIParams( config ) {
         if( config.defaultTaxonId ) { api_params += '&taxon_id=' + config.defaultTaxonId; }
     }
 
-    // default these to what's in the config even though the state sometimes
-    // holds the same attributes for other components.
-    if( config.userId          ) { api_params += '&user_id='  + config.userId; }
-    if( config.defaultPlaceId  ) { api_params += '&place_id=' + config.defaultPlaceId; } 
-
-    if( getFilter(appState) ) {
-        api_params += getFilter(appState);
-    } else {
-        if( config.countsAPIParams ) { api_params += config.countsAPIParams; }
-    }
-
-    if( config.fieldName ) {
-        api_params += '&field:'+config.fieldName+'='+(config.fieldValue||'');  // should change to generic filter?
-    }
-
-    if( config.obsAPIParams ) {
-        api_params += config.obsAPIParams;
-    }
+    // possibly the place_id will need to come from the session eventually...
+    // if there's a garden with multiple places.
+    if( config.defaultPlace    ) { api_params += '&place_id=' + config.defaultPlace; }  
+    if( getUser(appState)               ) { api_params += '&user_id='  + getUser(appState); }  
+    if( config.faunaAPIParams  ) { api_params += config.faunaAPIParams; }
+  
+    api_params += '&field:'+config.fieldName+'=' + getPlantId(appState);
 
     return api_params;
 }
@@ -148,12 +137,7 @@ async function gatherResources() {
     }
 }
 
-let message = '';
-if( getComponent(appState) === COMPONENT_SPECIES ) {
-    validateSpecies(appState);
-} else {
-    validateAnimals(appState);
-}
+let message = validateObservers(appState);
  
 if( message ) {
     faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + message + '</span>')}); 
