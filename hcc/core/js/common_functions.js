@@ -627,10 +627,15 @@ function buildObserver( brow, rec ) {
 }
 
 // Observers Table Column - Observation Counts
-function buildObservationCounts( brow, rec, url, blankTargets = false ) {
+function buildObservationCounts( brow, rec, url, blankTargets = 'no' ) {
     let tdName = faddelem('td', brow);
     let a = faddelem('a', tdName, { href: url });
-    
+
+    if (blankTargets === 'yes') {
+       a.target = '_blank';
+       a.rel = 'noopener noreferrer';
+    }
+  
     // Observation Count 
     faddelem('span', a, { textContent: rec.observation_count });    
 }
