@@ -4,15 +4,15 @@
 <head> 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
 <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0" />
-<meta name="apple-mobile-web-app-title" content="Garden Observers" />
-<meta name="description" content="Garden Observers" />
+<meta name="apple-mobile-web-app-title" content="Plant Monitors" />
+<meta name="description" content="Plant Monitors" />
 <link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
 <link rel="icon"    type="image/png"         href="../core/assets/plant-icon-96.png" sizes="96x96" />
 <link rel="icon"    type="image/svg+xml"     href="../core/assets/plant-icon-96.svg" />
 <link rel="shortcut icon"                    href="../core/assets/plant-club.ico" />
 <link rel="manifest"                         href="../core/assets/plant_club.webmanifest" />
 <link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
-<title>Garden Observers</title>
+<title>Plant Monitors</title>
 </head>
 
 <body>
@@ -27,7 +27,7 @@ let p_hide_dash    = winurlparams.get('hide_dash') || 'no';
 
 const CONST_WITHOUT_TAXON_PLANTAE = '47126';
 const CONST_CACHE_KEY_SUFFIX      = 'gardeners';
-const CONST_OBSERVERS             = 'observers:';
+const CONST_OBSERVERS             = 'monitors:';
 
 appState       = buildStateFromParams(winurlparams);
     
@@ -137,7 +137,7 @@ function buildPage( xobj, config ) {
       let labels = [
          {innerText:'#'},
          {innerText:'Icon '},
-         {innerText:'Observer' },
+         {innerText:'Monitors' },
          {innerText:'Observations'  },
       ];
       faddelems('th',hrow,labels);
