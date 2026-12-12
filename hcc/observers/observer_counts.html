@@ -75,7 +75,7 @@ async function openUserBioModal(user) {
   faddelem('h3', card, { className: 'user-modal-name', textContent: user.name || user.login });
   faddelem('div', card, { className: 'user-modal-login', textContent: '@' + user.login });
 
-  const bioEl = faddelem('p', card, {
+  const bioEl = faddelem('div', card, {
     className: 'user-modal-bio',
     textContent: user.description || 'Loading bio...'
   });
