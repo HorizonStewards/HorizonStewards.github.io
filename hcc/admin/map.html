@@ -912,6 +912,9 @@ faddelemLocal('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
 
 // Add to the top of the page
 document.body.prepend(headerBar);
+
+// remove the params so only api params are passed to api...
+winurlparams.delete('params');
 	
 function fdate(str) {
    str = str.replace(/t/i,' '); //replaces T (case insensitive) with a space
