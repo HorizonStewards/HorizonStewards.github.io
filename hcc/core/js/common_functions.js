@@ -105,13 +105,22 @@ function initHistoryBlocker() {
 if (link.href && link.href.includes('goBackWithFallback')) {
 event.preventDefault();
 let returnUrl = '';
-const decodedHref = decodeURIComponent(link.href);
-const match = decodedHref.match(/goBackWithFallback(\s*'"['"]/);
-if (match && match[1]) {
-returnUrl = match[1];
-} else {
+const decoded = decodeURIComponent(link.href);
+const openParen = decoded.indexOf('(');
+const closeParen = decoded.lastIndexOf(')');
+if (openParen !== -1 && closeParen > openParen) {
+// Grab what is inside the parentheses and strip quotes/spaces
+let inner = decoded.slice(openParen + 1, closeParen).trim();
+if ((inner.startsWith("'") && inner.endsWith("'")) || (inner.startsWith('"') && inner.endsWith('"'))) {
+inner = inner.slice(1, -1);
+}
+if (inner && !inner.includes(')')) {
+returnUrl = inner;
+}
+}
+if (!returnUrl) {
 const savedParams = sessionStorage.getItem('active_table_params');
-returnUrl = '../admin/dashboard.html' + (savedParams || '');
+returnUrl = '../admin/dashboard.html' + (savedParams && savedParams.startsWith('?') ? savedParams : '');
 }
 window.location.replace(returnUrl);
 return;
