@@ -55,6 +55,9 @@ function buildMenu( config ) {
   let navbar = document.createElement('div');    
   navbar.className = 'navbar v2-menu';
 
+  // needed for map home icon nav
+  let returnTo = encodeURIComponent(window.location.href);
+   
   // if all observations was selected... show the time series
   // if a taxon is in focus, just show the regular map
   // if life stages (ls) option was chosen for map type was set in the config and 
@@ -71,7 +74,6 @@ function buildMenu( config ) {
 
           buildNavDD( navbar, 'Maps', links );
       } else {   
-          let returnTo = encodeURIComponent(window.location.href);
           let url = '../admin/map.html' + setupAPIParams(config) + getMapZoom(config) + '&params=' + getParams(appState) + '&return_to=' + returnTo;
           buildNavURL( navbar, url, CONST_MAP );
       }
