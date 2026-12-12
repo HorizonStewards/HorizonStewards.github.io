@@ -855,8 +855,9 @@ var showexpectednearby = winurlparams.get('showexpectednearby') || 'false';
 var showplace = winurlparams.get('showplace') || 'false';
 var view = winurlparams.get('view') || 'default';
 var compexclparam = winurlparams.get('compare_exclude_param');
-var thresholded = winurlparams.get('thresholded') || 'true'; // even though the default in the API is false, set the default to true, since we're going to usually want to see Expected Nearby rather than Unthresholded
-var appParams = winurlparams.get('params') || '';	
+var thresholded   = winurlparams.get('thresholded') || 'true'; // even though the default in the API is false, set the default to true, since we're going to usually want to see Expected Nearby rather than Unthresholded
+var returnToParam = winurlparams.get('return_to') || '';
+var appParams     = winurlparams.get('params') || '';	
 
 winurlparams.delete('centerlat');
 winurlparams.delete('centerlng');
@@ -868,6 +869,8 @@ winurlparams.delete('showplace');
 winurlparams.delete('view');
 winurlparams.delete('compare_exclude_param');
 winurlparams.delete('thresholded');
+winurlparams.delete('params');
+winurlparams.delete('return_to');
 
 let compareurlparams = new URLSearchParams(winurlparams);
 if (compexclparam) { for (p of compexclparam.split(',')) { compareurlparams.delete(p); }; };
@@ -900,7 +903,6 @@ function goBackWithFallback(fallbackUrl) {
 // Create the home link inside the header bar
 // add a fallback in case they entered this page directly thereby bypassing the ui flow.
 // Create the home link inside the header bar
-let returnToParam = new URLSearchParams(window.location.search).get('return_to');
 let dashboardUrl = returnToParam ? returnToParam : ('../admin/dashboard.html?params=' + appParams);
 let hLink = faddelemLocal('a', headerBar, {
     href: returnToParam ? returnToParam : `javascript:goBackWithFallback('${dashboardUrl}');`,
@@ -912,9 +914,6 @@ faddelemLocal('span', hLink, { innerHTML: CONST_LEAF_UTF8 });
 
 // Add to the top of the page
 document.body.prepend(headerBar);
-
-// remove the params so only api params are passed to api...
-winurlparams.delete('params');
 	
 function fdate(str) {
    str = str.replace(/t/i,' '); //replaces T (case insensitive) with a space
