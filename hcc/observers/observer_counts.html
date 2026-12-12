@@ -90,7 +90,7 @@ async function openUserBioModal(user) {
   // Fetch full user profile if description wasn't included in the observers response
   if (!user.description && user.id) {
     try {
-      const res = await fetch('api.inaturalist.org/v1/users/' + user.id);
+      const res = await fetch('https://api.inaturalist.org/v1/users/' + user.id);
       const data = await res.json();
       const fullUser = data.results && data.results[0];
       bioEl.textContent = (fullUser && fullUser.description) ? fullUser.description : 'No bio provided.';
