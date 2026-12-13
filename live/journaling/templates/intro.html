@@ -61,7 +61,7 @@ function buildPage( config ) {
 }
 
 async function gatherResources() {
-  let json_path = json_root + getParams(appState);
+  let json_path = '../../core/json/' + getParams(appState);
  
   try {
       // get the configurations
