@@ -1,6 +1,6 @@
 {
-  "name": "Horizon Gardens",
-  "short_name": "Horizon Gardens",
+  "name": "iNat Monitoring",
+  "short_name": "iNat Monitoring",
   "icons": [
     { "src": "/hcc/assets/plant-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "/hcc/assets/plant-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
