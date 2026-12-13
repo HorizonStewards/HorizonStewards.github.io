@@ -74,9 +74,18 @@ function buildRow( component, icon, name, desc, tbody, url ) {
 function buildPage( configManager ) {
 
       buildMenu( configManager );
+
+      const inat_logo = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />';
+
+      let title = '';
+      if( configManager.configurations[0].title.startsWith('iNat') ) { 
+          title = inat_logo + configManager.configurations[0].title;
+      } else {
+          title = configManager.configurations[0].title;
+      }
  
       // Generate the header element
-      renderHeader(CONST_COMPONENTS, configManager.configurations.length, '20', '1', '1', '', '', configManager.configurations[0].title);
+      renderHeader(CONST_COMPONENTS, configManager.configurations.length, '20', '1', '1', '', '', title);
 
       let labels = [];
 
