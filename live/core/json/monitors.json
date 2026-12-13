@@ -1,7 +1,7 @@
 {   
   "plant_field": "garden list",         "plant_field_value": "yes",  
   "map_center": "&centerlat=39.133784221824364&centerlng=-84.352573347849", 
-  "default_map_zoom": "17",
+  "default_map_zoom": "16",
   "configurations":     
   [
     { 
