@@ -125,7 +125,7 @@ function initLeafletMap() {
         };
 
         // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
-        L.control.layers(speciesBaseLayers, null, { collapsed: false }).addTo(map);
+        L.control.layers(speciesBaseLayers, null, { collapsed: true }).addTo(map);
     };
 }
 
