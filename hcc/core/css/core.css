@@ -347,3 +347,15 @@
   word-break: break-word;
   color: #e0e0e0;
 }
+
+    #map {
+        max-width: 700px;
+        width: calc(100% - 16px);    /* Match the header bar width exactly */
+        top: 60px;                   /* Header(44) + Margin(10) + Gap(6) */
+        left: 8px;
+        height: calc(100vh - 70px); 
+        position: absolute;
+        z-index: 1;
+        border-radius: 5px; 
+    }
+
