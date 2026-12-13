@@ -65,8 +65,7 @@ function buildMenu(config) {
     }
 
     // Build the Home Link
-    let homeUrl = '../admin/dashboard.html';
-    buildNavHome( navbar, homeUrl, appState );
+    buildNavHome( navbar, p_return_to, appState );
 
     // Append the DOM nodes to the body
     faddelem('p', document.body).appendChild(navbar);
