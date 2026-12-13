@@ -3,9 +3,9 @@
     
 <head> 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />       
-<meta name="apple-mobile-web-app-title" content="Garden List" /> 
+<meta name="apple-mobile-web-app-title" content="Monitoring List" /> 
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />  
-<meta name="description" content="Garden Viewer" />
+<meta name="description" content="Monitoring List" />
 <link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
 <link rel="icon"    type="image/png"         href="../core/assets/plant-icon-96.png" sizes="96x96" />
 <link rel="icon"    type="image/svg+xml"     href="../core/assets/plant-icon-96.svg" />
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable"    content="no">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
-<title>Garden List</title>
+<title>Monitoring List</title>
 </head>
 
 <body>
@@ -176,68 +176,14 @@ function setupAPIParams( plantConfig ) {
    let api_params = '';
  
    api_params += '?project_id='+plantConfig.project;
-   api_params += '&iconic_taxa=plantae';
 
-   if( plantConfig.plantIds )          { api_params += '&id='       + plantConfig.plantIds;  }
-   if( plantConfig.plantListUserId )   { api_params += '&user_id='  + plantConfig.plantListUserId; }
-   if( plantConfig.tagName )           { api_params += '&tag='      + plantConfig.tagName; }
-
-   if( getFieldName(appState) ) {
-       // if the field in the drop-down matches the plantField only set the value
-       if( getFieldName(appState).toString() === plantConfig.plantField.toString() ) {
-           if( plantConfig.plantField )            { api_params += '&field:'    + plantConfig.plantField;  } 
-           if( getFieldValue(appState) ) {
-               api_params += '=' + getFieldValue(appState);
-           } else {
-               if( plantConfig.plantFieldValue )   { api_params += '='          + plantConfig.plantFieldValue; }
-           }
-       } else {
-           if( plantConfig.plantField )        { api_params += '&field:'    + plantConfig.plantField;  } 
-           if( plantConfig.plantFieldValue )   { api_params += '='          + plantConfig.plantFieldValue; }
-          
-           api_params += '&field:' + getFieldName(appState);
-           if( getFieldValue(appState) ) {
-               api_params += '=' + getFieldValue(appState);
-           }
-       }          
-   } else {
-       if( plantConfig.plantField )        { api_params += '&field:'    + plantConfig.plantField;  } 
-       if( plantConfig.plantFieldValue )   { api_params += '='          + plantConfig.plantFieldValue; }
-   }
-
-   // if a place_id was chosen from the place drop-down, use that place_id...
-   if( getPlaceMenuId(appState) ) {
-       api_params += '&place_id=' + getPlaceMenuId(appState);
-   } else if( plantConfig.defaultPlace ) {
-       if( !plantConfig.plantIds ) {   // don't add place if there are plant_id's since we have the actual taxon id for each plant and don't need to further filter by place.
-           api_params += '&place_id=' + plantConfig.defaultPlace;
-       }
-   }
-
-   // if a taxon_id was chosen in the plant drop-down, use that taxon_id.  if not, 
-   // use the taxon_id(s) from the config when present.
-   if( getPlantMenuId(appState) ) {
-       api_params += '&taxon_id='+getPlantMenuId(appState);
-   } else {
-       if( plantConfig.taxonIds ) { 
-           api_params += '&taxon_id=' + plantConfig.taxonIds; 
-       }
-   }
-
-   if( plantConfig.obsAPIParams ) { api_params += plantConfig.obsAPIParams; }
-   api_params += getPageParam(appState, '&page=');
-
-   if( plantConfig.usePlantProjectImages && plantConfig.usePlantProjectImages === 'yes' ) {
-       api_params += '&per_page='+CONST_OBSERVATIONS_PER_PAGE;
-   } else {
-       api_params += '&per_page='+CONST_SPECIES_COUNTS_PER_PAGE;
-   }
+   if( plantConfig.plantIds )          { api_params += '&taxon_id='       + plantConfig.plantIds;  }
  
    return api_params;
 }
    
 async function gatherResources() {
-  let api_base  = 'https://api.inaturalist.org/v1/observations/species_counts';
+  let api_base  = 'https://api.inaturalist.org/v2/observations/species_counts';
   let json_path = json_root + getParams(appState);
  
   try {
@@ -245,13 +191,9 @@ async function gatherResources() {
       // Await the result of getObservations() and store the actual data
       const plantConfig  = await asyncGetConfiguration( json_path, getComponent(appState), getStudyTitle(appState) );
 
-      if( plantConfig.usePlantProjectImages && plantConfig.usePlantProjectImages === 'yes' ) {
-          api_base = 'https://api.inaturalist.org/v1/observations';
-      }
-     
       console.log('full config title: ' + plantConfig.getFullTitle());
       const api_params    = setupAPIParams( plantConfig );
-      const api_url       = api_base+api_params;
+      const api_url       = api_base + api_params  + '&fields=(count:!t,taxon:(id:!t,name:!t,preferred_common_name:!t,rank:!t,iconic_taxon_name:!t,default_photo:(square_url:!t,medium_url:!t)))';
       console.log('api url: ' + api_url);
       const obs_data      = await apiFetch( api_url ); 
      
