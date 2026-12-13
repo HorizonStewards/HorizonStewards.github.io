@@ -718,3 +718,67 @@ function buildObservationCounts( brow, rec, url ) {
     // Observation Count 
     faddelem('span', a, { textContent: rec.observation_count });    
 }
+
+function initAppWithSplash(winurlparams, startCallback) {
+    // Never show a splash screen if opened directly in a full browser tab
+    if (window.self === window.top) {
+        startCallback();
+        return;
+    }
+
+    // Skip splash screen when navigating between pages inside an already-active iframe
+    if (document.referrer && document.referrer.startsWith(window.location.origin)) {
+        startCallback();
+        return;
+    }    
+  
+    let showSplash = false;
+
+    if (winurlparams.get('splash') === 'yes') {
+        showSplash = true;
+    } else {
+        try {
+            const now = Date.now();
+            const windowMs = 15000; // 15-second burst window across all entry points
+            const lastAutoLoad = parseInt(localStorage.getItem('inat_widget_last_autoload') || '0', 10);
+
+            if (now - lastAutoLoad < windowMs) {
+                showSplash = true; // Embed #2+ across any entry point gets the Launch button
+            } else {
+                localStorage.setItem('inat_widget_last_autoload', now.toString());
+            }
+        } catch (e) {
+            // Fallback if third-party storage is blocked inside a strict sandboxed iframe
+            showSplash = (winurlparams.get('splash') !== 'no');
+        }
+    }
+
+    if (!showSplash) {
+        startCallback();
+        return;
+    }
+
+    // Render lightweight Launch card
+    const container = faddelem('div', document.body, {
+        id: 'splash-container',
+        style: 'max-width: 700px; margin: 12px auto; padding: 24px 16px; text-align: center; border: 1px solid #d0d7de; border-radius: 6px; background-color: #f8f9fa; box-sizing: border-box;'
+    });
+
+    const titleText = getPlantName(appState) || getTaxonName(appState) || getStudyTitle(appState) || 'iNaturalist Activity';
+    faddelem('p', container, {
+        textContent: titleText,
+        style: 'font-weight: bold; margin: 0 0 12px 0; max-width: 100%;'
+    });
+
+    const launchBtn = faddelem('button', container, {
+        textContent: 'Launch',
+        className: 'button',
+        style: 'cursor: pointer; padding: 8px 18px; font-size: 15px;'
+    });
+
+    launchBtn.addEventListener('click', function() {
+        container.remove();
+        startCallback();
+    });
+}
+
