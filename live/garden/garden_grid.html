@@ -179,7 +179,7 @@ let message = validateGarden(appState);
 if( message ) {
     faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + message + '</span>')}); 
 } else {
-    gatherResources(); 
+    initAppWithSplash(winurlparams, gatherResources);
 }
    
 </script>
