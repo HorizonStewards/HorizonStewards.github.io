@@ -39,6 +39,11 @@
   }
 }
 
+html, body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+}
+
 .inat-badge {
   display: inline-block;
   width: 1.5em;
