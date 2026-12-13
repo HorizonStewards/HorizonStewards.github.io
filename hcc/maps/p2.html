@@ -16,16 +16,26 @@
 <link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
 <title>Monitoring Map</title>
 <style>
-    .navbar {
+    body {
+        margin: 8px;
+    }
+    body > p {
+        margin: 0;
+        padding: 0;
+        width: 100%;
         max-width: 700px;
-        box-sizing: border-box;
+    }
+    .navbar {
         position: relative;
         z-index: 2000;
+        width: 100%;
+        max-width: 700px;
+        box-sizing: border-box;
     }
     #map {
         max-width: 700px;
         width: calc(100% - 16px);    /* Match the header bar width exactly */
-        top: 60px;                  /* Header(44) + Margin(10) + Gap(6) */
+        top: 60px;                   /* Header(44) + Margin(10) + Gap(6) */
         left: 8px;
         height: calc(100vh - 70px); 
         position: absolute;
