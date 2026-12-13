@@ -758,26 +758,26 @@ function initAppWithSplash(winurlparams, startCallback) {
         return;
     }
 
-    // Render lightweight Launch card
+    // Render lightweight dark-mode Launch card
     const container = faddelem('div', document.body, {
         id: 'splash-container',
-        style: 'max-width: 700px; margin: 12px auto; padding: 24px 16px; text-align: center; border: 1px solid #d0d7de; border-radius: 6px; background-color: #f8f9fa; box-sizing: border-box;'
+        style: 'width: 100%; max-width: 700px; margin: 16px 0; padding: 28px 16px; text-align: center; border: 1px solid #444; border-radius: 6px; background-color: #1e1e1e; color: #dcdcdc; box-sizing: border-box;'
     });
 
     const titleText = (typeof getPlantName === 'function' && getPlantName(appState))
         || (typeof getTaxonName === 'function' && getTaxonName(appState))
         || (typeof getStudyTitle === 'function' && getStudyTitle(appState))
         || 'iNaturalist Activity';
-  
-    faddelem('p', container, {
+
+    faddelem('div', container, {
         textContent: titleText,
-        style: 'font-weight: bold; margin: 0 0 12px 0; max-width: 100%;'
+        style: 'font-size: 16px; font-weight: bold; color: #e6e6e6; margin-bottom: 16px;'
     });
 
     const launchBtn = faddelem('button', container, {
+        type: 'button',
         textContent: 'Launch',
-        className: 'button',
-        style: 'cursor: pointer; padding: 8px 18px; font-size: 15px;'
+        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: #ffffff; background-color: var(--color-brand, #2e7d32); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px;'
     });
 
     launchBtn.addEventListener('click', function() {
