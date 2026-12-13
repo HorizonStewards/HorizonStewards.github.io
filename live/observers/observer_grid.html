@@ -58,12 +58,8 @@ function buildMenu( config ) {
   // needed for map home icon nav
   let returnTo = encodeURIComponent(window.location.href);
    
-  // if all observations was selected... show the time series
-  // if a taxon is in focus, just show the regular map
-  // if life stages (ls) option was chosen for map type was set in the config and 
-  // they've chosen Butterflies from the drop-down or have chosen a butterfly from the list
   if( config.mapType !== 'hide' ) {
-      let url = '../admin/p2.html' + buildParameterList(appState) + '&return_to=../observers/observer_grid.html';
+      let url = '../admin/p2.html' + buildParameterList(appState);
       buildNavURL( navbar, url, CONST_MAP );
   }  
 
