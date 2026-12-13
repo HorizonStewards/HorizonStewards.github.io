@@ -72,8 +72,12 @@ async function gatherResources() {
 
     } catch (error) {
       console.error("An error occurred:", error);
-      faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + error.message + '</span>')});
-      throw error;
+      if( error.status === 404 ) {
+          faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + message + '</span>')});
+          throw error;
+      } else {
+          faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + error.message + '</span>')});
+          throw error;
     }
 }
 
