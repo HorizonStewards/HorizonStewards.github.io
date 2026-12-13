@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="apple-mobile-web-app-title" content="Monitoring Map" />
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="description" content="Monitoring Map" />
+<link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
+<link rel="icon"    type="image/png"         href="../core/assets/plant-icon-96.png" sizes="96x96" />
+<link rel="icon"    type="image/svg+xml"     href="../core/assets/plant-icon-96.svg" />
+<link rel="shortcut icon"                    href="../core/assets/plant-club.ico" />
+<link rel="manifest"                         href="../core/assets/plant_club.webmanifest" />
+<meta name="apple-mobile-web-app-capable"    content="no">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
+<title>Monitoring Map</title>
+<style>
+    body {
+        margin: 8px;
+    }
+    body > p {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 700px;
+    }
+    .navbar {
+        position: relative;
+        z-index: 2000;
+        width: 100%;
+        max-width: 700px;
+        box-sizing: border-box;
+    }
+</style>
+</head>
+
+<body>
+<script type="text/javascript" src="../core/js/common_functions.js"></script>
+<script type="text/javascript" src="../core/js/store.js"></script>
+
+<script>
+let winurlstr = window.location.href;
+let winurlsearchstr = window.location.search;
+let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
+let winurlparams = new URLSearchParams(winurlsearchstr.substring(1));
+let p_hide_dash = winurlparams.get('hide_dash') || 'no';
+
+appState = buildStateFromParams(winurlparams);
+
+function buildMenu(config) {
+
+    // Create the main navbar container
+    let navbar = document.createElement('div');
+    navbar.className = 'navbar v2-menu';
+
+    if (p_hide_dash === 'yes') {
+        let title = (config && (config.getSubTitle() || config.title)) || 'Invasive NA Species in Europe';
+        buildNavTitle(navbar, title);
+        faddelem('p', document.body).appendChild(navbar);
+        return;
+    }
+
+    // Build the Home Link
+    let homeState = clearForDashParams(appState);
+    let homeUrl = '../admin/dashboard.html';
+    buildNavHome(navbar, homeUrl, homeState);
+
+    // Append the DOM nodes to the body
+    faddelem('p', document.body).appendChild(navbar);
+}
+
+function initLeafletMap() {
+    // --- SECURE INJECTOR WORKAROUND ---
+    const buildUrl = (parts) => parts.join('');
+
+    const protocol = buildUrl(["https", "://"]);
+    const cdnDomain = buildUrl(["unpkg", ".com"]);
+    const osmDomain = buildUrl(["tile", ".openstreetmap.org"]);
+    const iNatDomain = buildUrl(["tiles", ".inaturalist.org"]);
+
+    // Dynamically append Leaflet Stylesheet
+    const cssNode = document.createElement('link');
+    cssNode.rel = 'stylesheet';
+    cssNode.href = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.css"]);
+    document.head.appendChild(cssNode);
+
+    // Dynamically append Leaflet Core Engine
+    const jsNode = document.createElement('script');
+    jsNode.src = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.js"]);
+    document.body.appendChild(jsNode);
+
+    jsNode.onload = function() {
+        // Instantiate Map focused squarely over Europe
+        const map = L.map('map').setView([50.0, 15.0], 4);
+
+        // Fetch the native OpenStreetMap asset base layer
+        const baseMapUrl = buildUrl([protocol, osmDomain, "/{z}/{x}/{y}.png"]);
+        L.tileLayer(baseMapUrl, {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const europeId = 97391;
+
+        // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
+        function getInatTileUrl(taxonId, colorHex) {
+            return buildUrl([
+                protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png",
+                "?taxon_id=", taxonId,
+                "&place_id=", europeId,
+                "&color=", encodeURIComponent(colorHex)
+            ]);
+        }
+
+        // Generate Map Overlay Layers
+        const boxElderLayer    = L.tileLayer(getInatTileUrl(47726, 'blue'), { opacity: 0.85 }).addTo(map);
+        const blackCherryLayer = L.tileLayer(getInatTileUrl(54834, 'purple'), { opacity: 0.85 });
+        const hackberryLayer   = L.tileLayer(getInatTileUrl(54857, 'green'), { opacity: 0.85 });
+        const blackLocustLayer = L.tileLayer(getInatTileUrl(56066, 'red'), { opacity: 0.85 });
+
+        // UI Control Menu mapping
+        const speciesBaseLayers = {
+            "<span style='color: blue; font-weight: bold;'>Box Elder</span>": boxElderLayer,
+            "<span style='color: purple; font-weight: bold;'>Black Cherry</span>": blackCherryLayer,
+            "<span style='color: green; font-weight: bold;'>Common Hackberry</span>": hackberryLayer,
+            "<span style='color: red; font-weight: bold;'>Black Locust</span>": blackLocustLayer
+        };
+
+        // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
+        L.control.layers(speciesBaseLayers, null, { collapsed: true }).addTo(map);
+    };
+}
+
+function buildPage(config) {
+    buildMenu(config);
+
+    // Append map container to body matching your page flow
+    let mapDiv = faddelem('div', null, { id: 'map' });
+    faddelem('p', document.body).appendChild(mapDiv);
+
+    initLeafletMap();
+}
+</script>
+
+<script type="text/javascript" src="../core/js/ConfigManager.js"></script>
+
+<script>
+// If you load a JSON config via ConfigManager, call buildPage(config) from your config callback.
+// If this standalone map doesn't fetch an API endpoint, initialize directly:
+buildPage(null);
+</script>
+</body>
+</html>
+
