@@ -41,7 +41,7 @@
 
     <script>
         const winurlparams = new URLSearchParams(window.location.search.substring(1));
-        let appState = buildStateFromParams(winurlparams);
+        appState = buildStateFromParams(winurlparams);
 
         function buildMenu() {
             const navbar = document.createElement('div');
@@ -143,3 +143,4 @@
     </script>
 </body>
 </html>
+
