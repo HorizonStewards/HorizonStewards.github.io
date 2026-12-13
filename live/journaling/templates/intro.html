@@ -71,14 +71,15 @@ async function gatherResources() {
       buildPage( configManager ); 
 
     } catch (error) {
-        console.error("An error occurred:", error);
-        if( error.status === 404 ) {
-            faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + message + '</span>')});
-            throw error;
-        } else {
-            faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + error.message + '</span>')});
-            throw error;
-        }
+      console.error("An error occurred:", error);
+
+      let displayMsg = error.message;
+      if (error.status === 404 || (error.message && error.message.includes('404'))) {
+          displayMsg = 'Configuration file not found (404): ' + json_path;
+      }
+
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>' + displayMsg + '</span>' });
+      throw error;
     }
 }
 
