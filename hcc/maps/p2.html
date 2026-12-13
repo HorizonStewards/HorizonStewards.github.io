@@ -1,158 +1,178 @@
-<!DOCTYPE html>           
-<html lang="en">        
-    
-<head> 
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />       
-<meta name="apple-mobile-web-app-title" content="Monitoring Map" /> 
-<meta name="viewport" content="width=device-width, minimum-scale=1.0" />  
-<meta name="description" content="Monitoring Map" />
-<link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
-<link rel="icon"    type="image/png"         href="../core/assets/plant-icon-96.png" sizes="96x96" />
-<link rel="icon"    type="image/svg+xml"     href="../core/assets/plant-icon-96.svg" />
-<link rel="shortcut icon"                    href="../core/assets/plant-club.ico" />
-<link rel="manifest"                         href="/hcc/core/assets/plant_club.webmanifest" />
-<meta name="apple-mobile-web-app-capable"    content="no">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
-<title>Monitoring Map</title>
-<style>
-    html, body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #f4f4f4;
-    }
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="apple-mobile-web-app-title" content="Monitoring Map" />
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+  <meta name="description" content="Monitoring Map" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
+  <link rel="icon" type="image/png" href="../core/assets/plant-icon-96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../core/assets/plant-icon-96.svg" />
+  <link rel="shortcut icon" href="../core/assets/plant-club.ico" />
+  <link rel="manifest" href="../core/assets/plant_club.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="no" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" type="text/css" href="../core/css/core.css" />
+  <title>Monitoring Map</title>
+
+  <style>
     body {
-        display: flex;
-        flex-direction: column;
+      margin: 0;
+      padding: 0 12px 24px 12px;
+      background-color: #f8f9fa;
     }
+
+    #page-wrapper {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
     #nav-container {
-        position: relative;
-        z-index: 2000;
+      position: relative;
+      z-index: 2000;
+      margin-bottom: 12px;
     }
+
     #nav-container p {
-        margin: 0;
-        max-width: 100%;
+      width: 100%;
+      max-width: 700px;
+      margin: 0.7em 0 0 0;
     }
+
     #map {
-        flex: 1;
-        width: 100%;
-        min-height: 400px;
+      width: 100%;
+      height: 75vh;
+      min-height: 450px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+      overflow: hidden;
     }
-</style>
+
+    .leaflet-control-layers {
+      border-radius: 6px !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+      font-family: inherit;
+      font-size: 13px;
+    }
+  </style>
 </head>
-    
+
 <body>
 
+  <div id="page-wrapper">
     <div id="nav-container"></div>
     <div id="map"></div>
+  </div>
 
-    <script type="text/javascript" src="../core/js/common_functions.js"></script>
-    <script type="text/javascript" src="../core/js/store.js"></script>
+  <script type="text/javascript" src="../core/js/common_functions.js"></script>
+  <script type="text/javascript" src="../core/js/store.js"></script>
 
-    <script>
-        const winurlparams = new URLSearchParams(window.location.search.substring(1));
-        appState = buildStateFromParams(winurlparams);
+  <script>
+    const winurlparams = new URLSearchParams(window.location.search.substring(1));
+    appState = buildStateFromParams(winurlparams);
 
-        function buildMenu() {
-            const navbar = document.createElement('div');
-            navbar.className = 'navbar v2-menu';
+    function buildMenu() {
+      const navbar = document.createElement('div');
+      navbar.className = 'navbar v2-menu';
 
-            const currentParams = getParams(appState);
-            const baseUrl = '../admin/about.html';
+      const currentParams = getParams(appState);
+      const baseUrl = '../admin/about.html';
 
-            if (currentParams === 'ctk' || currentParams === 'ctk2') {
-                const iconStyle = 'width: 16px; height: 16px; margin-right: 5px; vertical-align: middle;';
+      if (currentParams === 'ctk' || currentParams === 'ctk2') {
+        const iconStyle = 'width: 16px; height: 16px; margin-right: 5px; vertical-align: middle;';
 
-                const ctkLink = faddelem('a', null, { href: '../admin/dashboard.html?params=ctk' });
-                ctkLink.appendChild(faddelem('img', null, { src: '../core/assets/ctk.png', alt: 'Icon', style: iconStyle }));
-                ctkLink.appendChild(document.createTextNode('Christ the King Lutheran'));
+        const ctkLink = faddelem('a', null, { href: '../admin/dashboard.html?params=ctk' });
+        ctkLink.appendChild(faddelem('img', null, { src: '../core/assets/ctk.png', alt: 'Icon', style: iconStyle }));
+        ctkLink.appendChild(document.createTextNode('Christ the King Lutheran'));
 
-                const horizonLink = faddelem('a', null, { href: '../admin/dashboard.html?params=ctk2' });
-                horizonLink.appendChild(faddelem('img', null, { src: '../core/assets/plant-icon-96.png', alt: 'Icon', style: iconStyle }));
-                horizonLink.appendChild(document.createTextNode('Horizon Community Church'));
+        const horizonLink = faddelem('a', null, { href: '../admin/dashboard.html?params=ctk2' });
+        horizonLink.appendChild(faddelem('img', null, { src: '../core/assets/plant-icon-96.png', alt: 'Icon', style: iconStyle }));
+        horizonLink.appendChild(document.createTextNode('Horizon Community Church'));
 
-                buildNavDD(navbar, 'Church', [ctkLink, horizonLink]);
+        buildNavDD(navbar, 'Church', [ctkLink, horizonLink]);
 
-                const iconFile = currentParams === 'ctk' ? 'ctk.png' : 'plant-icon-96.png';
-                const churchIcon = '<img src="../core/assets/' + iconFile + '" style="width: 24px; height: 24px; margin-right: 5px; vertical-align: middle;">';
-                const homeUrl = baseUrl + buildParameterList(appState);
+        const iconFile = currentParams === 'ctk' ? 'ctk.png' : 'plant-icon-96.png';
+        const churchIcon = '<img src="../core/assets/' + iconFile + '" style="width: 24px; height: 24px; margin-right: 5px; vertical-align: middle;">';
+        const homeUrl = baseUrl + buildParameterList(appState);
 
-                const homeDiv = faddelem('div', navbar, { id: 'home' });
-                const hLink = faddelem('a', homeDiv, { href: homeUrl });
-                faddelem('span', hLink, { innerHTML: churchIcon });
-            } else {
-                buildNavAbout(navbar, baseUrl, appState);
-            }
+        const homeDiv = faddelem('div', navbar, { id: 'home' });
+        const hLink = faddelem('a', homeDiv, { href: homeUrl });
+        faddelem('span', hLink, { innerHTML: churchIcon });
+      } else {
+        buildNavAbout(navbar, baseUrl, appState);
+      }
 
-            const navContainer = document.getElementById('nav-container');
-            faddelem('p', navContainer).appendChild(navbar);
-        }
+      const navContainer = document.getElementById('nav-container');
+      faddelem('p', navContainer).appendChild(navbar);
+    }
 
-        // Build navbar immediately so it renders above the map
-        buildMenu();
+    // Build navbar immediately so it renders above the map
+    buildMenu();
 
-        // --- SECURE INJECTOR WORKAROUND ---
-        const buildUrl = (parts) => parts.join('');
+    // --- SECURE INJECTOR WORKAROUND ---
+    const buildUrl = (parts) => parts.join('');
 
-        const protocol = buildUrl(["https", "://"]);
-        const cdnDomain = buildUrl(["unpkg", ".com"]);
-        const osmDomain = buildUrl(["tile", ".openstreetmap.org"]);
-        const iNatDomain = buildUrl(["tiles", ".inaturalist.org"]);
+    const protocol = buildUrl(["https", "://"]);
+    const cdnDomain = buildUrl(["unpkg", ".com"]);
+    const osmDomain = buildUrl(["tile", ".openstreetmap.org"]);
+    const iNatDomain = buildUrl(["tiles", ".inaturalist.org"]);
 
-        // Dynamically append Leaflet Stylesheet
-        const cssNode = document.createElement('link');
-        cssNode.rel = 'stylesheet';
-        cssNode.href = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.css"]);
-        document.head.appendChild(cssNode);
+    // Dynamically append Leaflet Stylesheet
+    const cssNode = document.createElement('link');
+    cssNode.rel = 'stylesheet';
+    cssNode.href = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.css"]);
+    document.head.appendChild(cssNode);
 
-        // Dynamically append Leaflet Core Engine
-        const jsNode = document.createElement('script');
-        jsNode.src = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.js"]);
-        document.body.appendChild(jsNode);
+    // Dynamically append Leaflet Core Engine
+    const jsNode = document.createElement('script');
+    jsNode.src = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.js"]);
+    document.body.appendChild(jsNode);
 
-        jsNode.onload = function() {
-            // Instantiate Map focused squarely over Europe
-            const map = L.map('map').setView([50.0, 15.0], 4);
+    jsNode.onload = function() {
+      // Instantiate Map focused squarely over Europe
+      const map = L.map('map').setView([50.0, 15.0], 4);
 
-            // Fetch the native OpenStreetMap asset base layer
-            const baseMapUrl = buildUrl([protocol, osmDomain, "/{z}/{x}/{y}.png"]);
-            L.tileLayer(baseMapUrl, {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+      // Fetch the native OpenStreetMap asset base layer
+      const baseMapUrl = buildUrl([protocol, osmDomain, "/{z}/{x}/{y}.png"]);
+      L.tileLayer(baseMapUrl, {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
 
-            const europeId = 97391;
+      const europeId = 97391;
 
-            // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
-            function getInatTileUrl(taxonId, colorHex) {
-                return buildUrl([
-                    protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png",
-                    "?taxon_id=", taxonId,
-                    "&place_id=", europeId,
-                    "&color=", encodeURIComponent(colorHex)
-                ]);
-            }
+      // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
+      function getInatTileUrl(taxonId, colorHex) {
+        return buildUrl([
+          protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png",
+          "?taxon_id=", taxonId,
+          "&place_id=", europeId,
+          "&color=", encodeURIComponent(colorHex)
+        ]);
+      }
 
-            // Generate Map Overlay Layers
-            const boxElderLayer    = L.tileLayer(getInatTileUrl(47726, 'blue'), { opacity: 0.85 }).addTo(map);
-            const blackCherryLayer = L.tileLayer(getInatTileUrl(54834, 'purple'), { opacity: 0.85 });
-            const hackberryLayer   = L.tileLayer(getInatTileUrl(54857, 'green'), { opacity: 0.85 });
-            const blackLocustLayer = L.tileLayer(getInatTileUrl(56066, 'red'), { opacity: 0.85 });
+      // Generate Map Overlay Layers
+      const boxElderLayer    = L.tileLayer(getInatTileUrl(47726, 'blue'), { opacity: 0.85 }).addTo(map);
+      const blackCherryLayer = L.tileLayer(getInatTileUrl(54834, 'purple'), { opacity: 0.85 });
+      const hackberryLayer   = L.tileLayer(getInatTileUrl(54857, 'green'), { opacity: 0.85 });
+      const blackLocustLayer = L.tileLayer(getInatTileUrl(56066, 'red'), { opacity: 0.85 });
 
-            // UI Control Menu mapping
-            const speciesBaseLayers = {
-                "<span style='color: blue; font-weight: bold;'>Box Elder</span>": boxElderLayer,
-                "<span style='color: purple; font-weight: bold;'>Black Cherry</span>": blackCherryLayer,
-                "<span style='color: green; font-weight: bold;'>Common Hackberry</span>": hackberryLayer,
-                "<span style='color: red; font-weight: bold;'>Black Locust</span>": blackLocustLayer
-            };
+      // UI Control Menu mapping
+      const speciesBaseLayers = {
+        "<span style='color: blue; font-weight: bold;'>Box Elder</span>": boxElderLayer,
+        "<span style='color: purple; font-weight: bold;'>Black Cherry</span>": blackCherryLayer,
+        "<span style='color: green; font-weight: bold;'>Common Hackberry</span>": hackberryLayer,
+        "<span style='color: red; font-weight: bold;'>Black Locust</span>": blackLocustLayer
+      };
 
-            // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
-            L.control.layers(speciesBaseLayers, null, { collapsed: false }).addTo(map);
-        };
-    </script>
+      // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
+      L.control.layers(speciesBaseLayers, null, { collapsed: false }).addTo(map);
+    };
+  </script>
 </body>
-</html>
 
+</html>
