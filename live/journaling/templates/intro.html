@@ -62,6 +62,11 @@ function buildPage( config ) {
 
 async function gatherResources() {
   let json_path = '../../core/json/' + getParams(appState);
+
+  if (!getParams(appState)) {
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>Missing required parameter: params=  The value in the params url parameter must match a configuration file of type .json stored in \"json_path\".  </span>' });
+      return;
+  }
  
   try {
       // get the configurations
