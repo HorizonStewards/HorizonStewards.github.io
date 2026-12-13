@@ -194,7 +194,7 @@ async function gatherResources() {
 
       console.log('full config title: ' + plantConfig.getFullTitle());
       const api_params    = setupAPIParams( plantConfig );
-      const api_url       = api_base+api_params+' + '&fields=all';
+      const api_url       = api_base + api_params  + '&fields=all';
       console.log('api url: ' + api_url);
       const obs_data      = await apiFetch( api_url ); 
      
