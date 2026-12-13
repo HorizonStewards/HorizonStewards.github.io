@@ -1,34 +1,63 @@
-   :root {   
-      background: var(--color-base);
-      color: var(--color-text);
-      font: 14px Sans-Serif;
-      --color-base: white;
-      --color-alt: whitesmoke;
-      --color-brand: #333;
-      --color-text: black;
-      --color-text-invert: #dcdcdc;
-      --color-text-link: royalblue;
-      --color-border: lightgray;
-      --color-hover: lightgray;
-      --color-base-translucent: rgba(255,255,255,0.85);
-   }
-   @media (prefers-color-scheme: dark) {
-      :root {
-         --color-base: black;
-         --color-alt: #171717;
-         --color-brand: #333;
-         --color-text: #bababa;
-         --color-text-invert: #dcdcdc;
-         --color-text-link: cornflowerblue;
-         --color-border: #444;
-         --color-hover: #444;
-         --color-base-translucent: rgba(0,0,0,0.85);
-      }
-   }
+:root {  
+  background: var(--color-base);
+  color: var(--color-text);
+  font: 14px Sans-Serif;
+  --color-base: white;
+  --color-alt: whitesmoke;
+  --color-brand: #333;
+  --color-text: black;
+  --color-text-invert: #dcdcdc;
+  --color-text-link: royalblue;
+  --color-border: lightgray;
+  --color-hover: lightgray;
+  --color-base-translucent: rgba(255,255,255,0.85);
+}
 
-   /* circular inat logo */
-   .inat-badge { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.3em; object-fit: contain; margin-right: 0.35em; filter: brightness(0); }
-   @media (prefers-color-scheme: dark) { .inat-badge { filter: none; } }
+:root.dark-mode {
+  --color-base: black;
+  --color-alt: #171717;
+  --color-brand: #333;
+  --color-text: #bababa;
+  --color-text-invert: #dcdcdc;
+  --color-text-link: cornflowerblue;
+  --color-border: #444;
+  --color-hover: #444;
+  --color-base-translucent: rgba(0,0,0,0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-base: black;
+    --color-alt: #171717;
+    --color-brand: #333;
+    --color-text: #bababa;
+    --color-text-invert: #dcdcdc;
+    --color-text-link: cornflowerblue;
+    --color-border: #444;
+    --color-hover: #444;
+    --color-base-translucent: rgba(0,0,0,0.85);
+  }
+}
+
+.inat-badge {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.3em;
+  object-fit: contain;
+  margin-right: 0.35em;
+  filter: brightness(0);
+}
+
+:root.dark-mode .inat-badge {
+  filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .inat-badge {
+    filter: none;
+  }
+}
 
    /**********************************************/
    /* left and right boxes of the header section */
