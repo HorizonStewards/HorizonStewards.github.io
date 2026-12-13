@@ -102,30 +102,36 @@ function initLeafletMap() {
             attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
 
-        const europeId = 97391;
-
         // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
-        function getInatTileUrl(taxonId, colorHex) {
+        function getInatTileUrl(lifeStage, colorHex) {
             return buildUrl([
-                protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png",
-                "?taxon_id=", taxonId,
-                "&place_id=", europeId,
+                protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png", setupMapParams(config),
+                lifeStage,
                 "&color=", encodeURIComponent(colorHex)
             ]);
         }
 
         // Generate Map Overlay Layers
-        const boxElderLayer    = L.tileLayer(getInatTileUrl(47726, 'blue'), { opacity: 0.85 }).addTo(map);
-        const blackCherryLayer = L.tileLayer(getInatTileUrl(54834, 'purple'), { opacity: 0.85 });
-        const hackberryLayer   = L.tileLayer(getInatTileUrl(54857, 'green'), { opacity: 0.85 });
-        const blackLocustLayer = L.tileLayer(getInatTileUrl(56066, 'red'), { opacity: 0.85 });
+        const allLayer         = L.tileLayer(getInatTileUrl(''), { opacity: 0.85 }).addTo(map);
+
+        const adultLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=2', 'green'), { opacity: 0.85 });
+        const larvaLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=6', 'green'), { opacity: 0.85 });
+        const pupaLayer        = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=4', 'green'), { opacity: 0.85 });
+        const eggLayer         = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=7', 'green'), { opacity: 0.85 });
+        const juvenileLayer    = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=8', 'green'), { opacity: 0.85 });
+        const nymphLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=5', 'green'), { opacity: 0.85 });
+        const teneralLayer     = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=3', 'green'), { opacity: 0.85 });
 
         // UI Control Menu mapping
         const speciesBaseLayers = {
-            "<span style='color: blue; font-weight: bold;'>Box Elder</span>": boxElderLayer,
-            "<span style='color: purple; font-weight: bold;'>Black Cherry</span>": blackCherryLayer,
-            "<span style='color: green; font-weight: bold;'>Common Hackberry</span>": hackberryLayer,
-            "<span style='color: red; font-weight: bold;'>Black Locust</span>": blackLocustLayer
+            "<span style='color: green; font-weight: bold;'>all</span>": allLayer,
+            "<span style='color: green; font-weight: bold;'>adults</span>": adultLayer,
+            "<span style='color: green; font-weight: bold;'>larvae</span>": larvaLayer,
+            "<span style='color: green; font-weight: bold;'>pupae</span>": pupaLayer
+            "<span style='color: green; font-weight: bold;'>eggs</span>": eggLayer,
+            "<span style='color: green; font-weight: bold;'>juveniles</span>": juvenileLayer,
+            "<span style='color: green; font-weight: bold;'>nymphs</span>": nymphLayer,
+            "<span style='color: green; font-weight: bold;'>tenerals</span>": teneralLayer
         };
 
         // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
@@ -142,14 +148,57 @@ function buildPage(config) {
 
     initLeafletMap();
 }
-</script>
 
-<script type="text/javascript" src="../core/js/ConfigManager.js"></script>
+function setupMapParams( config ) {
+    
+    let api_params = '';
+
+    api_params += '?project_id='+config.insectProject;
+
+    if( getTaxonId(appState) ) {
+        api_params += getTaxonIdParam(appState, '&taxon_id='); 
+    } else {
+        if( config.defaultTaxonId ) { api_params += '&taxon_id=' + config.defaultTaxonId; }
+    }
+
+    // possibly the place_id will need to come from the session eventually...
+    // if there's a garden with multiple places.
+    if( config.defaultPlace    ) { api_params += '&place_id=' + config.defaultPlace; }  
+    if( getUser(appState)               ) { api_params += '&user_id='  + getUser(appState); }  
+    if( config.faunaAPIParams  ) { api_params += config.faunaAPIParams; }
+  
+    api_params += '&field:'+config.fieldName+'=' + getPlantId(appState);
+
+    api_params += getMapZoom(config);
+
+    return api_params;
+}
+
+<script type="text/javascript"   src="../core/js/ConfigManager.js"> </script>
+<script type="text/javascript"   src="../core/js/api_fetch.js">     </script>
 
 <script>
-// If you load a JSON config via ConfigManager, call buildPage(config) from your config callback.
-// If this standalone map doesn't fetch an API endpoint, initialize directly:
-buildPage(null);
+   
+async function gatherResources() {
+  let json_path = json_root + getParams(appState);
+ 
+  try {
+   
+      const config   = await asyncGetConfiguration( json_path, getComponent(appState) );
+      console.log('full config title: ' + config.getFullTitle());
+     
+      // Pass the data to the buildPage function
+      buildPage( config );
+
+    } catch (error) {
+      console.error("An error occurred:", error);
+      faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + error.message + '</span>')}); 
+      throw error;
+    }
+}
+
+gatherResources(); 
+    
 </script>
 </body>
 </html>
