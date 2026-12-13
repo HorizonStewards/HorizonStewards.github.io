@@ -12,7 +12,7 @@
     },
     { 
         "component": "observers",             "title": "iNat Plant Monitors",     
-        "project": "275304,275332,152539",    "insect_project": "275304,275332,152539", 
+        "project": "275304,275332",    "insect_project": "275304,275332", 
         "field_id": "7623",                   "field_name": "plant that the organism was found on"
     }
   ],
