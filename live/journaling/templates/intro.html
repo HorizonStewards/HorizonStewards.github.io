@@ -16,18 +16,19 @@
 </head>
  
 <body>
-<script type="text/javascript"   src="../../core/js/ConfigManager.js">     </script>
-<script type="text/javascript"   src="../../core/js/api_fetch.js">        </script>
 <script type="text/javascript"   src='../../core/js/common_functions.js'> </script>
-<script type="text/javascript"   src='../../core/js/store.js'> </script>
+<script type="text/javascript"   src='../../core/js/store.js'>            </script>
+<script type="text/javascript"   src="../../core/js/ConfigManager.js">    </script>
+<script type="text/javascript"   src="../../core/js/api_fetch.js">        </script>
 
 <script>
 let winurlstr         = window.location.href;
 let winurlsearchstr   = window.location.search;
 let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
+
+appState = buildStateFromParams(winurlparams);
   
-let p_params = winurlparams.get('params') || '';
 let p_name   = winurlparams.get('project_name') || '';
 
 function buildRow(tbody, item, showCategory) {
