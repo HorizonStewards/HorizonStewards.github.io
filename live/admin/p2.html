@@ -44,7 +44,10 @@ let winurlstr = window.location.href;
 let winurlsearchstr = window.location.search;
 let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams = new URLSearchParams(winurlsearchstr.substring(1));
-let p_hide_dash = winurlparams.get('hide_dash') || 'no';
+var p_return_to   = winurlparams.get('return_to') || '';
+let p_hide_dash   = winurlparams.get('hide_dash') || 'no';
+
+winurlparams.delete('return_to');
 
 appState = buildStateFromParams(winurlparams);
 
@@ -62,9 +65,7 @@ function buildMenu(config) {
     }
 
     // Build the Home Link
-    let homeState = clearForDashParams(appState);
-    let homeUrl = '../admin/dashboard.html';
-    buildNavHome(navbar, homeUrl, homeState);
+    buildNavHome(navbar, p_return_to, homeState);
 
     // Append the DOM nodes to the body
     faddelem('p', document.body).appendChild(navbar);
