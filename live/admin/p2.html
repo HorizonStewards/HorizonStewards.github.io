@@ -112,7 +112,7 @@ function initLeafletMap() {
         }
 
         // Generate Map Overlay Layers
-        const allLayer         = L.tileLayer(getInatTileUrl(''), { opacity: 0.85 }).addTo(map);
+        const allLayer         = L.tileLayer(getInatTileUrl('','green'), { opacity: 0.85 }).addTo(map);
 
         const adultLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=2', 'green'), { opacity: 0.85 });
         const larvaLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=6', 'green'), { opacity: 0.85 });
@@ -127,7 +127,7 @@ function initLeafletMap() {
             "<span style='color: green; font-weight: bold;'>all</span>": allLayer,
             "<span style='color: green; font-weight: bold;'>adults</span>": adultLayer,
             "<span style='color: green; font-weight: bold;'>larvae</span>": larvaLayer,
-            "<span style='color: green; font-weight: bold;'>pupae</span>": pupaLayer
+            "<span style='color: green; font-weight: bold;'>pupae</span>": pupaLayer,
             "<span style='color: green; font-weight: bold;'>eggs</span>": eggLayer,
             "<span style='color: green; font-weight: bold;'>juveniles</span>": juvenileLayer,
             "<span style='color: green; font-weight: bold;'>nymphs</span>": nymphLayer,
