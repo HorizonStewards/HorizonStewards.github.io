@@ -167,6 +167,7 @@ function setupMapParams( config ) {
   
     api_params += '&field:'+config.fieldName+'=' + getPlantId(appState);
 
+    console.log( 'zoom = ' + getMapZoom(config));
     api_params += getMapZoom(config);
 
     return api_params;
