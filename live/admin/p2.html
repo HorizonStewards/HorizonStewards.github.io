@@ -69,7 +69,7 @@ function buildMenu(config) {
     faddelem('p', document.body).appendChild(navbar);
 }
 
-function initLeafletMap() {
+function initLeafletMap( config ) {
     // --- SECURE INJECTOR WORKAROUND ---
     const buildUrl = (parts) => parts.join('');
 
@@ -144,7 +144,7 @@ function buildPage(config) {
     let mapDiv = faddelem('div', null, { id: 'map' });
     faddelem('p', document.body).appendChild(mapDiv);
 
-    initLeafletMap();
+    initLeafletMap(config);
 }
 
 function setupMapParams( config ) {
