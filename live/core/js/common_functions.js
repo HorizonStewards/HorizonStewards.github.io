@@ -764,7 +764,11 @@ function initAppWithSplash(winurlparams, startCallback) {
         style: 'max-width: 700px; margin: 12px auto; padding: 24px 16px; text-align: center; border: 1px solid #d0d7de; border-radius: 6px; background-color: #f8f9fa; box-sizing: border-box;'
     });
 
-    const titleText = getPlantName(appState) || getTaxonName(appState) || getStudyTitle(appState) || 'iNaturalist Activity';
+    const titleText = (typeof getPlantName === 'function' && getPlantName(appState))
+        || (typeof getTaxonName === 'function' && getTaxonName(appState))
+        || (typeof getStudyTitle === 'function' && getStudyTitle(appState))
+        || 'iNaturalist Activity';
+  
     faddelem('p', container, {
         textContent: titleText,
         style: 'font-weight: bold; margin: 0 0 12px 0; max-width: 100%;'
