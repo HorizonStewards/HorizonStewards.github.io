@@ -758,10 +758,10 @@ function initAppWithSplash(winurlparams, startCallback) {
         return;
     }
 
-    // Render lightweight dark-mode Launch card
+    // Render lightweight Launch card using core.css theme variables
     const container = faddelem('div', document.body, {
         id: 'splash-container',
-        style: 'width: 100%; max-width: 700px; margin: 16px 0; padding: 28px 16px; text-align: center; border: 1px solid #444; border-radius: 6px; background-color: #1e1e1e; color: #dcdcdc; box-sizing: border-box;'
+        style: 'width: 100%; max-width: 700px; margin: 16px 0; padding: 28px 16px; text-align: center; border: 1px solid var(--color-border); border-radius: 5px; background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
     });
 
     const titleText = (typeof getPlantName === 'function' && getPlantName(appState))
@@ -771,13 +771,21 @@ function initAppWithSplash(winurlparams, startCallback) {
 
     faddelem('div', container, {
         textContent: titleText,
-        style: 'font-size: 16px; font-weight: bold; color: #e6e6e6; margin-bottom: 16px;'
+        style: 'font-size: 16px; font-weight: bold; color: var(--color-text); margin-bottom: 16px;'
     });
 
     const launchBtn = faddelem('button', container, {
         type: 'button',
         textContent: 'Launch',
-        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: #ffffff; background-color: var(--color-brand, #2e7d32); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px;'
+        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: var(--color-text-invert); background-color: var(--color-brand); border: 1px solid var(--color-border); border-radius: 5px;'
+    });
+
+    launchBtn.addEventListener('mouseover', function() {
+        launchBtn.style.backgroundColor = 'black';
+    });
+
+    launchBtn.addEventListener('mouseout', function() {
+        launchBtn.style.backgroundColor = 'var(--color-brand)';
     });
 
     launchBtn.addEventListener('click', function() {
