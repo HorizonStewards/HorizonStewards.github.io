@@ -38,69 +38,21 @@ const CONST_ICON           = 'Icon';
 const CONST_COMPONENT      = 'Component';
 const CONST_DESCRIPTION    = 'Description';
 const CONST_COMPONENTS     = 'components: ';
-const CONST_FIELD_STUDIES  = 'Field Studies';
-const CONST_SITE_ASSESSMENTS = 'Site Assessments';
-const CONST_VISITS         = 'Site Visits';
 const CONST_GARDEN_DESC    = 'Interactions between plants and animals by plant.';
-const CONST_COLONY_DESC    = 'Lists the colonies of plants where collection has occurred.  Shows the child colonies established from each parent colony.';
-const CONST_HIKER_DESC   = 'Species encountered during this trek.';
-const CONST_OBSERVERS_DESC   = 'Interactions between plants and animals by observer.';
-const CONST_SEARCH_DESC  = 'Search / filter all observations at Horizon by taxon.';
-const CONST_PLANT_VALUE  = 'Plants';
-const CONST_COLONIES     = 'Colonies';
-const CONST_BIODIVERSITY = 'Biodiversity';
-const CONST_THRU_HIKES   = 'Thru Hikes';
-const CONST_SEARCH       = 'Taxon Search';
-const CONST_ART          = 'Art & Journaling';
-const CONST_OBSERVERS    = 'Observers';
-
+const CONST_OBSERVERS_DESC = 'Interactions between plants and animals by observer.';
+const CONST_PLANT_VALUE    = 'Plants';
+const CONST_OBSERVERS      = 'Observers';
+ 
 function buildMenu( config ) {
   
     // Create the main navbar container
     let navbar = document.createElement('div');
     navbar.className = 'navbar v2-menu';
 
-    // these are hard coded for now but could be moved to the json or added to an umbrella
-    if( getParams(appState) === 'ctk' || getParams(appState) === 'ctk2' ) {   
-        let links = [];
-
-        let ctkLink     = faddelem('a', null, { href: './dashboard.html?params=ctk' });
-        let horizonLink = faddelem('a', null, { href: './dashboard.html?params=ctk2' });
-
-        let ctkIcon     = faddelem('img', null, { src: '../core/assets/ctk.png',           alt: 'Icon', style: 'width: 16px; height: 16px; margin-right: 5px; vertical-align: middle;' });
-        let horizonIcon = faddelem('img', null, { src: '../core/assets/plant-icon-96.png', alt: 'Icon', style: 'width: 16px; height: 16px; margin-right: 5px; vertical-align: middle;' });
-     
-        ctkLink.appendChild(ctkIcon);
-        ctkLink.appendChild(document.createTextNode('Christ the King Lutheran'));
-
-        horizonLink.appendChild(horizonIcon);
-        horizonLink.appendChild(document.createTextNode('Horizon Community Church'));
-
-        links.push(ctkLink);
-        links.push(horizonLink);
-
-        buildNavDD( navbar, 'Church', links );
-   }
-
     let baseUrl = '../admin/about.html';
 
-    let church_icon = '';
-    if( getParams(appState) === 'ctk' ) {
-        church_icon = '<img src="../core/assets/ctk.png" style="width: 24px; height: 24px; margin-right: 5px; vertical-align: middle;">';
-        let homeUrl = baseUrl + buildParameterList(appState);
-        let homeDiv = faddelem('div', navbar, { id: 'home' });
-        let hLink = faddelem('a', homeDiv, { href: homeUrl });
-        faddelem('span', hLink, { innerHTML: church_icon });
-    } else if( getParams(appState) === 'ctk2' ) { 
-        church_icon = '<img src="../core/assets/plant-icon-96.png" style="width: 24px; height: 24px; margin-right: 5px; vertical-align: middle;">';
-        let homeUrl = baseUrl + buildParameterList(appState);
-        let homeDiv = faddelem('div', navbar, { id: 'home' });
-        let hLink = faddelem('a', homeDiv, { href: homeUrl });
-        faddelem('span', hLink, { innerHTML: church_icon  });
-    } else {
-        // Build the About Link
-        buildNavAbout( navbar, baseUrl, appState );
-    }
+    // Build the About Link
+    buildNavAbout( navbar, baseUrl, appState );
 
     // Append the DOM nodes to the body
     faddelem('p', document.body).appendChild(navbar);
@@ -149,7 +101,7 @@ function buildPage( configManager ) {
 
                    if( config.component === 'plants') {
                        appState = setStudyTitle(appState, config.studyTitle);
-                       let url  = '../garden/garden_list.html';
+                       let url  = '../garden/monitoring_list.html';
                        let icon = config.utf8 || CONST_LEAF_UTF8;
                        let name = config.studyTitle || CONST_PLANT_VALUE;
                        let desc = config.studyDesc || CONST_GARDEN_DESC;
@@ -160,39 +112,6 @@ function buildPage( configManager ) {
               for( let i=0; i<configManager.configurations.length; i++ ) {
                    let config = configManager.configurations[i];
 
-                   if( config.component === 'search') {
-                       let url  = '../species/choose_taxon.html';
-                       let icon = config.utf8 || CONST_LEAF_UTF8;
-                       let name = config.studyTitle || CONST_SEARCH;
-                       let desc = config.studyDesc || CONST_SEARCH_DESC;
-                       buildRow( 'search', icon, name, desc, tbody, url );
-                   }
-
-                   if( config.component === 'hiker' ) {
-                       let url  = '../species/species_counts.html';
-                       let icon = config.utf8 || CONST_BOOT_UTF8;
-                       let name = config.studyTitle || CONST_THRU_HIKES;
-                       let desc = config.studyDesc || CONST_HIKER_DESC;
-                       buildRow( 'hiker', icon, name, desc, tbody, url );
-                   }
-
-                   if( config.component === 'plantings' ) {
-                       appState = setStudyTitle(appState, config.studyTitle);
-                       let url  = '../studies/field_study.html';
-                       let icon = config.utf8 || CONST_LEAF_UTF8;
-                       let name = config.studyTitle || CONST_COLONIES;
-                       let desc = config.studyDesc || CONST_COLONY_DESC;
-                       buildRow( 'plantings', icon, name, desc, tbody, url );
-                   }
-
-                   if( config.component === 'yard') {
-                       let url  = '../species/observer_counts.html';
-                       let icon = config.utf8 || CONST_NPC_UTF8;
-                       let name = config.studyTitle || CONST_OBSERVERS;
-                       let desc = config.studyDesc || CONST_OBSERVERS_DESC;
-                       buildRow( COMPONENT_YARD, icon, name, desc, tbody, url );
-                   }
-
                    if( config.component === 'observers' ) {
                        appState = setStudyTitle(appState, config.studyTitle);
                        let url  = '../observers/observer_counts.html';
@@ -201,76 +120,20 @@ function buildPage( configManager ) {
                        let desc = config.studyDesc || CONST_OBSERVERS_DESC;
                        buildRow( 'observers', icon, name, desc, tbody, url );
                    }
-
-                   if( config.component === 'colonies' ) {
-                       let url  = '../colonies/colony_list.html';
-                       let icon = config.utf8 || CONST_SEEDLING_UTF8;
-                       let name = config.studyTitle || CONST_COLONIES;
-                       let desc = config.studyDesc || CONST_COLONY_DESC;
-                       buildRow( 'colonies', icon, name, desc, tbody, url );
-                   }
                }
           }
       }
  
       studies_labels = [];
 
-      if( getParams(appState) === 'all_sites' ) {
-          studies_labels = [
-            {innerText:CONST_ICON},
-            {innerText:CONST_SITE_ASSESSMENTS},
-            {innerText:CONST_DESCRIPTION}, 
-          ];
-      } else {
-          studies_labels = [
+      studies_labels = [
             {innerText:CONST_ICON},
             {innerText:CONST_FIELD_STUDIES},
             {innerText:CONST_DESCRIPTION}, 
-          ];
-      }
+      ];
 
       faddelem('p',document.body,{innerHTML:('<div id="vpadding"></div>')}); 
-      let headers = 'no';
-      let studies_table = '';
-      let studies_thead = '';
-      let studies_hrow = '';
-      let studies_tbody = '';
- 
-      for( let i=0; i<configManager.configurations.length; i++ ) {
-       
-           let config = configManager.configurations[i];
 
-           if( config.component === COMPONENT_STUDIES || config.component === COMPONENT_VISITS ) {
-               if( headers === 'no' ) {
-                   headers = 'yes';
-                   studies_table = faddelem('table',document.body,{id:'main'});                    
-                   studies_thead = faddelem('thead',studies_table);
-                   studies_hrow  = faddelem('tr',studies_thead);
-      
-                   faddelems('th',studies_hrow,studies_labels);
-                   studies_tbody = faddelem('tbody',studies_table);
-               }
-
-               let urlState = appState;
-               urlState = setComponent( urlState, config.component );
-               urlState = setStudyTitle(urlState, config.studyTitle);
-               let plant_params = buildParameterList(urlState);
-
-               let url  = '../studies/field_study.html' + buildParameterList(urlState);
-               let icon = config.utf8 || CONST_STUDIES_UTF8;
-               let name = config.studyTitle;
-               let desc = config.studyDesc;
-               let brow = faddelem('tr', studies_tbody);
-
-               let td1 = faddelem('td', brow, { style: 'vertical-align: top;' });
-               faddelem('a', td1, { href: url, innerHTML: icon }); 
-               let td2 = faddelem('td', brow, { style: 'vertical-align: top;' });
-               faddelem('a', td2, { href: url, textContent: name });
-               faddelem('td', brow, { textContent: desc, style: 'white-space: pre-line;' });
-           }
-      }
-
-      faddelem('p', document.body,{innerHTML:'</div>'});
 };
 </script>
  
