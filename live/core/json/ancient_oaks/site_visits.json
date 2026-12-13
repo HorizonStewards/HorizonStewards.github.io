@@ -1,0 +1,64 @@
+{ 
+  "plant_field": "garden list",         "plant_field_value": "yes", 
+  "map_type": "hide",
+  "configurations":     
+  [
+    { 
+        "component": "yard",                  "project": "248418",  
+        "study_title": "Observers",           "study_desc": "All species observed by all observers during site visits or casual visits to this property.", 
+        "title": "Ancient Oaks",              "utf8": "&#128101;",                     
+          "sub_icons": [
+                       { "nm": "plants",      "taxon_id": "47126", "icon": "&#127807;" }, 
+                       { "nm": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+                       { "nm": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+                       { "nm": "beetles",     "taxon_id": "47208", "icon": "&#129714;" }, 
+                       { "nm": "bees",        "taxon_id": "47222", "icon": "&#128029;" }, 
+                       { "nm": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+                       { "nm": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+                       { "nm": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+                       { "nm": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+                       { "nm": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+                       { "nm": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" } ]
+    },
+    {
+        "component": "studies",               "project": "248418",        "utf8": "&#127807;",
+        "study_title": "Associations",        "study_desc": "Running log of fauna observed on plants.  Allows filtering by flora or fauna.  Requires the \"plant that the organism was found on \" observation fields to be populated.",         
+        "field_id": "7623",                   "obs_fields": "7623",
+        "field_name": "plant that the organism was found on",
+        "taxa":
+            [
+              { "taxon_name": "insects",     "taxon_id": "47158", "icon": "&#129439;" }, 
+              { "taxon_name": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+              { "taxon_name": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+              { "taxon_name": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+              { "taxon_name": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+              { "taxon_name": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+              { "taxon_name": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+              { "taxon_name": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" }, 
+              { "taxon_name": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+              { "taxon_name": "beetles",     "taxon_id": "47208", "icon": "&#129714;" },
+              { "taxon_name": "bees",        "taxon_id": "47222", "icon": "&#128029;" }
+            ]
+    },
+    {
+        "component": "visits",                "project": "248418",        "utf8": "&#129488;",
+        "study_title": "Site Visits",         "study_desc": "Visited with the intent of photographing and documenting approximate occurences of early ephemerals.",         
+        "field_id": "9829",                   "obs_fields": "9829",
+        "field_name": "approximate quantity", "default_taxon_id": "47126"
+    }
+  ],
+  "default_sub_icons": 
+  [
+              { "nm": "insects",     "taxon_id": "47158", "icon": "&#129439;" }, 
+              { "nm": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+              { "nm": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+              { "nm": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+              { "nm": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+              { "nm": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+              { "nm": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+              { "nm": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" }, 
+              { "nm": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+              { "nm": "beetles",     "taxon_id": "47208", "icon": "&#129714;" },
+              { "nm": "bees",        "taxon_id": "47222", "icon": "&#128029;" }
+  ]
+}

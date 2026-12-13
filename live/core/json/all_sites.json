@@ -1,0 +1,46 @@
+{ 
+  "default_map_zoom": "9",
+  "configurations":     
+  [
+   {
+        "title": "Woodland Garden Plantings",
+        "component": "plantings",             "project": "289197",        "utf8": "&#127793;",
+        "study_title": "Plantings",           "study_desc": "Native restorative plantings from assessment sites listed below.",         
+        "field_id": "17383",                  "obs_fields": "17383",
+        "field_name": "wild ancestral colony"
+   },
+   {
+        "component": "visits",                "project": "248418",        "utf8": "&#127807;",
+        "study_title": "Ancient Oaks",        "study_desc": "Large woodland area with fairly intact herbaceous and understory layers.",         
+        "field_id": "9829",                   "obs_fields": "9829",
+        "field_name": "approximate quantity", "default_taxon_id": "47126"
+   },
+   {
+        "component": "visits",                "project": "133007",        "utf8": "&#127807;",
+        "study_title": "CWG",                 "study_desc": "Suburban lot with wooded backyard. Honeysuckle first removed 18 years ago.",         
+        "field_id": "9829",                   "obs_fields": "9829",
+        "field_name": "approximate quantity", "default_taxon_id": "47126"
+   },
+   {
+        "component": "visits",                "project": "22501",        "utf8": "&#127807;",
+        "study_title": "JS Place",            "study_desc": "Suburban restoration with developing spicebush / ohio buckeye understory.",         
+        "field_id": "9829",                   "obs_fields": "9829",
+        "field_name": "approximate quantity", 
+        "obs_api_params": "&nelat=39.19058308&nelng=-84.345347267&subview=map&swlat=39.189964063&swlng=-84.34712531626208"
+   }
+  ],
+  "default_sub_icons": 
+  [
+              { "nm": "insects",     "taxon_id": "47158", "icon": "&#129439;" }, 
+              { "nm": "birds",       "taxon_id": "3",     "icon": "&#128038;" }, 
+              { "nm": "amphibians",  "taxon_id": "20978", "icon": "&#128056;" }, 
+              { "nm": "reptiles",    "taxon_id": "26036", "icon": "&#128013;" }, 
+              { "nm": "spiders",     "taxon_id": "47118", "icon": "&#128375;" }, 
+              { "nm": "mammals",     "taxon_id": "40151", "icon": "&#128059;" }, 
+              { "nm": "snails",      "taxon_id": "47115", "icon": "&#128012;" }, 
+              { "nm": "mushrooms",   "taxon_id": "47170", "icon": "&#127812;" }, 
+              { "nm": "butterflies", "taxon_id": "47157", "icon": "&#129419;" }, 
+              { "nm": "beetles",     "taxon_id": "47208", "icon": "&#129714;" },
+              { "nm": "bees",        "taxon_id": "47222", "icon": "&#128029;" }
+  ]
+}
