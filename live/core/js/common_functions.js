@@ -764,13 +764,16 @@ function initAppWithSplash(winurlparams, startCallback) {
         style: 'width: 100%; max-width: 700px; margin: 16px 0; padding: 28px 16px; text-align: center; border: 1px solid var(--color-border); border-radius: 5px; background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
     });
 
+    const inat_title = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />' + 
+                       'iNaturalist Plant Monitoring';
+
     const titleText = (typeof getPlantName === 'function' && getPlantName(appState))
         || (typeof getTaxonName === 'function' && getTaxonName(appState))
         || (typeof getStudyTitle === 'function' && getStudyTitle(appState))
-        || 'iNaturalist Activity';
+        || inat_title;
 
     faddelem('div', container, {
-        textContent: titleText,
+        innerHTML: titleText,
         style: 'font-size: 16px; font-weight: bold; color: var(--color-text); margin-bottom: 16px;'
     });
 
