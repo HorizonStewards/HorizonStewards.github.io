@@ -1,0 +1,92 @@
+<!DOCTYPE html>       
+<html lang="en">    
+ 
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="apple-mobile-web-app-title" content="iNat Journal Intro" />
+<meta name="description" content="iNat Journal Intro" />
+<link rel="apple-touch-icon" sizes="180x180" href="./core/assets/plant-icon-192.png" />
+<link rel="icon" type="image/png"            href="./core/assets/plant-icon-96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml"        href="./core/assets/plant-icon-96.svg" />
+<link rel="shortcut icon"                    href="./core/assets/plant-club.ico" />
+<link rel="manifest"                         href="./core/assets/plant_club.webmanifest" />
+<link rel="stylesheet" href="jsdelivr.net" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+<link rel="stylesheet" href="googleapis.com" />
+<link rel="stylesheet" type="text/css"       href="./core/css/core.css" />
+<title>iNat Journal Intro</title>
+</head>
+ 
+<body>
+<script type="text/javascript"   src="./core/js/ConfigManager.js">     </script>
+<script type="text/javascript"   src="./core/js/api_fetch.js">        </script>
+<script type="text/javascript"   src='./core/js/common_functions.js'> </script>
+
+
+<script>
+let winurlstr         = window.location.href;
+let winurlsearchstr   = window.location.search;
+let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
+let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
+  
+let p_params = winurlparams.get('params') || '';
+let p_name   = winurlparams.get('project_name') || '';
+
+function buildRow(tbody, item, showCategory) {
+  let brow = faddelem('tr', tbody);
+  let td1 = faddelem('td', brow);
+  
+  if (showCategory && item.category) {
+     faddelem('strong', td1, { textContent: item.category });
+  }
+  
+  faddelem('td', brow, { textContent: item.scope ?? '' });
+  
+  let td3 = faddelem('td', brow);
+  let projectUrl = item.getInatUrl();
+
+  if (projectUrl) {
+     faddelem('a', td3, { href: projectUrl, textContent: item.projectName + ' ↗', target: '_blank', rel: 'noopener noreferrer' });
+  } else {
+      td3.textContent = item.projectName ?? '';
+  }
+}
+  
+function buildPage( config ) {
+  
+  if (config && config.list && config.list.length > 0) {
+     faddelem('p', document.body, { textContent: ('This is some text for: ' + p_name  });
+  } else {
+     faddelem('p', document.body, { textContent: 'No projects found in the list.' });
+  }
+}
+
+async function gatherResources() {
+  let json_path = json_root + getParams(appState);
+ 
+  try {
+      // get the configurations
+      const configManager   = await asyncGetConfiguration( json_path );
+     
+      // Pass the data to the buildPage function
+      buildPage( configManager ); 
+
+    } catch (error) {
+      console.error("An error occurred:", error);
+      faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + error.message + '</span>')});
+      throw error;
+    }
+}
+
+let message = validateConfig(appState);
+ 
+if( message ) {
+    faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + message + '</span>')});
+} else {
+    gatherResources();
+}
+  
+</script>
+</body>
+
+</html>
