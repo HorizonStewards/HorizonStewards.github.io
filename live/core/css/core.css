@@ -27,7 +27,8 @@
    }
 
    /* circular inat logo */
-   .inat-badge { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.3em; object-fit: contain; margin-right: 0.35em; }
+   .inat-badge { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.3em; object-fit: contain; margin-right: 0.35em; filter: brightness(0); }
+   @media (prefers-color-scheme: dark) { .inat-badge { filter: none; } }
 
    /**********************************************/
    /* left and right boxes of the header section */
