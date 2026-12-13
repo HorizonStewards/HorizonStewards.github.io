@@ -780,15 +780,15 @@ function initAppWithSplash(winurlparams, startCallback) {
     const launchBtn = faddelem('button', container, {
         type: 'button',
         textContent: 'Launch',
-        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: var(--color-text-invert); background-color: var(--color-brand); border: 1px solid var(--color-border); border-radius: 5px;'
+        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: var(--color-text); background-color: var(--color-base); border: 1px solid var(--color-border); border-radius: 5px;'
     });
 
     launchBtn.addEventListener('mouseover', function() {
-        launchBtn.style.backgroundColor = 'black';
+        launchBtn.style.backgroundColor = 'var(--color-hover)';
     });
 
     launchBtn.addEventListener('mouseout', function() {
-        launchBtn.style.backgroundColor = 'var(--color-brand)';
+        launchBtn.style.backgroundColor = 'var(--color-base)';
     });
 
     launchBtn.addEventListener('click', function() {
