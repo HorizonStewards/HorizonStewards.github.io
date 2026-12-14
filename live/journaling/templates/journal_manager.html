@@ -91,7 +91,7 @@ async function buildPage(manifestData) {
 
       const hasObservers    = configs.some(c => (c.component || '').trim().toLowerCase()   === 'observers');
       const hasStudies      = configs.some(c => (c.component || '').trim().toLowerCase()   === 'studies');
-      const hasInteractions = configs.some(c => (c.study_title || '').trim().toLowerCase() === 'interactions'
+      const hasInteractions = configs.some(c => (c.study_title || '').trim().toLowerCase() === 'interactions');
     
       let linksAdded = 0;
 
