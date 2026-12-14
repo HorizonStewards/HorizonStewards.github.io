@@ -7,7 +7,7 @@
   ],
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
-  "start_url": "../admin/dashboard.html",
+  "start_url": "../../admin/dashboard.html",
   "scope": "../../",
   "display": "standalone"
 }
