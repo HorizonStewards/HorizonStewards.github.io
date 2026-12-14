@@ -85,8 +85,13 @@ function buildPage(xobj, config) {
           urlState = setTaxonId(appState, getMenuId(appState));
       } 
 
-      let titleUrl = './garden_grid.html' + buildParameterList(urlState);
-      let title_3_element = faddelem('a', null, { href: titleUrl });
+      if( config.showStudyGrid === 'widget' ) {
+          let titleUrl = '../admin/widget_grid.html' + buildParameterList(urlState);
+          let title_3_element = faddelem('a', null, { href: titleUrl });
+      } else {
+          let titleUrl = './garden_grid.html' + buildParameterList(urlState);
+          let title_3_element = faddelem('a', null, { href: titleUrl });
+      }
 
       // CSS needs text inside span
       faddelem('span', title_3_element, { textContent: titleText });
