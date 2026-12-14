@@ -51,7 +51,7 @@
 <script>
 async function buildPage(manifestData) {
   faddelem('h2', document.body, { textContent: 'iNaturalist Journal Templates' });
-  faddelem('p', document.body, { textContent: 'Select a journal post template below to preview and copy its embed code:' });
+  faddelem('p', document.body, { textContent: 'Select a project below to view and copy its journal post embed codes:' });
 
   const entries = Array.isArray(manifestData)
     ? manifestData
@@ -71,10 +71,9 @@ async function buildPage(manifestData) {
 
     if (!paramVal) continue;
 
-    // Collapsible group container (remove open: true if you want them collapsed by default)
+    // Collapsible group container (starts collapsed by default)
     const detailsEl = faddelem('details', document.body, {
-      className: 'project-group',
-      open: true
+      className: 'project-group'
     });
 
     faddelem('summary', detailsEl, {
@@ -155,4 +154,3 @@ gatherResources();
 </body>
 
 </html>
-
