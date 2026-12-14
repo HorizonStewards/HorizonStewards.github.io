@@ -1,1 +1,46 @@
- faddelem('p',document.body,{innerHTML:'<iframe src="https://www.google.com/maps/d/embed?mid=12ambBFWuysj82ZfV4bJXzO7z1ttSxoc&ehbc=2E312F&noprof=1" width="95%" height="600"></iframe>'});
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="apple-mobile-web-app-title" content="iNat Journal Intro" />
+<meta name="description" content="iNat Journal Intro" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../core/assets/plant-icon-192.png" />
+<link rel="icon" type="image/png"            href="../../core/assets/plant-icon-96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml"        href="../../core/assets/plant-icon-96.svg" />
+<link rel="shortcut icon"                    href="../../core/assets/plant-club.ico" />
+<link rel="manifest"                         href="../../core/assets/plant_club.webmanifest" />
+<link rel="stylesheet" type="text/css"       href="../../core/css/journal.css" />
+<title>iNat Journal Intro</title>
+</head>
+
+<body>
+<script type="text/javascript" src="../../core/js/common_functions.js"></script>
+<script type="text/javascript" src="../../core/js/store.js"></script>
+<script type="text/javascript" src="../../core/js/ConfigManager.js"></script>
+<script type="text/javascript" src="../../core/js/api_fetch.js"></script>
+
+<script>
+let winurlstr         = window.location.href;
+let winurlsearchstr   = window.location.search;
+let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
+let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
+
+appState = buildStateFromParams(winurlparams);
+</script>
+
+<!-- Floating iPhone-styled preview iframe -->
+<div style="float: right; width: 420px; max-width: 100%; height: 652px; margin: 0 0 20px 24px; border: 12px solid #222; border-radius: 40px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); background-color: #000; box-sizing: border-box;">
+  <iframe src="https://horizonstewards.github.io/live/observers/observer_counts.html?params=monitors&component=observers&outlinks=off&hide_dash=yes" width="420" height="652" style="width: 100%; height: 100%; border: none; display: block;" title="Mobile Preview"></iframe>
+</div>
+
+<div style="clear: both;"></div>
+
+<!-- Secondary Intro Iframe -->
+<div>
+  <iframe src="https://horizonstewards.github.io/live/journaling/templates/intro.html?params=monitors&project_name=Horizon" width="95%" height="700px" style="border: none; display: block;"></iframe>
+</div>
+
+</body>
+</html>
