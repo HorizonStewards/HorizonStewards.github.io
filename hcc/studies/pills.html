@@ -754,38 +754,38 @@ function fresults( xobj, config ) {
                                                                           rec.description + '</div>')});
          }
 
-// render the evidence pills...
-if( p_show_evidence === 'yes' ) {
-    let pillsHtml = '';
+         // render the evidence pills...
+         if( p_show_evidence === 'yes' ) {
+             let pillsHtml = '';
 
-    if( rec.annotations && rec.annotations.length > 0 ) {
-        for( let i = 0; i < rec.annotations.length; i++ ) {
-            if( rec.annotations[i].controlled_attribute_id?.toString() === '22' ) {
-                let valueId = rec.annotations[i].controlled_value_id?.toString() || '';
-                let evidence = EVIDENCE_MAP[valueId] || 'unknown';
+             if( rec.annotations && rec.annotations.length > 0 ) {
+                 for( let i = 0; i < rec.annotations.length; i++ ) {
+                      if( rec.annotations[i].controlled_attribute_id?.toString() === '22' ) {
+                          let valueId = rec.annotations[i].controlled_value_id?.toString() || '';
+                          let evidence = EVIDENCE_MAP[valueId] || 'unknown';
 
-                let urlState = appState;
-                urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
-                urlState = setEvidence(urlState, valueId || 'null');
+                          let urlState = appState;
+                          urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
+                          urlState = setEvidence(urlState, valueId || 'null');
 
-                // Wrap each individual link as its own independent inline pill block
-                pillsHtml += furl2('./pills.html' + buildParameterList(urlState), evidence)
-                             .replace('<a ', '<a class="evidence-pill" ');
-            }
-        }
-    }
+                          // Wrap each individual link as its own independent inline pill block
+                          pillsHtml += furl2('./pills.html' + buildParameterList(urlState), evidence)
+                               .replace('<a ', '<a class="evidence-pill" ');
+                      }
+                 }
+             }
            
-    if( pillsHtml !== '' ) {
-        values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
-    } else {
-        let urlState = appState;
-        urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
-        urlState = setEvidence(urlState, 'null');
-        pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[ none ]')
+             if( pillsHtml !== '' ) {
+                 values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
+             } else {
+                 let urlState = appState;
+                 urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
+                 urlState = setEvidence(urlState, 'null');
+                 pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[ none ]')
                             .replace('<a ', '<a class="evidence-pill" ');
-        values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
-    }
-}
+                 values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
+             }
+         }
 
          if( config.showMonth === 'yes' ) { 
              let month = ''; // Default placeholder if missing or empty 
