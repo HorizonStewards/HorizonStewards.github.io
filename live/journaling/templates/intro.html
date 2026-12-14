@@ -30,26 +30,6 @@ let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
 appState = buildStateFromParams(winurlparams);
   
 let p_name   = winurlparams.get('project_name') || '';
-
-function buildRow(tbody, item, showCategory) {
-  let brow = faddelem('tr', tbody);
-  let td1 = faddelem('td', brow);
-  
-  if (showCategory && item.category) {
-     faddelem('strong', td1, { textContent: item.category });
-  }
-  
-  faddelem('td', brow, { textContent: item.scope ?? '' });
-  
-  let td3 = faddelem('td', brow);
-  let projectUrl = item.getInatUrl();
-
-  if (projectUrl) {
-     faddelem('a', td3, { href: projectUrl, textContent: item.projectName + ' ↗', target: '_blank', rel: 'noopener noreferrer' });
-  } else {
-      td3.textContent = item.projectName ?? '';
-  }
-}
   
 function buildPage( config ) {
   
