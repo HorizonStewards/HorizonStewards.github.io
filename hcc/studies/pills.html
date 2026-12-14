@@ -757,21 +757,25 @@ function fresults( xobj, config ) {
 // render the evidence pills...
 if( p_show_evidence === 'yes' ) {
     let pillsHtml = '';
-    let pillStyle = 'display: inline-block; ' +
-         'max-width: 300px; ' +
-         'margin: 3px; ' +
-         'padding: 4px 12px; ' +
-         'font-size: 13px; ' +
-         'font-family: sans-serif; ' +
-         'font-weight: 500; ' +
-         'border-radius: 9999px; ' +
-         'background-color: #1e293b; ' +
-         'border: 1px solid #334155; ' +
-         'color: #38bdf8; ' + 
-         'text-decoration: none; ' +
-         'overflow: hidden; ' +
-         'text-overflow: ellipsis; ' +
-         'white-space: nowrap;';
+let pillStyle = 'display: inline-flex; ' +
+     'align-items: center; ' +
+     'justify-content: center; ' +
+     'vertical-align: middle; ' +
+     'max-width: 300px; ' +
+     'margin: 3px; ' +
+     'padding: 5px 12px; ' +
+     'font-size: 13px; ' +
+     'line-height: 1; ' +
+     'font-family: sans-serif; ' +
+     'font-weight: 500; ' +
+     'border-radius: 9999px; ' +
+     'background-color: #1e293b; ' +
+     'border: 1px solid #334155; ' +
+     'color: #38bdf8; ' + 
+     'text-decoration: none; ' +
+     'overflow: hidden; ' +
+     'text-overflow: ellipsis; ' +
+     'white-space: nowrap;';
 
     if( rec.annotations && rec.annotations.length > 0 ) {
         for( let i = 0; i < rec.annotations.length; i++ ) {
