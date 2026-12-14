@@ -473,7 +473,7 @@ function fresults( xobj, config ) {
           let urlState = appState; 
           urlState = setEvidence(urlState, ''); 
           urlState = setPage(urlState, '1'); 
-          let resetUrl = './pills_example.html' + buildParameterList(urlState); 
+          let resetUrl = './pills.html' + buildParameterList(urlState); 
 
           // Is a valid, active lifestage filter currently in the URL string? 
           let hasFilter = window.location.search.includes('evidence=') && 
