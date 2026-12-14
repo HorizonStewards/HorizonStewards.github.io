@@ -475,9 +475,10 @@ function fresults( xobj, config ) {
           urlState = setPage(urlState, '1'); 
           let resetUrl = './pills.html' + buildParameterList(urlState); 
 
-          // Is a valid, active lifestage filter currently in the URL string? 
-          let hasFilter = window.location.search.includes('evidence=') && 
-                         !window.location.search.includes('evidence=&'); 
+          // Check the exact 'evidence' URL parameter rather than a substring
+          let searchParams = new URLSearchParams(window.location.search);
+          let evidenceVal = searchParams.get('evidence');
+          let hasFilter = evidenceVal !== null && evidenceVal !== ''; 
 
           let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
 
