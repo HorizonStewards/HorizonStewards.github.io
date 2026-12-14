@@ -778,22 +778,22 @@ if( p_show_evidence === 'yes' ) {
                 let valueId = rec.annotations[i].controlled_value_id?.toString() || '';
                 let evidence = EVIDENCE_MAP[valueId] || 'unknown';
 
+                let urlState = appState;
+                urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
+                urlState = setEvidence(urlState, valueId || 'null');
+
                 // Wrap each individual link as its own independent inline pill block
                 pillsHtml += furl2('./pills.html' + buildParameterList(urlState), evidence)
                              .replace('<a ', '<a style="' + pillStyle + '" ');
             }
         }
+    }
 
-        if( pillsHtml !== '' ) {
-            let urlState = appState; 
-            urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter. 
-        
-            urlState = setEvidence(urlState, valueId || 'null');     
-            let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
-            values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
-        } else {
-            values.push('[none]');
-        }
+    if( pillsHtml !== '' ) {
+        let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
+        values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
+    } else {
+        values.push('[none]');
     }
 }
 
