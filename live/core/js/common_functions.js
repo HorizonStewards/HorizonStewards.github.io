@@ -95,9 +95,51 @@ const CONST_OBSERVATIONS_PER_PAGE           = '100';
 const CONST_SPECIES_COUNTS_PER_PAGE         = '100';
 const CONST_OBSERVATIONS_OBSERVERS_PER_PAGE = '100';
 
-//*************************************************
-// --- GLOBAL HISTORY FIX FOR iNATURALIST EMBED ---
-//*************************************************
+//***************************************************
+// --- dynamic webmanifest for iphone and android ---
+//***************************************************
+(function initDynamicManifest() {
+  const scriptSrc = document.currentScript ? document.currentScript.src : window.location.href;
+  const assetsBase = new URL("../assets/", scriptSrc).href;
+  const appScope = new URL("../../", scriptSrc).href;
+
+  const manifest = {
+    name: document.title || "iNat Monitoring",
+    short_name: "iNat Monitoring",
+    start_url: window.location.href,
+    scope: appScope,
+    display: "standalone",
+    theme_color: "#ffffff",
+    background_color: "#ffffff",
+    icons: [
+      {
+        src: new URL("plant-icon-192.png", assetsBase).href,
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any maskable"
+      },
+      {
+        src: new URL("plant-icon-512.png", assetsBase).href,
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any maskable"
+      }
+    ]
+  };
+
+  // Remove any existing static manifest link so Chrome uses the dynamic one
+  const existingManifest = document.querySelector('link[rel="manifest"]');
+  if (existingManifest) {
+    existingManifest.remove();
+  }
+
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+})();
+
 // --- GLOBAL HISTORY FIX FOR iNATURALIST EMBED ---
 function initHistoryBlocker() {
     
