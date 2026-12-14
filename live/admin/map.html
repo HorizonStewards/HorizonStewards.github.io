@@ -13,7 +13,9 @@
 <link rel="manifest"                         href="../core/assets/plant_club.webmanifest" />
 <meta name="apple-mobile-web-app-capable"    content="no">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" type="text/css"       href="../core/css/leaflet.css" />
 <link rel="stylesheet" type="text/css"       href="../core/css/core.css" />
+<script type="text/javascript" src="../core/js/leaflet.js"></script>
 <title>Monitoring Map</title>
 <style>
     body {
@@ -69,80 +71,62 @@ function buildMenu(config) {
     faddelem('p', document.body).appendChild(navbar);
 }
 
-function initLeafletMap( config ) {
-    // --- SECURE INJECTOR WORKAROUND ---
+function initLeafletMap(config) {
     const buildUrl = (parts) => parts.join('');
-
     const protocol = buildUrl(["https", "://"]);
-    const cdnDomain = buildUrl(["unpkg", ".com"]);
     const osmDomain = buildUrl(["tile", ".openstreetmap.org"]);
     const iNatDomain = buildUrl(["tiles", ".inaturalist.org"]);
 
-    // Dynamically append Leaflet Stylesheet
-    const cssNode = document.createElement('link');
-    cssNode.rel = 'stylesheet';
-    cssNode.href = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.css"]);
-    document.head.appendChild(cssNode);
+    // Parse centerlat and centerlng from config.map_center
+    const centerStr = config.map_center || config.mapCenter || '';
+    const centerParams = new URLSearchParams(centerStr.replace(/^&/, ''));
 
-    // Dynamically append Leaflet Core Engine
-    const jsNode = document.createElement('script');
-    jsNode.src = buildUrl([protocol, cdnDomain, "/leaflet@1.9.4/dist/leaflet.js"]);
-    document.body.appendChild(jsNode);
+    const lat  = parseFloat(centerParams.get('centerlat')) || 39.19;
+    const lng  = parseFloat(centerParams.get('centerlng')) || -84.22;
+    const zoom = parseInt(config.default_map_zoom || config.defaultMapZoom, 10) || 12;
 
-    jsNode.onload = function() {
-        // Parse centerlat and centerlng from config.map_center
-        const centerStr = config.map_center || config.mapCenter || '';
-        const centerParams = new URLSearchParams(centerStr.replace(/^&/, ''));
+    // Instantiate Map centered on your project coordinates
+    const map = L.map('map').setView([lat, lng], zoom);
 
-        const lat  = parseFloat(centerParams.get('centerlat')) || 39.19;
-        const lng  = parseFloat(centerParams.get('centerlng')) || -84.22;
-        const zoom = parseInt(config.default_map_zoom || config.defaultMapZoom, 10) || 12;
+    // Fetch the native OpenStreetMap asset base layer
+    const baseMapUrl = buildUrl([protocol, osmDomain, "/{z}/{x}/{y}.png"]);
+    L.tileLayer(baseMapUrl, {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
 
-        // Instantiate Map centered on your project coordinates
-        const map = L.map('map').setView([lat, lng], zoom);        
+    // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
+    function getInatTileUrl(lifeStage, colorHex) {
+        return buildUrl([
+            protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png", setupMapParams(config),
+            lifeStage,
+            "&color=", encodeURIComponent(colorHex)
+        ]);
+    }
 
-        // Fetch the native OpenStreetMap asset base layer
-        const baseMapUrl = buildUrl([protocol, osmDomain, "/{z}/{x}/{y}.png"]);
-        L.tileLayer(baseMapUrl, {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
+    // Generate Map Overlay Layers
+    const allLayer      = L.tileLayer(getInatTileUrl('', 'green'), { opacity: 0.85 }).addTo(map);
+    const adultLayer    = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=2', 'green'), { opacity: 0.85 });
+    const larvaLayer    = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=6', 'green'), { opacity: 0.85 });
+    const pupaLayer     = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=4', 'green'), { opacity: 0.85 });
+    const eggLayer      = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=7', 'green'), { opacity: 0.85 });
+    const juvenileLayer = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=8', 'green'), { opacity: 0.85 });
+    const nymphLayer    = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=5', 'green'), { opacity: 0.85 });
+    const teneralLayer  = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=3', 'green'), { opacity: 0.85 });
 
-        // LIGHTWEIGHT IMPLEMENTATION: Points endpoint avoids timeouts and layout parsing crashes
-        function getInatTileUrl(lifeStage, colorHex) {
-            return buildUrl([
-                protocol, iNatDomain, "/v1/points/{z}/{x}/{y}.png", setupMapParams(config),
-                lifeStage,
-                "&color=", encodeURIComponent(colorHex)
-            ]);
-        }
-
-        // Generate Map Overlay Layers
-        const allLayer         = L.tileLayer(getInatTileUrl('','green'), { opacity: 0.85 }).addTo(map);
-
-        const adultLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=2', 'green'), { opacity: 0.85 });
-        const larvaLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=6', 'green'), { opacity: 0.85 });
-        const pupaLayer        = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=4', 'green'), { opacity: 0.85 });
-        const eggLayer         = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=7', 'green'), { opacity: 0.85 });
-        const juvenileLayer    = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=8', 'green'), { opacity: 0.85 });
-        const nymphLayer       = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=5', 'green'), { opacity: 0.85 });
-        const teneralLayer     = L.tileLayer(getInatTileUrl('&term_id=1&term_value_id=3', 'green'), { opacity: 0.85 });
-
-        // UI Control Menu mapping
-        const speciesBaseLayers = {
-            "<span style='color: green; font-weight: bold;'>all</span>": allLayer,
-            "<span style='color: green; font-weight: bold;'>adults</span>": adultLayer,
-            "<span style='color: green; font-weight: bold;'>larvae</span>": larvaLayer,
-            "<span style='color: green; font-weight: bold;'>pupae</span>": pupaLayer,
-            "<span style='color: green; font-weight: bold;'>eggs</span>": eggLayer,
-            "<span style='color: green; font-weight: bold;'>juveniles</span>": juvenileLayer,
-            "<span style='color: green; font-weight: bold;'>nymphs</span>": nymphLayer,
-            "<span style='color: green; font-weight: bold;'>tenerals</span>": teneralLayer
-        };
-
-        // Passing speciesBaseLayers as the FIRST argument turns them into radio buttons.
-        L.control.layers(speciesBaseLayers, null, { collapsed: true }).addTo(map);
+    // UI Control Menu mapping
+    const speciesBaseLayers = {
+        "<span style='color: green; font-weight: bold;'>all</span>": allLayer,
+        "<span style='color: green; font-weight: bold;'>adults</span>": adultLayer,
+        "<span style='color: green; font-weight: bold;'>larvae</span>": larvaLayer,
+        "<span style='color: green; font-weight: bold;'>pupae</span>": pupaLayer,
+        "<span style='color: green; font-weight: bold;'>eggs</span>": eggLayer,
+        "<span style='color: green; font-weight: bold;'>juveniles</span>": juvenileLayer,
+        "<span style='color: green; font-weight: bold;'>nymphs</span>": nymphLayer,
+        "<span style='color: green; font-weight: bold;'>tenerals</span>": teneralLayer
     };
+
+    L.control.layers(speciesBaseLayers, null, { collapsed: true }).addTo(map);
 }
 
 function buildPage(config) {
