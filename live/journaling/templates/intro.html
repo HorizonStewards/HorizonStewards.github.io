@@ -54,7 +54,30 @@ function buildRow(tbody, item, showCategory) {
 function buildPage( config ) {
   
   if ( p_name ) {
-     faddelem('p', document.body, { textContent: ('This is some text for: ' + p_name)  });
+     faddelem('p', document.body, { innerHTML: ('Our plant monitoring leaderboard displays counts ' + 
+                  'of a specific type of observation. An observation where the observer records the plant ' + 
+                  'species that an insect is visiting. We love seeing this data because it justifies the ' + 
+                  'lengths we\'ve gone to in restoring this space. The plant species needs to be recorded ' + 
+                  'in the "<b>Plant that the organism was found on</b>" observation field for an insect observation ' + 
+                  'to be counted. If you forget, the ' + p_name + ' data curator will add the information for you ' + 
+                  'provided the curator is to able discern the plant information via your photos.  <br><br>' + 
+
+                  'The curator may add additional data about the type of interaction captured in the observation.  ' +
+                  'What were the actions of the insect while visiting the plant? Was it eating, pollinating, ' + 
+                  'nectaring, hunting, etc. If it was pollinating, are there pollen granuals visible? If so, which ' + 
+                  'part of the insect was the pollen attached to? All of this additional data is valuable to researchers ' + 
+                  'and we\'re trying to show how the centralized curation of crowd-source data might make our data more ' + 
+                  'useful scientifically.<br><br>' + 
+
+                  'An interactive example of the plant monitoring leaderboard is shown alongside this text. The links ' + 
+                  'are clickable and allow navigation through the app. Your counts will advance as you make additional ' + 
+                  'observations of wildlife visiting plants at ' + p_name + '. Just remember to record the plant species in the ' + 
+                  'observation field mentioned above.<br><br>' + 
+
+                  'If you have interest in maintaining a similar iNat database of flora / fauna interactions at home, our ' + 
+                  'team would love to help you set up an iNat account and yard project. Once your yard project is set up, ' + 
+                  'all of our applications can be made available to you and you\'ll appear in a leaderboard with others who ' + 
+                  'are tracking interactions in their yards.' )});
   } else {
      faddelem('p', document.body, { textContent: 'No projects found in the list.' });
   }
