@@ -61,11 +61,18 @@ function buildPage(config) {
 }
 
 async function gatherResources() {
-  let json_path = '../../core/json/journal_manifest';
+  let json_path = '../../core/json/journal_manifest.json';
 
   try {
-    const configManager = await asyncGetConfiguration(json_path);
-    buildPage(configManager);
+    const response = await fetch(json_path);
+    if (!response.ok) {
+      const err = new Error('HTTP ' + response.status);
+      err.status = response.status;
+      throw err;
+    }
+
+    const manifestData = await response.json();
+    buildPage(manifestData);
   } catch (error) {
     console.error("An error occurred:", error);
 
@@ -80,11 +87,9 @@ async function gatherResources() {
   }
 }
 
+
 gatherResources();
+  
 </script>
 </body>
-
-</html>
-
-
 </html>
