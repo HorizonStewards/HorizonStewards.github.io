@@ -13,6 +13,36 @@
 <link rel="manifest"                         href="../../core/assets/plant_club.webmanifest" />
 <link rel="stylesheet" type="text/css"       href="../../core/css/journal.css" />
 <title>iNat Journal Manager</title>
+<style>
+  details.project-group {
+    margin: 14px 0;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+  details.project-group summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222222;
+    background-color: #f9f9f9;
+    user-select: none;
+  }
+  details.project-group summary:hover {
+    background-color: #f2f2f2;
+  }
+  details.project-group[open] summary {
+    border-bottom: 1px solid #dddddd;
+  }
+  details.project-group ul {
+    line-height: 1.8;
+    padding: 10px 16px 10px 32px;
+    margin: 0;
+    font-size: 15px;
+  }
+</style>
 </head>
 
 <body>
@@ -41,15 +71,17 @@ async function buildPage(manifestData) {
 
     if (!paramVal) continue;
 
-    // Render manifest label as a section header
-    faddelem('h3', document.body, {
-      textContent: labelText,
-      style: 'margin: 22px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #dddddd;'
+    // Collapsible group container (remove open: true if you want them collapsed by default)
+    const detailsEl = faddelem('details', document.body, {
+      className: 'project-group',
+      open: true
     });
 
-    const listEl = faddelem('ul', document.body, {
-      style: 'line-height: 1.8; padding-left: 20px; margin: 0 0 16px 0; font-size: 15px;'
+    faddelem('summary', detailsEl, {
+      textContent: labelText
     });
+
+    const listEl = faddelem('ul', detailsEl);
 
     try {
       const cfgResponse = await fetch('../../core/json/' + encodeURIComponent(paramVal) + '.json');
@@ -75,8 +107,6 @@ async function buildPage(manifestData) {
         });
         linksAdded++;
       }
-
-      // Future component templates can be added here (e.g., if (configs.some(c => c.component === 'plants')) { ... })
 
       if (linksAdded === 0) {
         faddelem('li', listEl, {
