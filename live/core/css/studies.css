@@ -105,6 +105,18 @@
   text-decoration: none;
 }
 
+.navbar .inat-badge {
+  height: 1.3em;
+  width: auto;
+  vertical-align: middle;
+  /* Forces pure white (#ffffff) and thickens the SVG outline */
+  filter: brightness(0) invert(1)
+          drop-shadow(0.5px 0 0 #ffffff)
+          drop-shadow(-0.5px 0 0 #ffffff)
+          drop-shadow(0 0.5px 0 #ffffff)
+          drop-shadow(0 -0.5px 0 #ffffff);
+}
+
 .dd_title {
   float: left;
   font-size: 15px;
