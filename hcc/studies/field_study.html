@@ -187,10 +187,11 @@ let winurlparams = new URLSearchParams(winurlsearchstr);
 
 let p_hide_dash = winurlparams.get('hide_dash') || 'no'; 
 let p_without_term_id = winurlparams.get('without_term_id'); 
-let p_not_user_id = winurlparams.get('without_user_id'); 
-let p_show_ls = winurlparams.get('show_ls') || 'no'; 
-let p_show_sex = winurlparams.get('show_sex') || 'no';
-let p_show_notes = winurlparams.get('show_notes') || 'no';
+let p_not_user_id   = winurlparams.get('without_user_id'); 
+let p_show_ls       = winurlparams.get('show_ls') || 'no'; 
+let p_show_sex      = winurlparams.get('show_sex') || 'no';
+let p_show_notes    = winurlparams.get('show_notes') || 'no';
+let p_show_evidence = winurlparams.get('show_evidence') || 'no';
 let p_field = ''; 
 let p_field_value = ''; 
 let field_array = []; 
@@ -467,6 +468,23 @@ function fresults( xobj, config ) {
           merged = 'merged observation field';
       } 
 
+      // evidence of presence column...
+      if( p_show_evidence === 'yes' ) {
+          let urlState = appState; 
+          urlState = setEvidence(urlState, ''); 
+          urlState = setPage(urlState, '1'); 
+          let resetUrl = './field_study.html' + buildParameterList(urlState); 
+
+          // Check the exact 'evidence' URL parameter rather than a substring
+          let searchParams = new URLSearchParams(window.location.search);
+          let evidenceVal = searchParams.get('evidence');
+          let hasFilter = evidenceVal !== null && evidenceVal !== ''; 
+
+          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+
+          labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
+      }
+
       // month column...
       if( config.showMonth === 'yes' ) { 
           let urlState = appState; 
@@ -734,6 +752,39 @@ function fresults( xobj, config ) {
                                                                           'border: 1px solid var(--color-border); ' + 
                                                                           'border-radius: 4px; font-size: 0.9em; line-height: 1.4;">' + 
                                                                           rec.description + '</div>')});
+         }
+
+         // render the evidence pills...
+         if( p_show_evidence === 'yes' ) {
+             let pillsHtml = '';
+
+             if( rec.annotations && rec.annotations.length > 0 ) {
+                 for( let i = 0; i < rec.annotations.length; i++ ) {
+                      if( rec.annotations[i].controlled_attribute_id?.toString() === '22' ) {
+                          let valueId = rec.annotations[i].controlled_value_id?.toString() || '';
+                          let evidence = EVIDENCE_MAP[valueId] || 'unknown';
+
+                          let urlState = appState;
+                          urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
+                          urlState = setEvidence(urlState, valueId || 'null');
+
+                          // Wrap each individual link as its own independent inline pill block
+                          pillsHtml += furl2('./field_study.html' + buildParameterList(urlState), evidence)
+                               .replace('<a ', '<a class="evidence-pill" ');
+                      }
+                 }
+             }
+           
+             if( pillsHtml !== '' ) {
+                 values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
+             } else {
+                 let urlState = appState;
+                 urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
+                 urlState = setEvidence(urlState, 'null');
+                 pillsHtml += furl2('./field_study.html' + buildParameterList(urlState), '[ none ]')
+                            .replace('<a ', '<a class="evidence-pill" ');
+                 values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
+             }
          }
 
          if( config.showMonth === 'yes' ) { 
@@ -1132,7 +1183,7 @@ function setupAPIParams( config ) {
        if( getEvidence(appState) === 'null' ) {
            api_params += '&without_term_id=22';
        } else {
-           api_params += '&term_id=1&term_value_id='  + getEvidence(appState);
+           api_params += '&term_id=22&term_value_id='  + getEvidence(appState);
        }
    }
  
