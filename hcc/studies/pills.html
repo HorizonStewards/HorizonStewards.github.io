@@ -798,7 +798,9 @@ let pillStyle = 'display: inline-flex; ' +
         let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
         values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
     } else {
-        values.push({ innerHTML: '[none]' });    
+        pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[none]')
+                            .replace('<a ', '<a style="' + pillStyle + '" ');
+        values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
     }
 }
 
