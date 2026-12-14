@@ -46,6 +46,20 @@ const LIFE_STAGE_MAP = {
   '16': 'submiago'
 };
 
+const EVIDENCE_MAP = {
+  '23': 'feather',
+  '24': 'organism',
+  '25': 'scat',
+  '26': 'track',
+  '27': 'bone',
+  '28': 'molt',
+  '29': 'gall',
+  '30': 'egg',
+  '31': 'hair',
+  '32': 'leafmine',
+  '35': 'construction'
+};
+
 const SEX_MAP = {
   '10': 'female',
   '11': 'male',
