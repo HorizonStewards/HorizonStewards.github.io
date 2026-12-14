@@ -34,29 +34,31 @@ let p_outlinks     = winurlparams.get('outlinks') || 'on';
 
 appState       = buildStateFromParams(winurlparams);
 
-var api_base   = 'https://api.inaturalist.org/v1/observations'
+var api_base   = 'https://inaturalist.org';
 
-// don't show organsims that have only been id'd to genus and above, otherwise the number's
-// won't match other counts
-//winurlparams.append('lrank', 'subspecies');
-
-// defaults for grid
-var cellpx       = 122;
+// defaults for grid (updated by calculateGridDimensions)
+var targetCellPx = 122;
 var spacerpx     =   4;
 var rows         =  30;
 var columns      =   3;
+var cellpx       = targetCellPx;
 var recsmax      = columns * rows - 1;
 
-winurlparams.append('per_page',recsmax);
+function calculateGridDimensions() {
+    let navEl = document.querySelector('.navbar');
+    let availableWidth = navEl ? navEl.offsetWidth : Math.min(700, document.documentElement.clientWidth - 16);
+    availableWidth = Math.max(375, Math.min(700, availableWidth));
+
+    columns = Math.max(3, Math.floor((availableWidth + spacerpx) / (targetCellPx + spacerpx)));
+    cellpx  = Math.floor((availableWidth - spacerpx * (columns - 1)) / columns);
+    recsmax = columns * rows - 1;
+}
 
 function buildMenu( config ) {
 
   // Create the main navbar container
   let navbar = document.createElement('div');    
   navbar.className = 'navbar v2-menu';
-
-  // needed for map home icon nav
-  let returnTo = encodeURIComponent(window.location.href);
    
   if( config.mapType !== 'hide' ) {
       let url = '../admin/map.html' + buildParameterList(appState);
@@ -73,8 +75,6 @@ function buildMenu( config ) {
 }
 
 function buildPage( data, config ) {  
-   buildMenu( config ); 
-
    buildGrid(data, setupAPIParams(config), null, p_outlinks );
 
    // Restore the correct observer_activity.html link after grid.js overwrites #home-link
@@ -97,13 +97,12 @@ function setupAPIParams( config ) {
         if( config.defaultTaxonId ) { api_params += '&taxon_id=' + config.defaultTaxonId; }
     }
 
-    // possibly the place_id will need to come from the session eventually...
-    // if there's a garden with multiple places.
     if( config.defaultPlace    ) { api_params += '&place_id=' + config.defaultPlace; }  
-    if( getUser(appState)               ) { api_params += '&user_id='  + getUser(appState); }  
+    if( getUser(appState)      ) { api_params += '&user_id='  + getUser(appState); }  
     if( config.faunaAPIParams  ) { api_params += config.faunaAPIParams; }
   
     api_params += '&field:'+config.fieldName+'=' + getPlantId(appState);
+    api_params += '&per_page=' + recsmax;
 
     return api_params;
 }
@@ -112,21 +111,22 @@ async function gatherResources() {
   let json_path = json_root + getParams(appState);
  
   try {
-   
-      // Await the result of getObservations() and store the actual data
       const config  = await asyncGetConfiguration( json_path, getComponent(appState) );
       console.log('full config title: ' + config.getFullTitle());
+
+      buildMenu( config );
+      calculateGridDimensions();
+
       const api_params    = setupAPIParams( config );
-      const api_url       = api_base+api_params;
+      const api_url       = api_base + api_params;
       console.log('api url: ' + api_url);
       const obs_data      = await apiFetch( api_url ); 
      
-      // Pass the data to the buildPage function
       buildPage(obs_data, config); 
 
     } catch (error) {
       console.error("An error occurred:", error);
-      faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + error.message + '</span>')}); 
+      faddelem('p',document.body,{innerHTML:('<span id="error">⚠<br>' + error.message + '</span>')}); 
       throw error;
     }
 }
@@ -134,12 +134,13 @@ async function gatherResources() {
 let message = validateObservers(appState);
  
 if( message ) {
-    faddelem('p',document.body,{innerHTML:('<span id="error">&#9888;<br>' + message + '</span>')}); 
+    faddelem('p',document.body,{innerHTML:('<span id="error">⚠<br>' + message + '</span>')}); 
 } else {
     initAppWithSplash(winurlparams, gatherResources);
 }
  
 </script>
+
 </body>
 
 </html>
