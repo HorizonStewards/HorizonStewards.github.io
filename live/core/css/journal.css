@@ -23,7 +23,6 @@ html, body {
 
 p {
   width: 100%;
-  max-width: 700px;
   margin: 0 0 12px 0;
   color: #333333;
 }
@@ -49,7 +48,6 @@ a:focus {
 /* iNaturalist Striped Table Styling */
 table {
   width: 100%;
-  max-width: 700px;
   border-collapse: collapse;
   margin: 14px 0;
   background-color: #ffffff;
