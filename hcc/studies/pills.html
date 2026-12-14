@@ -757,25 +757,6 @@ function fresults( xobj, config ) {
 // render the evidence pills...
 if( p_show_evidence === 'yes' ) {
     let pillsHtml = '';
-let pillStyle = 'display: inline-flex; ' +
-     'align-items: center; ' +
-     'justify-content: center; ' +
-     'vertical-align: middle; ' +
-     'max-width: 300px; ' +
-     'margin: 3px; ' +
-     'padding: 5px 12px; ' +
-     'font-size: 13px; ' +
-     'line-height: 1; ' +
-     'font-family: sans-serif; ' +
-     'font-weight: 500; ' +
-     'border-radius: 9999px; ' +
-     'background-color: #1e293b; ' +
-     'border: 1px solid #334155; ' +
-     'color: #38bdf8; ' + 
-     'text-decoration: none; ' +
-     'overflow: hidden; ' +
-     'text-overflow: ellipsis; ' +
-     'white-space: nowrap;';
 
     if( rec.annotations && rec.annotations.length > 0 ) {
         for( let i = 0; i < rec.annotations.length; i++ ) {
@@ -789,22 +770,20 @@ let pillStyle = 'display: inline-flex; ' +
 
                 // Wrap each individual link as its own independent inline pill block
                 pillsHtml += furl2('./pills.html' + buildParameterList(urlState), evidence)
-                             .replace('<a ', '<a style="' + pillStyle + '" ');
+                             .replace('<a ', '<a class="evidence-pill" ');
             }
         }
     }
-
-    let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
            
     if( pillsHtml !== '' ) {
-        values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
+        values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
     } else {
         let urlState = appState;
         urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
         urlState = setEvidence(urlState, 'null');
         pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[ none ]')
-                            .replace('<a ', '<a style="' + pillStyle + '" ');
-        values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
+                            .replace('<a ', '<a class="evidence-pill" ');
+        values.push({ innerHTML: '<div class="pill-container">' + pillsHtml + '</div>' });
     }
 }
 
