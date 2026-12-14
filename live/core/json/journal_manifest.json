@@ -5,6 +5,11 @@
     "projectName": "Horizon"
   },
   {
+    "params": "grail",
+    "label": "Grailville",
+    "projectName": "Grailville"
+  },
+  {
     "params": "rl",
     "label": "Cincinnati Nature Center",
     "projectName": "CNC"
