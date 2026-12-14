@@ -95,9 +95,9 @@ if (missingParams.length > 0) {
     + '&project_name='
     + encodeURIComponent(projectName);
 
-  const fallbackUrl = 'https://horizonstewards.github.io/live/observers/observer_counts.html?params='
+  /*const fallbackUrl = 'https://horizonstewards.github.io/live/observers/observer_counts.html?params='
     + encodeURIComponent(paramConfig)
-    + '&component=observers';
+    + '&component=observers';*/
 
   // Populate the live preview iframes
   document.getElementById('preview-mobile').src = mobileUrl;
@@ -111,8 +111,8 @@ if (missingParams.length > 0) {
     '<div style="overflow: hidden; min-width: 280px;">\n' +
     '  <iframe src="' + introUrl + '" width="100%" height="680" style="width: 100%; height: 680px; border: none; display: block;" title="Journal Intro"></iframe>\n' +
     '</div>\n\n' +
-    '<div style="clear: both;"></div>\n\n' +
-    '<p><a href="' + fallbackUrl + '" target="_blank" rel="noopener">Open the interactive ' + projectName + ' Plant Monitoring App &nearr;</a></p>';
+    '<div style="clear: both;"></div>\n\n';
+    //'<p><a href="' + fallbackUrl + '" target="_blank" rel="noopener">Open the interactive ' + projectName + ' Plant Monitoring App &nearr;</a></p>';
 
   document.getElementById('journal-embed-code').textContent = embedSnippet;
 
