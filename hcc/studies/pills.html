@@ -802,7 +802,7 @@ let pillStyle = 'display: inline-flex; ' +
         let urlState = appState;
         urlState = setPage(urlState, '1'); // set the page to 1 anytime they choose to filter.
         urlState = setEvidence(urlState, 'null');
-        pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[none]')
+        pillsHtml += furl2('./pills.html' + buildParameterList(urlState), '[ none ]')
                             .replace('<a ', '<a style="' + pillStyle + '" ');
         values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
     }
