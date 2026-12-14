@@ -90,9 +90,9 @@ if (missingParams.length > 0) {
   const introHtml = '' + escapeHtml(projectName) + ' Field Study\n' +
     'Enter your journal introduction text here. You can include standard HTML tags like paragraphs, bold text, and lists.';
   
-  const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params='
-    + encodeURIComponent(paramConfig)
-    + '&component=' + COMPONENT_STUDIES' + '&studytitle=interactions&outlinks=off&hide_dash=yes';
+  const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params=' + 
+        encodeURIComponent(paramConfig) + 
+        '&component=' + COMPONENT_STUDIES + '&studytitle=interactions&outlinks=off&hide_dash=yes';
 
   // Populate the live preview
   document.getElementById('preview-intro-text').innerHTML = introHtml;
