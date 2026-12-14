@@ -30,19 +30,6 @@
    .inat-badge { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.3em; object-fit: contain; margin-right: 0.35em; filter: brightness(0); }
    @media (prefers-color-scheme: dark) { .inat-badge { filter: none; } }
 
-#main {
-  width: calc(100vw - 16px);
-  min-width: 375px;
-  max-width: 700px;
-}
-
-p {
-  width: 100%;
-  min-width: 375px;
-  max-width: 700px;
-  margin: 0.7em 0;
-}
-
    /**********************************************/
    /* left and right boxes of the header section */
    /**********************************************/
@@ -60,7 +47,7 @@ p {
 
 
    #key { color:var(--color-text-link); }
-   /*#main { width:fit-content; min-width:375px; }*/
+   #main { width:fit-content; min-width:375px; }
    #home { font-size:16px; margin-left:auto; }
    #topright { float:right; padding-right:15px; }
    #toprightbold { float:right; padding-right:15px; font-weight:bold; }
@@ -95,7 +82,7 @@ p {
    .mini_photo2 { height:54px; width:54px; border-radius: 5px 5px 5px 5px; }
    .nav_photo { height:30px; width:30px; border-radius: 5px 5px 5px 5px; }
    /* img { margin:0; padding:0; border:0; } */
-   /*p { width: fit-content; min-width: 375px; margin: 0.7em 0; }*/
+   p { width: fit-content; min-width: 375px; margin: 0.7em 0; }
    a { text-decoration:none; color:var(--color-text-link); }
    a:hover { background:var(--color-hover); }
    #nav { margin-left:-8px; position:-webkit-sticky /*Safari*/; position:sticky; left:0; bottom:0; background:var(--color-base-translucent); width:188px; height:52px; border-radius:14px; }
