@@ -2,7 +2,7 @@
       background: var(--color-base); 
       color: var(--color-text);
       font: 14px Sans-Serif;
-      --color-base: white;
+      --color-base: white; 
       --color-alt: whitesmoke;
       --color-brand: #333;
       --color-text: black;
