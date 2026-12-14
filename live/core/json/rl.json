@@ -9,7 +9,6 @@
         "study_title": "Ephemerals",          "study_desc": "Documenting the wildlife observed visiting woodland ephemerals.",         
         "project": "275304,275332",           "insect_project": "275304,275332", 
         "field_id": "7623",                   "field_name": "plant that the organism was found on",
-        "show_study_grid": "widget",
         "places": 
            [
               { "place_name": "rowe woods",     "place_id": "128707" }, 
