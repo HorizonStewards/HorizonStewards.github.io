@@ -305,11 +305,10 @@ function buildMenu2( results, config ) {
       }
 
       if( p_hide_dash === 'no' ) {
-          const inat_logo = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />';
           let homeState   = clearForDashParams(appState);
           let homeUrl     = '../admin/dashboard.html';
           console.log('utf8 ' + config.home_utf8);
-          buildNavHome( navbar, homeUrl, homeState, config, inat_logo );
+          buildNavHome( navbar, homeUrl, homeState, config, '&#x276E; Back' );
       }
 
       // Append the DOM nodes to the body
