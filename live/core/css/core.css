@@ -359,3 +359,40 @@
         z-index: 1;
         border-radius: 5px; 
     }
+
+/* pills on field_study table */
+.pill-container {
+    max-width: 300px;
+    white-space: normal;
+    padding: 4px;
+}
+
+a.evidence-pill,
+a.evidence-pill:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    max-width: 300px;
+    margin: 3px;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 1;
+    font-family: sans-serif;
+    font-weight: 500;
+    border-radius: 9999px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #38bdf8;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.evidence-pill:hover {
+    background-color: #334155;
+    color: #7dd3fc;
+    text-decoration: none;
+}
+/* end pills */
