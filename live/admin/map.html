@@ -58,7 +58,7 @@ let p_hide_map_dash   = winurlparams.get('hide_map_dash') || 'no';
 
 appState = buildStateFromParams(winurlparams);
 
-function buildMenu(config) {
+function buildMenu(config, container = document.body) {
 
     // Create the main navbar container
     let navbar = document.createElement('div');
@@ -67,16 +67,26 @@ function buildMenu(config) {
     if (p_hide_map_dash === 'yes') {
         let title = (config && (config.getSubTitle() || config.title)) || 'Invasive NA Species in Europe';
         buildNavTitle(navbar, title);
-        faddelem('p', document.body).appendChild(navbar);
+        faddelem('p', container).appendChild(navbar);
         return;
     }
 
     // Build the Home Link
-    let returnUrl = document.referrer ? new URL(document.referrer).pathname : '../admin/dashboard.html';
     buildNavHome(navbar, returnUrl, appState);
 
-    // Append the DOM nodes to the body
-    faddelem('p', document.body).appendChild(navbar);
+    // Append the DOM nodes to the container
+    faddelem('p', container).appendChild(navbar);
+}
+
+function buildPage(config) {
+    let mainDiv = faddelem('div', document.body, { id: 'main' });
+    buildMenu(config, mainDiv);
+
+    // Append map container to #main matching your page flow
+    let mapDiv = faddelem('div', null, { id: 'map' });
+    faddelem('p', mainDiv).appendChild(mapDiv);
+
+    initLeafletMap(config);
 }
 
 function initLeafletMap(config) {
@@ -135,16 +145,6 @@ function initLeafletMap(config) {
     };
 
     L.control.layers(speciesBaseLayers, null, { collapsed: true }).addTo(map);
-}
-
-function buildPage(config) {
-    buildMenu(config);
-
-    // Append map container to body matching your page flow
-    let mapDiv = faddelem('div', null, { id: 'map' });
-    faddelem('p', document.body).appendChild(mapDiv);
-
-    initLeafletMap(config);
 }
 
 function setupMapParams( config ) {
