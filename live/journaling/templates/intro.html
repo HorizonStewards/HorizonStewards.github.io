@@ -53,7 +53,7 @@ function buildRow(tbody, item, showCategory) {
   
 function buildPage( config ) {
   
-  if (config && config.list && config.list.length > 0) {
+  if ( p_name ) {
      faddelem('p', document.body, { textContent: ('This is some text for: ' + p_name)  });
   } else {
      faddelem('p', document.body, { textContent: 'No projects found in the list.' });
@@ -65,6 +65,11 @@ async function gatherResources() {
 
   if (!getParams(appState)) {
       faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>Missing required parameter: params=  The value in the params url parameter must match a configuration file of type .json stored in \"json_path\".  </span>' });
+      return;
+  }
+
+  if ( !p_name ) {
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>A name for the project to be used in the generated journal text must be passed in as a url parameter.  <br>There was no project name specified in the \"project_name=\" parameter.  <br>Please pass in \"project_name=xxxxxxx\" as a url parameter (where xxxxxxx is the project name).  The value in the params url parameter must match a configuration file of type .json stored in \"json_path\".  </span>' });
       return;
   }
  
