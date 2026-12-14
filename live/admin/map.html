@@ -46,7 +46,7 @@ let winurlstr = window.location.href;
 let winurlsearchstr = window.location.search;
 let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams = new URLSearchParams(winurlsearchstr.substring(1));
-let p_hide_dash   = winurlparams.get('hide_dash') || 'no';
+let p_hide_map_dash   = winurlparams.get('hide_map_dash') || 'no';
 
 appState = buildStateFromParams(winurlparams);
 
@@ -56,7 +56,7 @@ function buildMenu(config) {
     let navbar = document.createElement('div');
     navbar.className = 'navbar v2-menu';
 
-    if (p_hide_dash === 'yes') {
+    if (p_hide_map_dash === 'yes') {
         let title = (config && (config.getSubTitle() || config.title)) || 'Invasive NA Species in Europe';
         buildNavTitle(navbar, title);
         faddelem('p', document.body).appendChild(navbar);
