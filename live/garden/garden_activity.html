@@ -85,12 +85,15 @@ function buildPage(xobj, config) {
           urlState = setTaxonId(appState, getMenuId(appState));
       } 
 
+      let titleUrl = '';
+      let title_3_element = '';
+
       if( config.showStudyGrid === 'widget' ) {
-          let titleUrl = '../admin/widget_grid.html' + buildParameterList(urlState);
-          let title_3_element = faddelem('a', null, { href: titleUrl });
+          titleUrl = '../admin/widget_grid.html' + buildParameterList(urlState);
+          title_3_element = faddelem('a', null, { href: titleUrl });
       } else {
-          let titleUrl = './garden_grid.html' + buildParameterList(urlState);
-          let title_3_element = faddelem('a', null, { href: titleUrl });
+          titleUrl = './garden_grid.html' + buildParameterList(urlState);
+          title_3_element = faddelem('a', null, { href: titleUrl });
       }
 
       // CSS needs text inside span
