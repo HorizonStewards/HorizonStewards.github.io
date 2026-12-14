@@ -69,7 +69,7 @@ async function gatherResources() {
   }
 
   if ( !p_name ) {
-      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>A name for the project to be used in the generated journal text must be passed in as a url parameter.  <br>There was no project name specified in the \"project_name=\" parameter.  <br>Please pass in \"project_name=xxxxxxx\" as a url parameter (where xxxxxxx is the project name).  The value in the params url parameter must match a configuration file of type .json stored in \"json_path\".  </span>' });
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>A name for the project to be used in the generated journal text must be passed in as a url parameter.  <br>There was no project name specified in the \"project_name=\" parameter.  <br>Please pass in \"project_name=xxxxxxx\" as a url parameter (where xxxxxxx is the project name).  </span>' });
       return;
   }
  
