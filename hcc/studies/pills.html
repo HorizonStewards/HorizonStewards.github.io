@@ -753,45 +753,43 @@ function fresults( xobj, config ) {
                                                                           rec.description + '</div>')});
          }
 
-         // render the tag pills...
-         if( p_evidence === 'yes' ) { 
-             let valueId = ''; 
+// render the evidence pills...
+if( p_evidence === 'yes' ) {
+    let pillsHtml = '';
+    let pillStyle = 'display: inline-block; ' +
+         'max-width: 300px; ' +
+         'margin: 3px; ' +
+         'padding: 4px 12px; ' +
+         'font-size: 13px; ' +
+         'font-family: sans-serif; ' +
+         'font-weight: 500; ' +
+         'border-radius: 9999px; ' +
+         'background-color: #1e293b; ' +
+         'border: 1px solid #334155; ' +
+         'color: #38bdf8; ' + 
+         'text-decoration: none; ' +
+         'overflow: hidden; ' +
+         'text-overflow: ellipsis; ' +
+         'white-space: nowrap;';
 
-             for (let i = 0; i < rec.tags.length; i++) {
-                 if (rec.tags[i]) {
-                     let urlState = appState;
-                     urlState = setPage(urlState, '1');
-                     urlState = setTag(urlState, rec.tags[i]);
-        
-                     // This is the clean pill styling (NO importants)
-                     let pillStyle = 'display: inline-block; ' +
-                        'max-width: 300px; ' +
-                        'margin: 3px; ' +
-                        'padding: 4px 12px; ' +
-                        'font-size: 13px; ' +
-                        'font-family: sans-serif; ' +
-                        'font-weight: 500; ' +
-                        'border-radius: 9999px; ' +
-                        'background-color: #1e293b; ' +
-                        'border: 1px solid #334155; ' +
-                        'color: #38bdf8; ' + 
-                        'text-decoration: none; ' +
-                        'overflow: hidden; ' +
-                        'text-overflow: ellipsis; ' +
-                        'white-space: nowrap;';
+    if( rec.annotations && rec.annotations.length > 0 ) {
+        for( let i = 0; i < rec.annotations.length; i++ ) {
+            if( rec.annotations[i].controlled_attribute_id?.toString() === '22' ) {
+                let valueId = rec.annotations[i].controlled_value_id?.toString() || '';
+                let evidence = EVIDENCE_MAP[valueId] || 'unknown';
 
-                     // Wrap each individual link as its own independent inline pill block
-                     valueId += furl2('./pills.html' + buildParameterList(urlState), rec.tags[i])
-                                       .replace('<a ', '<a style="' + pillStyle + '" ');
-                 }
-             }
+                // Wrap each individual link as its own independent inline pill block
+                pillsHtml += furl2('./pills.html' + buildParameterList(urlState), evidence)
+                             .replace('<a ', '<a style="' + pillStyle + '" ');
+            }
+        }
 
-             // Mirroring your working description box: One outer div wrapper with white-space: normal
-             let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
-             valueId = '<div style="' + containerStyle + '">' + valueId + '</div>';
-
-             values.push({ innerHTML: valueId });
-         } 
+        if( pillsHtml !== '' ) {
+            let containerStyle = 'max-width: 300px; white-space: normal; padding: 4px;';
+            values.push({ innerHTML: '<div style="' + containerStyle + '">' + pillsHtml + '</div>' });
+        }
+    }
+}
 
          if( config.showMonth === 'yes' ) { 
              let month = ''; // Default placeholder if missing or empty 
