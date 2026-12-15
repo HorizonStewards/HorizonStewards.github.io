@@ -418,7 +418,7 @@ function buildPage( xobj ) {
 function setupAPIParams() {
    let api_params = '';
 
-   api_params += '?project_id=' + p_project;
+   api_params += '&project_id=' + p_project;
 
    // --- Consolidated iNat Multi-Field API Builder ---
    const initialParams = new URLSearchParams(window.location.search);
@@ -475,8 +475,13 @@ function setupAPIParams() {
 }
 
 async function gatherResources() {
-   let api_base = 'https://inaturalist.org';
+   let api_base  = 'https://api.inaturalist.org/v2/observations?fields=all';
 
+   if (!p_project) {
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>Project url param missing.</span>' });
+      return;
+   }
+   
    try {
       const api_params = setupAPIParams();
       const api_url = api_base + api_params;
