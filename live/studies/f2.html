@@ -213,14 +213,14 @@ let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams = new URLSearchParams(winurlsearchstr);
 let url = window.location.origin + window.location.pathname;
 
-function buildMenu(results, config) {
+function buildMenu(results) {
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
    if (typeof p_hide_dash !== 'undefined' && p_hide_dash === 'no') {
       let homeState = clearForDashParams(appState);
       let homeUrl = '../admin/dashboard.html';
-      buildNavHome(navbar, homeUrl, homeState, config, '<strong>&#x276E; Back</strong>');
+      buildNavHome(navbar, homeUrl, homeState, null, '<strong>&#x276E; Back</strong>');
       faddelem('p', document.body).appendChild(navbar);
    }
 }
@@ -232,7 +232,7 @@ function getAnnotationText(annotations, attrId) {
    return matches.map(m => (m.controlled_value && m.controlled_value.label) ? m.controlled_value.label : m.controlled_value_id).join(', ');
 }
 
-function buildRowCells(obs, rowIndex, config) {
+function buildRowCells(obs, rowIndex) {
    let cells = [];
    const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
 
@@ -288,21 +288,7 @@ function buildRowCells(obs, rowIndex, config) {
       cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
    }
 
-   // 8. Month
-   if (config && config.showMonth === 'yes') {
-      const monthVal = obs.observed_on_details && obs.observed_on_details.month ? obs.observed_on_details.month : '-';
-      cells.push({ innerText: String(monthVal) });
-   }
-
-   // 9. Date & Field Notes (conditional)
-   if (getComponent(appState) === COMPONENT_VISITS || (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes')) {
-      if (getComponent(appState) === COMPONENT_VISITS) {
-         cells.push({ innerText: obs.observed_on || '-' });
-      }
-      cells.push({ innerText: obs.description || '' });
-   }
-
-   // 10. Observer (clickable to filter by user)
+   // 8. Observer (clickable to filter by user)
    if (obs.user && obs.user.login) {
       let rowUserState = setUser(appState, String(obs.user.id));
       rowUserState = setPage(rowUserState, '1');
@@ -317,7 +303,7 @@ function buildRowCells(obs, rowIndex, config) {
    return cells;
 }
 
-function buildPage(xobj, config) {
+function buildPage( xobj ) {
    let results = xobj.results;
 
    if (results && results.length > 0) {
@@ -328,7 +314,7 @@ function buildPage(xobj, config) {
       let page_prev = (page_curr > 1) ? page_curr - 1 : null;
       let page_next = (page_curr < page_max) ? page_curr + 1 : null;
 
-      buildMenu(results, config);
+      buildMenu(results);
 
       let iconHtml = 'ⓧ';
       let searchParams = new URLSearchParams(window.location.search);
@@ -376,24 +362,6 @@ function buildPage(xobj, config) {
          labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
       }
 
-      // Month column
-      if (config && config.showMonth === 'yes') {
-         let urlState = setMonth(appState, '');
-         urlState = setPage(urlState, '1');
-         let resetUrl = './field_study.html' + buildParameterList(urlState);
-         let hasFilter = Boolean(searchParams.get('month'));
-         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-         labels.push({ innerHTML: '<span class="filterable-header">Month' + resetLink + '</span>' });
-      }
-
-      // Date & Field Notes columns
-      if (getComponent(appState) === COMPONENT_VISITS || (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes')) {
-         if (getComponent(appState) === COMPONENT_VISITS) {
-            labels.push({ innerText: 'Date' });
-         }
-         labels.push({ innerText: 'Field Notes' });
-      }
-
       // Observer column
       let obsState = setUser(appState, '');
       obsState = setPage(obsState, '1');
@@ -413,7 +381,7 @@ function buildPage(xobj, config) {
 
       for (let q = 0; q < results.length; q++) {
          let brow = faddelem('tr', tbody);
-         let rowCells = buildRowCells(results[q], startIndex + q, config);
+         let rowCells = buildRowCells(results[q], startIndex + q);
          faddelems('td', brow, rowCells);
       }
 
@@ -440,10 +408,10 @@ function buildPage(xobj, config) {
 <script type="text/javascript" src="../core/js/api_fetch.js"></script>
 
 <script>
-function setupAPIParams(config) {
+function setupAPIParams() {
    let api_params = '';
 
-   api_params += '?project_id=' + config.project;
+   api_params += '?project_id=' + p_project;
 
    // --- Consolidated iNat Multi-Field API Builder ---
    const initialParams = new URLSearchParams(window.location.search);
@@ -451,14 +419,6 @@ function setupAPIParams(config) {
    const initialValues = initialParams.getAll('fieldvalue');
 
    const lowerCaseNames = initialNames.map(name => name.toLowerCase());
-
-   // Core Rule: If the URL has no active filters (First Entrance), use config defaults
-   if (config.fieldName && !lowerCaseNames.includes(config.fieldName.toLowerCase())) {
-      api_params += '&field:' + config.fieldName;
-      if (config.fieldValue) {
-         api_params += '=' + encodeURIComponent(config.fieldValue);
-      }
-   }
 
    // Sequential Loop: Process remaining filters in the URL bar
    initialNames.forEach((name, index) => {
@@ -468,38 +428,6 @@ function setupAPIParams(config) {
       }
    });
 
-   if (getObsDate(appState)) { api_params += '&on=' + getObsDate(appState); }
-
-   if (getUser(appState)) {
-      api_params += '&user_id=' + getUser(appState);
-   } else if (config.userId) {
-      api_params += '&user_id=' + config.userId;
-   }
-
-   api_params += getPlaceMenuIdParam(appState, '&place_id=');
-
-   if (getTaxonId(appState)) {
-      api_params += '&taxon_id=' + getTaxonId(appState);
-   } else if (getMenuId(appState)) {
-      api_params += '&taxon_id=' + getMenuId(appState);
-   } else if (config.defaultTaxonId) {
-      api_params += '&taxon_id=' + config.defaultTaxonId;
-   }
-
-   if (getActivityFilter(appState)) {
-      api_params += getFilterAPIParams(config);
-   }
-
-   if (config.defaultPlace) { api_params += '&place_id=' + config.defaultPlace; }
-
-   // Filter for month
-   if (getMonth(appState)) {
-      if (getMonth(appState) !== 'null') {
-         api_params += '&month=' + getMonth(appState);
-      }
-   } else if (config.defaultMonths) {
-      api_params += '&month=' + config.defaultMonths;
-   }
 
    // Filter for life stage annotation
    if (getLifeStage(appState)) {
@@ -531,12 +459,6 @@ function setupAPIParams(config) {
    if (typeof p_without_term_id !== 'undefined' && p_without_term_id) { api_params += '&without_term_id=' + p_without_term_id; }
    if (typeof p_not_user_id !== 'undefined' && p_not_user_id) { api_params += '&not_user_id=' + p_not_user_id; }
 
-   if (config.obsAPIParams) { api_params += config.obsAPIParams; }
-
-   if (config.identifyEnabled === 'yes') {
-      identify_params = api_params;
-   }
-
    api_params += getPageParam(appState, '&page=');
    api_params += '&per_page=' + CONST_OBSERVATIONS_PER_PAGE;
 
@@ -549,12 +471,12 @@ async function gatherResources() {
    let api_base = 'https://inaturalist.org';
 
    try {
-      const api_params = setupAPIParams(config);
+      const api_params = setupAPIParams();
       const api_url = api_base + api_params;
       console.log('api url: ' + api_url);
       const obs_data = await apiFetch(api_url);
 
-      buildPage(obs_data, config);
+      buildPage(obs_data);
    } catch (error) {
       console.error('An error occurred:', error);
       faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>' + error.message + '</span>' });
