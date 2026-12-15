@@ -753,9 +753,11 @@ function buildObservationCounts( brow, rec, url ) {
 }
 
 function initAppWithSplash(winurlparams, startCallback) {
-const msg = document.createElement('p');
-msg.textContent = 'isTop: ' + (window.self === window.top) + ' | ref: ' + document.referrer + ' | frames: ' + window.parent.frames.length;
-document.body.prepend(msg);
+    const msg = document.createElement('p');
+    msg.style.cssText = 'background: yellow; color: black; padding: 10px; font-weight: bold;';
+    msg.textContent = 'isTop: ' + (window.self === window.top) + ' | ref: ' + document.referrer + ' | frames: ' + window.parent.frames.length;
+    document.body.prepend(msg);
+    return;
   
     console.log('SPLASH CHECK:', {
         isTop: window.self === window.top,
