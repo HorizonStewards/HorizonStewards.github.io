@@ -605,20 +605,28 @@ function setupAPIParams() {
    api_params += '&project_id=' + p_project;
 
    // --- Consolidated iNat Multi-Field API Builder ---
-   const initialParams = new URLSearchParams(window.location.search);
-   const initialNames = initialParams.getAll('fieldname');
-   const initialValues = initialParams.getAll('fieldvalue');
+   const fieldNames = winurlparams.getAll('fieldname');
+   const fieldValues = winurlparams.getAll('fieldvalue');
 
-   const lowerCaseNames = initialNames.map(name => name.toLowerCase());
-
-   // Sequential Loop: Process remaining filters in the URL bar
-   initialNames.forEach((name, index) => {
-      const value = initialValues[index];
-      if (name && value) {
-         api_params += '&field:' + name + '=' + encodeURIComponent(value);
+   fieldNames.forEach((rawName, index) => {
+      const name = rawName.trim();
+      const value = (fieldValues[index] || '').trim();
+      if (name) {
+         api_params += '&field:' + encodeURIComponent(name);
+         if (value) {
+            api_params += '=' + encodeURIComponent(value);
+         }
       }
    });
 
+   // Require all observation fields passed via ?req_field=...&req_field=...
+   const reqFields = winurlparams.getAll('req_field');
+   reqFields.forEach(name => {
+      const trimmed = name.trim();
+      if (trimmed) {
+         api_params += '&field:' + encodeURIComponent(trimmed);
+      }
+   });
 
    // Filter for life stage annotation
    if (getLifeStage(appState)) {
