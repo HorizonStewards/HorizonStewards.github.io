@@ -190,6 +190,10 @@ function furl(url, txt = url, config = null) {
     return a;
 }
 
+function furlHtml(url, txt = url, config = null) {
+   return furl(url, txt, config).outerHTML;
+}
+
 function faddelem(etype, eparent = null, eattributes = {}) {
     const eobj = document.createElement(etype);
     for (let [key, value] of Object.entries(eattributes)) {
