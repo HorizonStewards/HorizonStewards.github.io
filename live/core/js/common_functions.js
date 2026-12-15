@@ -753,6 +753,10 @@ function buildObservationCounts( brow, rec, url ) {
 }
 
 function initAppWithSplash(winurlparams, startCallback) {
+const msg = document.createElement('p');
+msg.textContent = 'isTop: ' + (window.self === window.top) + ' | ref: ' + document.referrer + ' | frames: ' + window.parent.frames.length;
+document.body.prepend(msg);
+  
     console.log('SPLASH CHECK:', {
         isTop: window.self === window.top,
         referrer: document.referrer,
