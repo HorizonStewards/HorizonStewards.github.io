@@ -80,10 +80,12 @@ function buildPage( config ) {
 
     // pull anything off of config that is needed to create url parameters for obs_table.
     console.log( 'project ' + config.project);
+    console.log( ' obs fields ' + config.obs_fields);
     let configParams = config.project     ? '&project='     + encodeURIComponent(config.project) : '';
     configParams    += config.obs_fields  ? '&obs_fields='  + encodeURIComponent(config.obs_fields) : '';
     configParams    += config.field_name  ? '&fieldname='   + encodeURIComponent(config.field_name) : '';
     configParams    += config.field_value ? '&fieldvalue='  + encodeURIComponent(config.field_value) : '';
+    console.log( ' config Params ' + configParams);
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
