@@ -187,11 +187,3 @@ function buildParameterList(state) {
    const qs = out.toString();
    return qs ? ('?' + qs) : '';
 }
-
-// --- App Entry Point ---
-function initAppWithSplash(params, callback) {
-   appState = readAppState(params);
-   if (typeof callback === 'function') {
-      callback();
-   }
-}
