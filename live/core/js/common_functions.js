@@ -807,10 +807,10 @@ function initAppWithSplash(winurlparams, startCallback) {
         return;
     }
 
-    // Render full-frame splash screen with top-anchored content
+    // Render full-frame splash screen pinned to all four viewport edges
     const container = faddelem('div', document.body, {
         id: 'splash-container',
-        style: 'display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%; height: 100vh; min-height: 100%; margin: 0; padding: 52px 20px 24px 20px; text-align: center; border: 1px solid var(--color-border); background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
+        style: 'position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%; height: 100%; margin: 0; padding: 52px 20px 24px 20px; text-align: center; border: 1px solid var(--color-border); background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box; z-index: 9999;'
     });
 
     const inat_title = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />' + 
@@ -850,3 +850,4 @@ function initAppWithSplash(winurlparams, startCallback) {
         startCallback();
     });
 }
+
