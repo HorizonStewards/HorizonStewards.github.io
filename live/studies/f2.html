@@ -400,7 +400,7 @@ function buildShowDropdown(navbar) {
 }
 
 function buildMenu(results) {
-   const hasBackBtn = (appState.hide_dash === 'no');
+   const hasBackBtn = (appState.hide_dash === 'yes');
    const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
 
    if (!hasBackBtn && !hasShowMenu) return;
