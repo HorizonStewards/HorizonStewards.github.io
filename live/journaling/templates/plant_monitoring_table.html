@@ -44,13 +44,11 @@
   <!-- Live Preview Divider -->
   <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;">Live Preview</h3>
 
-  <!-- Top Frame (100% width, auto-height to fit text) -->
+  <!-- Top Section (100% width, auto-height to fit text) -->
   <div id="preview-intro" style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;"></div>
 
-  <!-- Bottom Frame (100% width, auto-height to fit data) -->
-  <div id="preview-frame-wrap" style="width: 100%; margin: 0 0 20px 0; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; background-color: #ffffff; box-sizing: border-box;">
-    <iframe id="preview-mobile" width="100%" height="400" style="width: 100%; border: none; display: block;" title="Field Study Table"></iframe>
-  </div>
+  <!-- Bottom Section (Borderless, 100% width, capped height for sticky headers) -->
+  <iframe id="preview-mobile" width="100%" height="700" style="width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
 </div>
 
 <script>
@@ -76,10 +74,8 @@ if (missingParams.length > 0) {
     innerHTML: '<span id="error">⚠️<br><br>' + errMsg + '</span>'
   });
 } else {
-  // Show workspace once parameters are verified
   document.getElementById('embed-workspace').style.display = 'block';
 
-  // Top frame HTML content
   const introHtml =
     '<h3>' + escapeHtml(projectName) + ' Field Study</h3>\n' +
     '<p>Enter your journal introduction text here. You can include standard HTML tags like paragraphs, bold text, and lists.</p>';
@@ -88,41 +84,41 @@ if (missingParams.length > 0) {
         encodeURIComponent(paramConfig) +
         '&component=' + COMPONENT_STUDIES + '&studytitle=' + encodeURIComponent(studyTitle) + '&outlinks=off&hide_dash=yes';
 
-  // Populate the live preview
   const introEl = document.getElementById('preview-intro');
   const mobileIframe = document.getElementById('preview-mobile');
 
   introEl.innerHTML = introHtml;
   mobileIframe.src = mobileUrl;
 
+  const MAX_TABLE_HEIGHT = 700;
+
   function buildEmbedSnippet(frameHeight) {
     return (
       '<div style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;">\n' +
       introHtml + '\n' +
       '</div>\n\n' +
-      '<div style="width: 100%; margin: 0 0 20px 0; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; box-sizing: border-box;">\n' +
-      '  <iframe src="' + mobileUrl + '" width="100%" height="' + frameHeight + '" style="width: 100%; border: none; display: block;" title="Field Study Table"></iframe>\n' +
-      '</div>\n'
+      '<iframe src="' + mobileUrl + '" width="100%" height="' + frameHeight + '" style="width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>\n'
     );
   }
 
-  // Initial embed code before iframe finishes measuring
-  document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(650);
+  document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(MAX_TABLE_HEIGHT);
 
-  // Shrink bottom frame height to match the rendered data height
   function syncFrameHeight() {
     try {
       const doc = mobileIframe.contentDocument || mobileIframe.contentWindow.document;
       if (doc && doc.body) {
-        mobileIframe.style.height = 'auto';
+        doc.body.style.margin = '0';
+        doc.body.style.padding = '0';
+
         const measuredHeight = Math.max(
           doc.body.scrollHeight,
           doc.documentElement.scrollHeight
         );
         if (measuredHeight > 0) {
-          mobileIframe.style.height = measuredHeight + 'px';
-          mobileIframe.setAttribute('height', measuredHeight);
-          document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(measuredHeight);
+          const finalHeight = Math.min(measuredHeight, MAX_TABLE_HEIGHT);
+          mobileIframe.style.height = finalHeight + 'px';
+          mobileIframe.setAttribute('height', finalHeight);
+          document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(finalHeight);
         }
       }
     } catch (e) {
@@ -136,7 +132,6 @@ if (missingParams.length > 0) {
     setTimeout(syncFrameHeight, 1500);
   });
 
-  // One-click clipboard copy
   document.getElementById('copy-embed-btn').addEventListener('click', function() {
     const codeText = document.getElementById('journal-embed-code').textContent;
     const btn = this;
@@ -153,5 +148,3 @@ if (missingParams.length > 0) {
 
 </body>
 </html>
-
-
