@@ -98,7 +98,7 @@ if (missingParams.length > 0) {
   const introEl = document.getElementById('preview-intro');
   const mobileIframe = document.getElementById('preview-mobile');
 
-  introEl.innerHTML = introHtml;
+  introEl.innerHTML = journalTitle + introHtml;
   mobileIframe.src = mobileUrl;
   document.getElementById('preview-fullscreen-wrap').innerHTML = fullScreenBtnHtml;
 
@@ -106,7 +106,7 @@ if (missingParams.length > 0) {
 
   function buildEmbedSnippet() {
     return (
-      '<div style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;">\n' + journalTitle + 
+      '<div style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;">\n' +  
       introHtml + '\n' +
       '</div>\n\n' +
       '<iframe src="' + mobileUrl + '" width="100%" height="' + TABLE_HEIGHT + '" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>\n\n' +
