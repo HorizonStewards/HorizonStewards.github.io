@@ -342,22 +342,85 @@ let p_page          = winurlparams.get('page') || '1';
    
 let url = window.location.origin + window.location.pathname;
 
+function parseShowMenu(showParam) {
+   if (!showParam) return [];
+   return showParam
+      .split(',')
+      .map(entry => entry.trim())
+      .filter(Boolean)
+      .map(entry => {
+         const parts = entry.split(':');
+         if (parts.length >= 3) {
+            return {
+               icon: parts[0].trim() || '+',
+               nm: parts[1].trim(),
+               taxon_id: parts[2].trim()
+            };
+         } else if (parts.length === 2) {
+            return {
+               icon: '',
+               nm: parts[0].trim(),
+               taxon_id: parts[1].trim()
+            };
+         }
+         return null;
+      })
+      .filter(item => item && item.nm);
+}
+
+function buildShowDropdown(navbar) {
+   const showItems = parseShowMenu(winurlparams.get('show'));
+   if (showItems.length === 0) return;
+
+   const activeTaxonId = getTaxonId(appState);
+   const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
+   const activeLabel = matchedItem
+      ? matchedItem.nm
+      : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
+
+   let dropdown = faddelem('div', navbar, { className: 'dropdown' });
+   faddelem('button', dropdown, {
+      className: 'dropbtn',
+      innerHTML: 'Show: ' + activeLabel + ' &#9662;'
+   });
+
+   let content = faddelem('div', dropdown, { className: 'dropdown-content' });
+
+   showItems.forEach(item => {
+      let itemState = setTaxonId(appState, item.taxon_id);
+      itemState = setTaxonName(itemState, item.taxon_id ? item.nm : '');
+      itemState = setPage(itemState, '1');
+      let itemUrl = window.location.pathname + buildParameterList(itemState);
+
+      let iconHtml = item.icon ? '<span>' + item.icon + '</span>' : '';
+      faddelem('a', content, {
+         href: itemUrl,
+         innerHTML: iconHtml + '<span>' + item.nm + '</span>'
+      });
+   });
+}
+
 function buildMenu(results) {
+   const hasBackBtn = (p_hide_dash === 'no');
+   const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
+
+   if (!hasBackBtn && !hasShowMenu) return;
+
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
-   buildNavTitle( navbar, 'Title' );
-
-   if (typeof p_hide_dash !== 'undefined' && p_hide_dash === 'no') {
+   if (hasBackBtn) {
       let homeState = clearForDashParams(appState);
       let homeUrl = '../admin/dashboard.html';
-      buildNavHome(navbar, homeUrl, homeState, null, '<strong>&#x276E; Back</strong>');
-      faddelem('p', document.body).appendChild(navbar);
+      let navConfig = { home_utf8: p_home_utf8 };
+      buildNavHome(navbar, homeUrl, homeState, navConfig, '<strong>&#x276E; Back</strong>');
    }
 
-   // Append the DOM nodes to the body
-   faddelem('p', document.body).appendChild(navbar);
+   if (hasShowMenu) {
+      buildShowDropdown(navbar);
+   }
 
+   faddelem('p', document.body).appendChild(navbar);
 }
 
 function openNotesModal(notesText) {
