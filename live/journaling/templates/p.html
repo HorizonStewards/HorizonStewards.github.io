@@ -145,7 +145,7 @@ async function gatherResources() {
 
   try {
       const config  = await asyncGetConfiguration( json_path, COMPONENT_STUDIES, studyTitle );
-      console.log(' study found ' + config.study_title);
+      console.log(' config ' + JSON.stringify(config));
       buildPage(config);
 
   } catch (error) {
