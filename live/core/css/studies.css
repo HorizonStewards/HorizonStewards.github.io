@@ -144,7 +144,7 @@
 }
 
 .navbar a:hover, .dropdown:hover .dropbtn, .dropbtn:focus {
-  background-color: #286090;
+  background-color: black;
   color: #dcdcdc;
 }
 
@@ -179,7 +179,7 @@
 
 .dropdown-content a:hover {
   background-color: #eef4fa;
-  color: #286090;
+  color: black;
 }
  
 .dropdown-content a:first-child {
