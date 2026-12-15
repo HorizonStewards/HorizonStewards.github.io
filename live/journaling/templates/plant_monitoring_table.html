@@ -79,8 +79,8 @@ if (missingParams.length > 0) {
 } else {
   document.getElementById('embed-workspace').style.display = 'block';
 
+  const journalTitle = '<h3>Interactions Data Table</h3>\n';
   const introHtml =
-    '<h3>Interactions Data Table</h3>\n' +
     '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
 
   const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params=' +
@@ -106,7 +106,7 @@ if (missingParams.length > 0) {
 
   function buildEmbedSnippet() {
     return (
-      '<div style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;">\n' +
+      '<div style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;">\n' + journalTitle + 
       introHtml + '\n' +
       '</div>\n\n' +
       '<iframe src="' + mobileUrl + '" width="100%" height="' + TABLE_HEIGHT + '" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>\n\n' +
