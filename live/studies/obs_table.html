@@ -124,13 +124,12 @@ function buildShowDropdown(navbar) {
 }
 
 function buildMenu(results) {
-   const hasBackBtn = (appState.hide_dash === 'yes');
    const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
 
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
-   if (hasBackBtn) {
+   if (appState.hide_dash === 'no') {
       let homeState = clearForDashParams(appState);
       let homeUrl = '../admin/dashboard.html';
       let navConfig = { home_utf8: appState.home_utf8 };
@@ -138,10 +137,8 @@ function buildMenu(results) {
    }
 
    if (hasShowMenu) {
-      console.log('hi');
       buildShowDropdown(navbar);
    } else {
-      console.log('hi2');
       buildNavTitle(navbar, appState.title || 'Observations Data Table');
    }
 
