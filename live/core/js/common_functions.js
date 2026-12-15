@@ -807,10 +807,16 @@ function initAppWithSplash(winurlparams, startCallback) {
         return;
     }
 
-    // Render full-frame splash screen pinned to all four viewport edges
-    const container = faddelem('div', document.body, {
+    // Full-frame outer backdrop pinned to all four viewport edges
+    const backdrop = faddelem('div', document.body, {
+        id: 'splash-backdrop',
+        style: 'position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; background-color: var(--color-base); box-sizing: border-box; z-index: 9999;'
+    });
+
+    // Framed Launch card sitting inside the backdrop near the top
+    const container = faddelem('div', backdrop, {
         id: 'splash-container',
-        style: 'position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%; height: 100%; margin: 0; padding: 52px 20px 24px 20px; text-align: center; border: 1px solid var(--color-border); background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box; z-index: 9999;'
+        style: 'width: 100%; max-width: 700px; margin: 0; padding: 32px 20px; text-align: center; border: 1px solid var(--color-border); border-radius: 5px; background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
     });
 
     const inat_title = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />' + 
@@ -846,8 +852,7 @@ function initAppWithSplash(winurlparams, startCallback) {
     });
 
     launchBtn.addEventListener('click', function() {
-        container.remove();
+        backdrop.remove();
         startCallback();
     });
 }
-
