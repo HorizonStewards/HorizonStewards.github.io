@@ -241,11 +241,23 @@ let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 
 let winurlparams = new URLSearchParams(winurlsearchstr);
 
+// Clean duplicate show_* radio parameters immediately on load
+const toggleParams = ['show_ls', 'show_evidence', 'show_sex'];
+const activeToggles = toggleParams.filter(param => winurlparams.get(param) === 'yes');
+let activeToggleParam = activeToggles[0] || '';
+
+if (activeToggles.length > 1) {
+   toggleParams.forEach(param => winurlparams.delete(param));
+   winurlparams.set(activeToggleParam, 'yes');
+   winurlsearchstr = '?' + winurlparams.toString();
+   window.history.replaceState(null, '', winurlexsearchstr + winurlsearchstr);
+}
+
+let p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
+let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
+let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
+   
 let p_project       = winurlparams.get('project') || '';
-let p_show_ls       = winurlparams.get('show_ls') || 'no'; 
-let p_show_sex      = winurlparams.get('show_sex') || 'no';
-let p_show_notes    = winurlparams.get('show_notes') || 'no';
-let p_show_evidence = winurlparams.get('show_evidence') || 'no';
    
 let url = window.location.origin + window.location.pathname;
 
@@ -373,6 +385,8 @@ function buildPage( xobj ) {
 
       // Two boxes between navbar and table (left & right justified)
       let infoRow = faddelem('div', document.body, { className: 'info-boxes' });
+
+      // left box
       let leftBox = faddelem('div', infoRow, { className: 'info-box info-grid' });
       faddelem('span', leftBox, { innerText: 'observations:' });
       faddelem('span', leftBox, { innerText: total_results.toLocaleString() });
@@ -380,32 +394,47 @@ function buildPage( xobj ) {
       faddelem('span', leftBox, { innerText: per_page });
       faddelem('span', leftBox, { innerText: 'page:' });
       faddelem('span', leftBox, { innerText: page_curr + ' of ' + page_max });
-      
+
+      // right box
       let rightBox = faddelem('div', infoRow, { className: 'info-box info-box-right radio-group' });
       const radioOptions = [
-         { value: 'lifestage', text: 'life stage' },
-         { value: 'evidence',  text: 'evidence' },
-         { value: 'sex',       text: 'sex' }
+         { param: 'show_ls',       text: 'life stage' },
+         { param: 'show_evidence', text: 'evidence' },
+         { param: 'show_sex',      text: 'sex' }
       ];
 
       let lastCheckedRadio = null;
 
       radioOptions.forEach(opt => {
          let lbl = faddelem('label', rightBox);
+         let isChecked = winurlparams.get(opt.param) === 'yes';
          let radio = faddelem('input', lbl, {
             type: 'radio',
             name: 'col_toggle',
-            value: opt.value
+            value: opt.param,
+            checked: isChecked
          });
+         if (isChecked) {
+            lastCheckedRadio = radio;
+         }
          faddelem('span', lbl, { innerText: opt.text });
 
          radio.addEventListener('click', function () {
+            let nextParams = new URLSearchParams(window.location.search);
+            nextParams.delete('show_ls');
+            nextParams.delete('show_evidence');
+            nextParams.delete('show_sex');
+
             if (lastCheckedRadio === this) {
                this.checked = false;
                lastCheckedRadio = null;
             } else {
                lastCheckedRadio = this;
+               nextParams.set(opt.param, 'yes');
             }
+
+            let qs = nextParams.toString();
+            window.location.href = window.location.pathname + (qs ? '?' + qs : '');
          });
       });
 
