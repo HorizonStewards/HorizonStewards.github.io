@@ -202,6 +202,13 @@
       text-align: right;
    }
 
+   .info-grid {
+      display: grid;
+      grid-template-columns: max-content max-content;
+      column-gap: 8px;
+      row-gap: 2px;
+   }
+
    @supports (-webkit-touch-callout: none) {
       .navbar a, .dropbtn, .dd_title {
          -webkit-tap-highlight-color: transparent !important;
@@ -352,10 +359,14 @@ function buildPage( xobj ) {
 
       // Two boxes between navbar and table (left & right justified)
       let infoRow = faddelem('div', document.body, { className: 'info-boxes' });
-      faddelem('div', infoRow, {
-         className: 'info-box',
-         innerHTML: 'Left box text'
-      });
+      let leftBox = faddelem('div', infoRow, { className: 'info-box info-grid' });
+      faddelem('span', leftBox, { innerText: 'observations:' });
+      faddelem('span', leftBox, { innerText: total_results.toLocaleString() });
+      faddelem('span', leftBox, { innerText: 'per page:' });
+      faddelem('span', leftBox, { innerText: per_page });
+      faddelem('span', leftBox, { innerText: 'page:' });
+      faddelem('span', leftBox, { innerText: page_curr + ' of ' + page_max });
+      
       faddelem('div', infoRow, {
          className: 'info-box info-box-right',
          innerHTML: 'Right box text'
