@@ -85,6 +85,13 @@ function buildPage( config ) {
     configParams    += config.obsFields  ? '&obs_fields='  + encodeURIComponent(config.obsFields) : '';
     configParams    += config.fieldName  ? '&fieldname='   + encodeURIComponent(config.fieldName) : '';
     configParams    += config.fieldValue ? '&fieldvalue='  + encodeURIComponent(config.fieldValue) : '';
+
+    if (config.subIcons) { configParams    += '➕:All:'; }
+    for( let r=0; r<config.subIcons.length; r++ ) {
+         configParams += config.subIcons[r].icon + ':';
+         configParams += config.subIcons[r].nm + ':';
+         configParams += config.subIcons[r].taxonId;
+    }
     console.log( ' config Params ' + configParams);
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
