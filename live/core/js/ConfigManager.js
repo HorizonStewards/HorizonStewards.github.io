@@ -118,6 +118,35 @@ class ConfigurationItem {
         }
     }
 
+    getObsTableParams(prefix = '&') {
+        const params = [];
+
+        if (this.project) {
+            params.push('project=' + encodeURIComponent(this.project));  
+        }
+        if (this.obsFields) {
+            params.push('obs_fields=' + encodeURIComponent(this.obsFields));
+        }
+        if (this.fieldName) {
+            params.push('fieldname=' + encodeURIComponent(this.fieldName));
+        }
+        if (this.fieldValue) {
+            params.push('fieldvalue=' + encodeURIComponent(this.fieldValue));
+        }
+
+        if (this.subIcons && this.subIcons.length > 0) {
+            let subIconsStr = '➕:All:';
+            for (let r = 0; r < this.subIcons.length; r++) {
+                subIconsStr += ',' + this.subIcons[r].icon + ':';
+                subIconsStr += this.subIcons[r].name + ':';
+                subIconsStr += this.subIcons[r].taxonId;
+            }
+            params.push('show=' + encodeURIComponent(subIconsStr));
+        }
+
+        return params.length > 0 ? prefix + params.join('&') : '';
+    }
+
     getSubTitle() {
         if( this.studyTitle === null ) {
             return( '' );
