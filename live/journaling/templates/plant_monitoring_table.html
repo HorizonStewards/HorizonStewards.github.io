@@ -49,16 +49,13 @@
   <!-- Live Preview Divider -->
   <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;">Live Preview</h3>
 
-  <div style="overflow: hidden; min-width: 700px;">
-    <iframe id="preview-intro" width="100%" height="680" style="width: 100%; height: 680px; border: none; display: block;" title="Journal Intro"></iframe>
-  </div>
+  <!-- Top Frame (Full 700px / 100% responsive, auto-height to fit text) -->
+  <div id="preview-intro" style="width: 100%; max-width: 700px; margin: 0 0 16px 0; box-sizing: border-box;"></div>
 
-  <!-- Live  Preview -->
-  <div style="width: 700px; max-width: 100%; height: 652px; margin: 0 0 20px 24px; border: 12px solid #222; border-radius: 40px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); background-color: #000; box-sizing: border-box;">
-    <iframe id="preview-mobile" width="100%" height="652" style="width: 100%; height: 100%; border: none; display: block;" title="Mobile Preview"></iframe>
+  <!-- Bottom Frame (Full 700px / 100% responsive, auto-height to fit data) -->
+  <div id="preview-frame-wrap" style="width: 100%; max-width: 700px; margin: 0 0 20px 0; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; background-color: #ffffff; box-sizing: border-box;">
+    <iframe id="preview-mobile" width="100%" height="400" style="width: 100%; border: none; display: block;" title="Field Study Table"></iframe>
   </div>
-
-  <div style="clear: both;"></div>
 </div>
 
 <script>
@@ -87,32 +84,63 @@ if (missingParams.length > 0) {
   // Show workspace once parameters are verified
   document.getElementById('embed-workspace').style.display = 'block';
 
-  // Put your journal intro HTML/text right here (using projectName if desired)
-  const introUrl = '' + escapeHtml(projectName) + ' Field Study\n' +
-    'Enter your journal introduction text here. You can include standard HTML tags like paragraphs, bold text, and lists.';
-  
-  const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params=' + 
-        encodeURIComponent(paramConfig) + 
+  // Top frame HTML content
+  const introHtml =
+    '<h3>' + escapeHtml(projectName) + ' Field Study</h3>\n' +
+    '<p>Enter your journal introduction text here. You can include standard HTML tags like paragraphs, bold text, and lists.</p>';
+
+  const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params=' +
+        encodeURIComponent(paramConfig) +
         '&component=' + COMPONENT_STUDIES + '&studytitle=' + encodeURIComponent(studyTitle) + '&outlinks=off&hide_dash=yes';
 
-  console.log('url ' + mobileUrl);
-
   // Populate the live preview
-  document.getElementById('preview-intro').innerHTML = introUrl;
-  document.getElementById('preview-mobile').src = mobileUrl; 
-  
-  // Build and display the exact copy-paste HTML snippet with fallback link
-  const embedSnippet =
-    '<div style="float: right; width: 700px; max-width: 100%; height: 652px; margin: 0 0 20px 24px; border: 12px solid #222; border-radius: 40px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); background-color: #000; box-sizing: border-box;">\n' +
-    '  <iframe src="' + mobileUrl + '" width="700" height="652" style="width: 100%; height: 100%; border: none; display: block;" title="Mobile Preview"></iframe>\n' +
-    '</div>\n\n' +
-    '<div style="overflow: hidden; min-width: 280px;">\n' +
-    '  <iframe src="' + introUrl + '" width="100%" height="680" style="width: 100%; height: 680px; border: none; display: block;" title="Journal Intro"></iframe>\n' +
-    '</div>\n\n' +
-    '<div style="clear: both;"></div>\n\n';
-    //'<p><a href="' + fallbackUrl + '" target="_blank" rel="noopener">Open the interactive ' + projectName + ' Plant Monitoring App &nearr;</a></p>';
+  const introEl = document.getElementById('preview-intro');
+  const mobileIframe = document.getElementById('preview-mobile');
 
-  document.getElementById('journal-embed-code').textContent = embedSnippet;
+  introEl.innerHTML = introHtml;
+  mobileIframe.src = mobileUrl;
+
+  function buildEmbedSnippet(frameHeight) {
+    return (
+      '<div style="width: 100%; max-width: 700px; margin: 0 0 16px 0; box-sizing: border-box;">\n' +
+      introHtml + '\n' +
+      '</div>\n\n' +
+      '<div style="width: 100%; max-width: 700px; margin: 0 0 20px 0; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; box-sizing: border-box;">\n' +
+      '  <iframe src="' + mobileUrl + '" width="100%" height="' + frameHeight + '" style="width: 100%; border: none; display: block;" title="Field Study Table"></iframe>\n' +
+      '</div>\n'
+    );
+  }
+
+  // Initial embed code before iframe finishes measuring
+  document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(650);
+
+  // Shrink bottom frame height to match the rendered data height
+  function syncFrameHeight() {
+    try {
+      const doc = mobileIframe.contentDocument || mobileIframe.contentWindow.document;
+      if (doc && doc.body) {
+        mobileIframe.style.height = 'auto';
+        const measuredHeight = Math.max(
+          doc.body.scrollHeight,
+          doc.documentElement.scrollHeight
+        );
+        if (measuredHeight > 0) {
+          mobileIframe.style.height = measuredHeight + 'px';
+          mobileIframe.setAttribute('height', measuredHeight);
+          // Also update the height inside the copy-paste snippet to match
+          document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(measuredHeight);
+        }
+      }
+    } catch (e) {
+      // Ignore if cross-origin
+    }
+  }
+
+  mobileIframe.addEventListener('load', function() {
+    syncFrameHeight();
+    setTimeout(syncFrameHeight, 500);
+    setTimeout(syncFrameHeight, 1500);
+  });
 
   // One-click clipboard copy
   document.getElementById('copy-embed-btn').addEventListener('click', function() {
@@ -131,3 +159,4 @@ if (missingParams.length > 0) {
 
 </body>
 </html>
+
