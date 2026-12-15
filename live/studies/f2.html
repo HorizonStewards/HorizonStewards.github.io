@@ -427,7 +427,7 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
       let rowTaxonState = setTaxonId(appState, String(obs.taxon.id));
       rowTaxonState = setTaxonName(rowTaxonState, obs.taxon.name || '');
       rowTaxonState = setPage(rowTaxonState, '1');
-      let filterTaxonUrl = './field_study.html' + buildParameterList(rowTaxonState);
+      let filterTaxonUrl = window.location.pathname + buildParameterList(rowTaxonState);
 
       const rawPrefName = obs.taxon.preferred_common_name ? obs.taxon.preferred_common_name.toLowerCase() : '';
       const rawTaxName = obs.taxon.name || '';
