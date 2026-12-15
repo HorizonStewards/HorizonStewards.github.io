@@ -211,17 +211,6 @@ function getMapZoom( config ) {
  */
 class ConfigManager {
     constructor(jsonData) {
-        // map the default_sub_icons first if they're set
-        this.defaultSubIcons = jsonData.default_sub_icons?.map(ds => new SubIcon(ds)) ?? [];
-
-        // All items are processed and kept in the array, even if data is partial
-        this.configurations = (jsonData.configurations || []).map(config => {
-            const item = new ConfigurationItem(config);
-            if ((!item.subIcons || item.subIcons.length === 0) && this.defaultSubIcons.length > 0) {
-                item.subIcons = this.defaultSubIcons.map(ds => new SubIcon(ds));
-            }
-            return item;
-        });
 
         this.plantProject    = jsonData.plant_project;
         this.plantField      = jsonData.plant_field;
