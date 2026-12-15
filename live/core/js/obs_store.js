@@ -120,14 +120,6 @@ function removeFieldFilter(state, name) {
    return Object.assign({}, state, { fieldnames: nextNames, fieldvalues: nextValues });
 }
 
-function clearForDashParams(state) {
-   return {
-      project:   state.project || '',
-      hide_dash: state.hide_dash || 'no',
-      home_utf8: state.home_utf8 || ''
-   };
-}
-
 // --- API Parameter Helpers ---
 function getPageParam(state, prefix) {
    const p = parseInt(state.page, 10);
