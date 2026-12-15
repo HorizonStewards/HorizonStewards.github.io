@@ -753,6 +753,15 @@ function buildObservationCounts( brow, rec, url ) {
 }
 
 function initAppWithSplash(winurlparams, startCallback) {
+    console.log('SPLASH CHECK:', {
+        isTop: window.self === window.top,
+        referrer: document.referrer,
+        origin: window.location.origin,
+        splashParam: winurlparams.get('splash'),
+        framesLength: window.parent ? window.parent.frames.length : 'no parent',
+        isFirstFrame: window.parent && window.parent.frames ? (window.parent.frames[0] === window.self) : 'unknown'
+    });
+  
     // Never show a splash screen if opened directly in a full browser tab
     if (window.self === window.top) {
         startCallback();
