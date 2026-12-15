@@ -79,7 +79,7 @@ function buildPage( config ) {
     document.getElementById('embed-workspace').style.display = 'block';
 
     // pull anything off of config that is needed to create url parameters for obs_table.
-    const configParams = config.getObsTableParams();
+    const configParams = buildObsTableParams(config);
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
