@@ -38,6 +38,7 @@ function readAppState(params) {
       show_sex:       sp.get('show_sex') === 'yes' ? 'yes' : '',
       show_notes:     sp.get('show_notes') === 'yes' ? 'yes' : '',
       home_utf8:      sp.get('home_utf8') || '',
+      show:           (sp.get('show') || '').trim(),
       fieldnames:     fieldnames,
       fieldvalues:    fieldvalues
    };
@@ -160,6 +161,7 @@ function buildParameterList(state) {
    if (state.evidence)       out.set('evidence', state.evidence);
    if (state.activityfilter) out.set('activityfilter', state.activityfilter);
    if (state.obs_fields)     out.set('obs_fields', state.obs_fields);
+   if (state.show) out.set('show', state.show);
 
    if (state.hide_dash && state.hide_dash !== 'no') out.set('hide_dash', state.hide_dash);
    if (showLs)               out.set('show_ls', showLs);
