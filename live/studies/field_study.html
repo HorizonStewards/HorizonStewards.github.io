@@ -317,8 +317,12 @@ function buildMenu2( results, config ) {
       }*/
 
       if( identify_params ) {
-          let url = 'https://www.inaturalist.org/observations/identify' + identify_params + '&reviewed=any&quality_grade=needs_id,research,casual';
-          buildNavURL( navbar, url, 'Identify' );
+          let url = 'https://www.inaturalist.org/observations/identify' + identify_params;
+          if( config.blankTargets === 'yes' ) {
+              buildNavURL( navbar, url, 'Identify', true );
+          } else {
+              buildNavURL( navbar, url, 'Identify' );
+          }
       }
 
       if( p_hide_dash === 'no' ) {
@@ -755,12 +759,10 @@ function fresults( xobj, config ) {
 
          // use a clickable scrollable div containing field notes in place of image when there is no image.
          if( rec.photos && rec.photos.length > 0 ) {
-             // Grab the image URL safely, or fall back to an empty string if no photo exists
-             const imgUrl = (rec.photos && rec.photos.length > 0) ? rec.photos[0].url : '';
-             const imgHtml = '<img class="mini_photo2" src="' + escapeHtml(imgUrl) + '" />';
-
-             // Assemble the final safe link string 
-             values.push({ innerHTML: '<a href="' + escapeHtml(root_observations + rec.id) + '">' + imgHtml + '</a>' });
+             const targetAttr = config.blankTargets === 'yes' ? ' target="_blank" rel="noopener noreferrer"' : '';
+             const safeUrl = escapeHtml(root_observations + rec.id);
+    
+             values.push({ innerHTML: '<a href="' + safeUrl + '"' + targetAttr + '><img class="mini_photo2" src="' + escapeHtml(rec.photos[0].url) + '" /></a>' });
          } else {
              let desc = rec.description || '<i style="opacity: 0.6;">No notes</i>';
              const clickableLink = furl_out(config, root_observations + rec.id, rec.description ? 'View Details' : 'No notes');
