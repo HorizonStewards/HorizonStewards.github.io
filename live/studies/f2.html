@@ -270,28 +270,28 @@ function buildRowCells(obs, rowIndex) {
       cells.push({ innerText: 'Unknown' });
    }
 
-   // 4. Life Stage (attribute ID 1)
-   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 1) });
-   }
-
-   // 5. Sex / M/F (attribute ID 9)
-   if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 9) });
-   }
-
-   // 6. Evidence of Presence (attribute ID 22)
-   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
-   }
-
-   // 6. Obs Photo (rounded square)
+   // 4. Obs Photo (rounded square)
    const obsPhotoUrl = Array.isArray(obs.photos) && obs.photos.length > 0 ? obs.photos[0].url : '';
    cells.push({
       innerHTML: obsPhotoUrl
          ? '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer"><img class="photo" src="' + obsPhotoUrl + '" alt="" loading="lazy" /></a>'
          : '-'
    });
+
+   // 5. Life Stage (attribute ID 1)
+   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 1) });
+   }
+
+   // 6. Sex / M/F (attribute ID 9)
+   if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 9) });
+   }
+
+   // 7. Evidence of Presence (attribute ID 22)
+   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
+   }
 
    // 8. Observer (icon + clickable login)
    if (obs.user && obs.user.login) {
@@ -340,6 +340,8 @@ function buildPage( xobj ) {
       let hasTaxonFilter = Boolean(searchParams.get('taxonid'));
       let resetTaxonLink = hasTaxonFilter ? ' ' + furl2(taxonUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">Name' + resetTaxonLink + '</span>' });
+      
+      labels.push({ innerText: 'Obs Photo' });
 
       // Life stages column
       if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
@@ -370,8 +372,6 @@ function buildPage( xobj ) {
          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
          labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
       }
-      
-      labels.push({ innerText: 'Obs Photo' });
 
       // Observer column
       let obsState = setUser(appState, '');
