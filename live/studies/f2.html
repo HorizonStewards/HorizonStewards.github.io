@@ -416,8 +416,10 @@ function buildMenu(results) {
    }
 
    if (hasShowMenu) {
+      console.log('hi');
       buildShowDropdown(navbar);
    } else {
+      console.log('hi2');
       buildNavTitle(navbar, appState.title || 'Observations Data Table');
    }
 
