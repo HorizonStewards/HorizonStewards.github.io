@@ -373,14 +373,15 @@ function buildShowDropdown(navbar) {
 
    const activeTaxonId = getTaxonId(appState);
    const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
-   const activeLabel = matchedItem
+   const rawLabel = matchedItem
       ? matchedItem.nm
       : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
+   const activeLabel = rawLabel ? rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1) : '';
 
    let dropdown = faddelem('div', navbar, { className: 'dropdown' });
    faddelem('button', dropdown, {
       className: 'dropbtn',
-      innerHTML: 'Show: ' + activeLabel + ' &#9662;'
+      innerHTML: activeLabel
    });
 
    let content = faddelem('div', dropdown, { className: 'dropdown-content' });
