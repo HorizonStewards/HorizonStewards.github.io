@@ -201,26 +201,20 @@
    }
 
    /* 4. PHOTOS & AVATARS */
-   .photo {
-      height: 64px;
-      width: 64px;
-      border-radius: 5px;
-      object-fit: cover;
-      display: block;
-   }
-
-   .photo, .thumb-img {
-      height: 64px;
-      width: 64px;
-      border-radius: 5px;
-      object-fit: cover;
-      display: block;
-   }
-
    .icon {
       height: 48px;
       width: 48px;
       border-radius: 50%;
+      object-fit: cover;
+      display: block;
+   }
+
+   .photo {
+      height: 54px;
+      width: 54px;
+      border-radius: 5px;
+      object-fit: cover;
+      display: block;
    }
 
    /* 5. LINKS, TEXT & ERROR BOX */
@@ -294,185 +288,7 @@
          line-height: 1.2;
       }
    }
-/*   :root {
-      background: var(--color-base);
-      color: var(--color-text);
-      font: 14px Sans-Serif;
-      --color-base: black;
-      --color-alt: #171717;
-      --color-brand: #333;
-      --color-text: #bababa;
-      --color-text-invert: #dcdcdc;
-      --color-text-link: cornflowerblue;
-      --color-border: #444;
-      --color-hover: #444;
-      --color-base-translucent: rgba(0,0,0,0.85);
-   }
-
-   .inat-badge {
-      display: inline-block;
-      width: 1.5em;
-      height: 1.5em;
-      vertical-align: -0.3em;
-      object-fit: contain;
-      margin-right: 0.35em;
-      filter: brightness(0);
-   }
-   @media (prefers-color-scheme: dark) {
-      .inat-badge { filter: none; }
-   }
-
-   body {
-      padding-left: 25px;
-      padding-right: 25px;
-      margin: 0;
-      box-sizing: border-box;
-   }
-
-   .navbar {
-      overflow: hidden;
-      background-color: var(--color-brand);
-      border-radius: 5px;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      align-items: center;
-      min-height: 2.8em;
-   }
-
-   .navbar a, .dd_title {
-      display: inline-block;
-      float: left;
-      font-size: 15px;
-      color: #dcdcdc;
-      text-align: center;
-      padding: 12px 14px;
-      text-decoration: none;
-   }
-
-   .dropdown {
-      float: left;
-      overflow: hidden;
-      cursor: pointer;
-      font-size: 15px;
-      border: none;
-      outline: none;
-      color: #dcdcdc;
-      background-color: inherit;
-      font-family: inherit;
-      margin: 0;
-   }
-
-   .dropbtn {
-      display: inline-block;
-      cursor: pointer;
-      font-size: 15px;
-      border: none;
-      outline: none;
-      color: #dcdcdc;
-      padding: 12px 14px;
-      background-color: inherit;
-      font-family: inherit;
-      margin: 0;
-   }
-
-   .navbar a:hover, .dropdown:hover .dropbtn, .dropbtn:focus {
-      background-color: black;
-      color: #dcdcdc;
-   }
-
-   .dropdown-content {
-      display: none;
-      position: absolute;
-      font-size: 15px;
-      background-color: #f9f9f9;
-      min-width: 160px;
-      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-      border-radius: 5px;
-      z-index: 20;
-   }
-
-   .dropdown-content a {
-      float: none;
-      color: black;
-      padding: 10px 14px;
-      text-decoration: none;
-      display: block;
-      text-align: left;
-   }
-
-   .v2-menu .dropdown-content a {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      text-decoration: none;
-      padding: 8px 12px;
-   }
-
-   .dropdown-content a:hover {
-      background-color: #eef4fa;
-      color: black;
-   }
-
-   .dropdown-content a:first-child {
-      border-radius: 5px 5px 0 0;
-   }
-
-   .dropdown-content a:last-child {
-      border-radius: 0 0 5px 5px;
-   }
-
-   .dropdown:hover .dropdown-content, .show {
-      display: block;
-   }
-
-   #main {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-   }
-
-   #main th {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background-color: var(--color-brand);
-      color: var(--color-text-invert);
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 2px solid var(--color-border);
-      white-space: nowrap;
-   }
-
-   #main td {
-      padding: 8px;
-      border-bottom: 1px solid var(--color-border);
-      vertical-align: middle;
-   }
-
-   #main tbody tr:hover {
-      background-color: var(--color-alt);
-   }
-
-   .thumb-img {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-   }
-
-   .filterable-header {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-   }
-
-   @supports (-webkit-touch-callout: none) {
-      .navbar a, .dropbtn, .dd_title {
-         -webkit-tap-highlight-color: transparent;
-         line-height: 1.2;
-      }
-   }*/
+   
 </style>
 </head>
 
@@ -527,11 +343,11 @@ function buildRowCells(obs, rowIndex) {
       innerHTML: '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer">' + rowIndex + '</a>'
    });
 
-   // 2. Taxon Default Photo
+   // 2. Taxon Default Photo (circular)
    const taxonPhotoUrl = obs.taxon && obs.taxon.default_photo ? obs.taxon.default_photo.square_url : '';
    cells.push({
       innerHTML: taxonPhotoUrl
-         ? '<img class="thumb-img" src="' + taxonPhotoUrl + '" alt="" loading="lazy" />'
+         ? '<img class="icon" src="' + taxonPhotoUrl + '" alt="" loading="lazy" />'
          : '-'
    });
 
@@ -566,11 +382,11 @@ function buildRowCells(obs, rowIndex) {
       cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
    }
 
-   // 7. Obs Photo
+   // 6. Obs Photo (rounded square)
    const obsPhotoUrl = Array.isArray(obs.photos) && obs.photos.length > 0 ? obs.photos[0].url : '';
    cells.push({
       innerHTML: obsPhotoUrl
-         ? '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer"><img class="thumb-img" src="' + obsPhotoUrl + '" alt="" loading="lazy" /></a>'
+         ? '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer"><img class="photo" src="' + obsPhotoUrl + '" alt="" loading="lazy" /></a>'
          : '-'
    });
 
