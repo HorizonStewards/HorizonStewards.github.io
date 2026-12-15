@@ -359,8 +359,6 @@ function buildPage( xobj ) {
          labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
       }
 
-      labels.push({ innerText: 'Obs Photo' });
-
       // Evidence of presence column
       if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
          let urlState = setEvidence(appState, '');
@@ -370,6 +368,8 @@ function buildPage( xobj ) {
          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
          labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
       }
+      
+      labels.push({ innerText: 'Obs Photo' });
 
       // Observer column
       let obsState = setUser(appState, '');
