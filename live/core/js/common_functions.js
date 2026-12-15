@@ -753,15 +753,6 @@ function buildObservationCounts( brow, rec, url ) {
 }
 
 function initAppWithSplash(winurlparams, startCallback) {
-    console.log('SPLASH CHECK:', {
-        isTop: window.self === window.top,
-        referrer: document.referrer,
-        origin: window.location.origin,
-        splashParam: winurlparams.get('splash'),
-        framesLength: window.parent ? window.parent.frames.length : 'no parent',
-        isFirstFrame: window.parent && window.parent.frames ? (window.parent.frames[0] === window.self) : 'unknown'
-    });
-  
     // Never show a splash screen if opened directly in a full browser tab
     if (window.self === window.top) {
         startCallback();
@@ -782,12 +773,32 @@ function initAppWithSplash(winurlparams, startCallback) {
     } else if (splashParam === 'no') {
         showSplash = false;
     } else {
+        // 1. Check if top window has multiple frames and this isn't the first one
+        let checkedTopFrames = false;
         try {
-            if (window.parent && window.parent.frames && window.parent.frames.length > 1) {
-                showSplash = (window.parent.frames[0] !== window.self);
+            if (window.top && window.top.frames && window.top.frames.length > 1) {
+                checkedTopFrames = true;
+                showSplash = (window.top.frames[0] !== window.self);
             }
         } catch (e) {
-            showSplash = true;
+            checkedTopFrames = false;
+        }
+
+        // 2. Fallback to localStorage burst check if top.frames wasn't conclusive
+        if (!checkedTopFrames) {
+            try {
+                const now = Date.now();
+                const windowMs = 60000;
+                const lastAutoLoad = parseInt(localStorage.getItem('inat_widget_last_autoload') || '0', 10);
+
+                if (now - lastAutoLoad < windowMs) {
+                    showSplash = true;
+                } else {
+                    localStorage.setItem('inat_widget_last_autoload', now.toString());
+                }
+            } catch (e) {
+                showSplash = true;
+            }
         }
     }
 
@@ -796,10 +807,10 @@ function initAppWithSplash(winurlparams, startCallback) {
         return;
     }
 
-    // Render lightweight Launch card using core.css theme variables
+    // Render full-frame splash screen with top-anchored content
     const container = faddelem('div', document.body, {
         id: 'splash-container',
-        style: 'width: 100%; max-width: 700px; margin: 16px 0; padding: 28px 16px; text-align: center; border: 1px solid var(--color-border); border-radius: 5px; background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
+        style: 'display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%; height: 100vh; min-height: 100%; margin: 0; padding: 52px 20px 24px 20px; text-align: center; border: 1px solid var(--color-border); background-color: var(--color-alt); color: var(--color-text); box-sizing: border-box;'
     });
 
     const inat_title = '<img src="../core/assets/inat_logo_vector.svg" alt="iNaturalist" class="inat-badge" />' + 
@@ -812,13 +823,18 @@ function initAppWithSplash(winurlparams, startCallback) {
 
     faddelem('div', container, {
         innerHTML: titleText,
-        style: 'font-size: 16px; font-weight: bold; color: var(--color-text); margin-bottom: 16px;'
+        style: 'font-size: 18px; font-weight: bold; color: var(--color-text); margin-bottom: 8px; line-height: 1.4;'
+    });
+
+    faddelem('div', container, {
+        textContent: 'Click below to load interactive widget',
+        style: 'font-size: 13px; color: var(--color-text); opacity: 0.75; margin-bottom: 20px;'
     });
 
     const launchBtn = faddelem('button', container, {
         type: 'button',
         textContent: 'Launch',
-        style: 'display: inline-block; width: auto; min-width: 110px; height: auto; line-height: 1.4; cursor: pointer; padding: 8px 20px; font-size: 15px; font-weight: bold; color: var(--color-text); background-color: var(--color-base); border: 1px solid var(--color-border); border-radius: 5px;'
+        style: 'display: inline-block; width: auto; min-width: 120px; height: auto; line-height: 1.4; cursor: pointer; padding: 10px 28px; font-size: 15px; font-weight: bold; color: var(--color-text); background-color: var(--color-base); border: 1px solid var(--color-border); border-radius: 5px;'
     });
 
     launchBtn.addEventListener('mouseover', function() {
@@ -834,5 +850,3 @@ function initAppWithSplash(winurlparams, startCallback) {
         startCallback();
     });
 }
-
-
