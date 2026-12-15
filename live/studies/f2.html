@@ -55,6 +55,8 @@
 
    /* 2. NAVBAR & DROPDOWNS */
    .navbar {
+      width: 100%;
+      box-sizing: border-box;
       overflow: hidden;
       background-color: var(--color-brand);
       border-radius: 5px;
@@ -63,7 +65,7 @@
       align-items: center;
       min-height: 2.8em;
    }
-
+   
    .navbar a, .dd_title {
       display: inline-block;
       float: left;
@@ -152,10 +154,10 @@
 
    /* 3. TABLE & STICKY HEADERS */
    #main {
-      width: fit-content;
+      width: 100%;
       min-width: 375px;
    }
-
+   
    table, td, th {
       border-collapse: collapse;
       margin: 0;
@@ -215,11 +217,11 @@
 
    /* 5. LINKS, TEXT & ERROR BOX */
    p {
-      width: fit-content;
+      width: 100%;
       min-width: 375px;
       margin: 0.7em 0;
    }
-
+   
    a {
       text-decoration: none;
       color: var(--color-text-link);
