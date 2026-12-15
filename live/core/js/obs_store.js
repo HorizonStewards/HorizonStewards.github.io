@@ -120,11 +120,6 @@ function removeFieldFilter(state, name) {
    return Object.assign({}, state, { fieldnames: nextNames, fieldvalues: nextValues });
 }
 
-function clearForDashParams(state) {
-    const paramsVal = state?.params || (typeof winurlparams !== 'undefined' ? winurlparams.get('params') : null);
-    return paramsVal ? { params: paramsVal } : {};
-}
-
 // --- API Parameter Helpers ---
 function getPageParam(state, prefix) {
    const p = parseInt(state.page, 10);
