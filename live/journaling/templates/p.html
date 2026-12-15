@@ -80,7 +80,10 @@ function buildPage( config ) {
     document.getElementById('embed-workspace').style.display = 'block';
 
     // pull anything off of config that is needed to create url parameters for obs_table.html
-    let configParams = config.obs_fields ? '&obs_fields=' + encodeURIComponent(config.obs_fields) : '';
+    let configParams = config.obs_fields ? '&obs_fields='  + encodeURIComponent(config.obs_fields) : '';
+    configParams    += config.project    ? '&project='     + encodeURIComponent(config.project) : '';
+    configParams    += config.project    ? '&fieldname='   + encodeURIComponent(config.field_name) : '';
+    configParams    += config.project    ? '&fieldvalue='  + encodeURIComponent(config.field_value) : '';
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
@@ -88,7 +91,6 @@ function buildPage( config ) {
 
     const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
         encodeURIComponent(paramConfig) +
-        '&component=' + COMPONENT_STUDIES +
         '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
         '&outlinks=off&blanktargs=yes&hide_dash=yes';
 
