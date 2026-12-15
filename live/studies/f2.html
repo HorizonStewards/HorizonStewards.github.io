@@ -211,6 +211,13 @@ let winurlsearchstr = window.location.search;
 let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 
 let winurlparams = new URLSearchParams(winurlsearchstr);
+
+let p_project       = winurlparams.get('project') || '';
+let p_show_ls       = winurlparams.get('show_ls') || 'no'; 
+let p_show_sex      = winurlparams.get('show_sex') || 'no';
+let p_show_notes    = winurlparams.get('show_notes') || 'no';
+let p_show_evidence = winurlparams.get('show_evidence') || 'no';
+   
 let url = window.location.origin + window.location.pathname;
 
 function buildMenu(results) {
