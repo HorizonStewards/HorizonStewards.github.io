@@ -71,6 +71,7 @@ appState = buildStateFromParams(winurlparams);
 
 const paramConfig = (getParams(appState) || winurlparams.get('params') || '').trim();
 const projectName = (winurlparams.get('project_name') || '').trim();
+const studyTitle  = (winurlparams.get('study_title') || '').trim();
 
 const missingParams = [];
 if (!paramConfig) { missingParams.push('params'); }
@@ -92,7 +93,7 @@ if (missingParams.length > 0) {
   
   const mobileUrl = 'https://horizonstewards.github.io/live/studies/field_study.html?params=' + 
         encodeURIComponent(paramConfig) + 
-        '&component=' + COMPONENT_STUDIES + '&studytitle=interactions&outlinks=off&hide_dash=yes';
+        '&component=' + COMPONENT_STUDIES + '&studytitle=' + encodeURIComponent(studyTitle) + '&outlinks=off&hide_dash=yes';
 
   // Populate the live preview
   document.getElementById('preview-intro').innerHTML = introUrl;
