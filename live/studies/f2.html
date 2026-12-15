@@ -292,13 +292,19 @@ function buildRowCells(obs, rowIndex) {
          : '-'
    });
 
-   // 8. Observer (clickable to filter by user)
+   // 8. Observer (icon + clickable login)
    if (obs.user && obs.user.login) {
       let rowUserState = setUser(appState, String(obs.user.id));
       rowUserState = setPage(rowUserState, '1');
       let filterUserUrl = './field_study.html' + buildParameterList(rowUserState);
+
+      const userIconUrl = obs.user.icon || obs.user.icon_url || '';
+      const iconImg = userIconUrl
+         ? '<img class="icon" src="' + userIconUrl + '" alt="" loading="lazy" />'
+         : '';
+
       cells.push({
-         innerHTML: '<a href="' + filterUserUrl + '">' + obs.user.login + '</a>'
+         innerHTML: '<a href="' + filterUserUrl + '" style="display:inline-flex; align-items:center; gap:8px;">' + iconImg + '<span>' + obs.user.login + '</span></a>'
       });
    } else {
       cells.push({ innerText: '-' });
