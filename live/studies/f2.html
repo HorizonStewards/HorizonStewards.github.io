@@ -20,30 +20,33 @@
       background: var(--color-base);
       color: var(--color-text);
       font: 14px Sans-Serif;
-      --color-base: black;
-      --color-alt: #171717;
+      --color-base: white;
+      --color-alt: whitesmoke;
       --color-brand: #333;
-      --color-text: #bababa;
+      --color-text: black;
       --color-text-invert: #dcdcdc;
-      --color-text-link: cornflowerblue;
-      --color-border: #444;
-      --color-hover: #444;
-      --color-base-translucent: rgba(0,0,0,0.85);
+      --color-text-link: royalblue;
+      --color-border: lightgray;
+      --color-hover: lightgray;
+      --color-base-translucent: rgba(255,255,255,0.85);
+   }
+   @media (prefers-color-scheme: dark) {
+      :root {
+         --color-base: black;
+         --color-alt: #171717;
+         --color-brand: #333;
+         --color-text: #bababa;
+         --color-text-invert: #dcdcdc;
+         --color-text-link: cornflowerblue;
+         --color-border: #444;
+         --color-hover: #444;
+         --color-base-translucent: rgba(0,0,0,0.85);
+      }
    }
 
    /* circular inat logo */
-   .inat-badge {
-      display: inline-block;
-      width: 1.5em;
-      height: 1.5em;
-      vertical-align: -0.3em;
-      object-fit: contain;
-      margin-right: 0.35em;
-      filter: brightness(0);
-   }
-   @media (prefers-color-scheme: dark) {
-      .inat-badge { filter: none; }
-   }
+   .inat-badge { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.3em; object-fit: contain; margin-right: 0.35em; filter: brightness(0); }
+   @media (prefers-color-scheme: dark) { .inat-badge { filter: none; } }
 
    /* 1. THE GUTTER FRAME */
    body {
@@ -65,7 +68,7 @@
       align-items: center;
       min-height: 2.8em;
    }
-   
+
    .navbar a, .dd_title {
       display: inline-block;
       float: left;
@@ -140,155 +143,40 @@
       color: black;
    }
 
-   .dropdown-content a:first-child {
-      border-radius: 5px 5px 0 0;
-   }
-
-   .dropdown-content a:last-child {
-      border-radius: 0 0 5px 5px;
-   }
-
-   .dropdown:hover .dropdown-content, .show {
-      display: block;
-   }
+   .dropdown-content a:first-child { border-radius: 5px 5px 0 0; }
+   .dropdown-content a:last-child { border-radius: 0 0 5px 5px; }
+   .dropdown:hover .dropdown-content, .show { display: block; }
 
    /* 3. TABLE & STICKY HEADERS */
-   #main {
-      width: 100%;
-      min-width: 375px;
-   }
-   
-   table, td, th {
-      border-collapse: collapse;
-      margin: 0;
-      padding: 10px;
-   }
+   #main { width: 100%; min-width: 375px; }
+   #error { margin-left: 15px; margin-bottom: 10px; margin-top: 50px; width: fit-content; display: block; border: 2px solid var(--color-border); border-radius: 5px; padding: 8px; }
+   table, td, th { border-collapse: collapse; margin: 0; padding: 10px; }
+   th { position: -webkit-sticky; position: sticky; top: 0; z-index: 10; font-weight: 400; font-size: 14px; background: var(--color-brand); color: var(--color-text-invert); text-align: left; vertical-align: bottom; }
+   th:first-child { border: 0px solid #333; border-radius: 5px 0px 0px 0px; }
+   th:last-child { border: 0px solid #333; border-radius: 0px 5px 0px 0px; }
+   tbody > tr { border-width: 1px 0px; border-style: solid; border-color: var(--color-border); background: var(--color-alt); }
 
-   th {
-      position: -webkit-sticky;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      font-weight: 400;
-      font-size: 14px;
-      background: var(--color-brand);
-      color: var(--color-text-invert);
-      text-align: left;
-      vertical-align: bottom;
-   }
+   /* 4. IMAGES */
+   img { margin: 0px; padding: 0px; border: 0px; display: block; object-fit: cover; object-position: center; }
+   .icon { height: 48px; width: 48px; border-radius: 50%; }
+   .photo { height: 54px; width: 54px; border-radius: 5px; }
 
-   th:first-child {
-      border: 0px solid #333;
-      border-radius: 5px 0px 0px 0px;
-   }
+   /* 5. LINKS & PAGINATION */
+   p { width: 100%; min-width: 375px; margin: 0.7em 0; }
+   a { text-decoration: none; color: var(--color-text-link); }
+   a:hover { background: var(--color-hover); }
+   #nav { margin-left: -8px; position: -webkit-sticky; position: sticky; left: 0; bottom: 0; background: var(--color-base-translucent); width: 188px; height: 52px; border-radius: 14px; }
+   @media print { #nav { display: none; } }
+   .button, .button_inactive { display: inline-block; margin-left: 10px; margin-top: 10px; height: 32px; width: 32px; border: 1px solid var(--color-border); border-radius: 35%; font-size: 24px; vertical-align: middle; text-align: center; }
+   .button { background: var(--color-alt); }
+   .button_inactive { background: none; color: var(--color-border); }
 
-   th:last-child {
-      border: 0px solid #333;
-      border-radius: 0px 5px 0px 0px;
-   }
-
-   tbody > tr {
-      border-width: 1px 0px;
-      border-style: solid;
-      border-color: var(--color-border);
-      background: var(--color-alt);
-   }
-
-   .filterable-header {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-   }
-
-   /* 4. PHOTOS & AVATARS */
-   .icon {
-      height: 48px;
-      width: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-   }
-
-   .photo {
-      height: 54px;
-      width: 54px;
-      border-radius: 5px;
-      object-fit: cover;
-      display: block;
-   }
-
-   /* 5. LINKS, TEXT & ERROR BOX */
-   p {
-      width: 100%;
-      min-width: 375px;
-      margin: 0.7em 0;
-   }
-   
-   a {
-      text-decoration: none;
-      color: var(--color-text-link);
-   }
-
-   a:hover {
-      background: var(--color-hover);
-   }
-
-   #error {
-      margin: 50px 0 10px 15px;
-      width: fit-content;
-      display: block;
-      border: 2px solid var(--color-border);
-      border-radius: 5px;
-      padding: 8px;
-   }
-
-   /* 6. STICKY PAGINATION BAR */
-   #nav {
-      margin-left: -8px;
-      position: -webkit-sticky;
-      position: sticky;
-      left: 0;
-      bottom: 0;
-      background: var(--color-base-translucent);
-      width: 188px;
-      height: 52px;
-      border-radius: 14px;
-   }
-
-   @media print {
-      #nav { display: none; }
-   }
-
-   .button, .button_inactive {
-      display: inline-block;
-      margin-left: 10px;
-      margin-top: 10px;
-      height: 32px;
-      width: 32px;
-      border: 1px solid var(--color-border);
-      border-radius: 35%;
-      font-size: 24px;
-      vertical-align: middle;
-      text-align: center;
-   }
-
-   .button {
-      background: var(--color-alt);
-   }
-
-   .button_inactive {
-      background: none;
-      color: var(--color-border);
-   }
-
-   /* Target only iOS Safari to fix the 2px jump and shading */
    @supports (-webkit-touch-callout: none) {
       .navbar a, .dropbtn, .dd_title {
          -webkit-tap-highlight-color: transparent;
          line-height: 1.2;
       }
    }
-   
 </style>
 </head>
 
