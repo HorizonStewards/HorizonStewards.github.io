@@ -1,4 +1,3 @@
-const CONST_OBSERVATIONS_PER_PAGE = 30;
 const COMPONENT_VISITS = 'visits';
 
 function readAppState(params) {
