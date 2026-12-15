@@ -761,6 +761,7 @@ function setupAPIParams() {
    });
 
    if( getTaxonId(appState) ) { api_params += '&taxon_id=' + getTaxonId(appState); }
+   if( getUser(appState) )    { api_params += '&user_id='  + getUser(appState); }
    
    // Filter for life stage annotation
    if (getLifeStage(appState)) {
