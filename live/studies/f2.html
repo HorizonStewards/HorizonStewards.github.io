@@ -258,6 +258,7 @@ let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
 let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
    
 let p_project       = winurlparams.get('project') || '';
+let p_obs_fields    = winurlparams.get('obs_fields') || '';
 let p_page          = winurlparams.get('page') || '1';
    
 let url = window.location.origin + window.location.pathname;
@@ -278,6 +279,23 @@ function buildMenu(results) {
    // Append the DOM nodes to the body
    faddelem('p', document.body).appendChild(navbar);
 
+}
+
+function getObsFieldNameMap(results, fieldIds) {
+   const nameMap = {};
+   if (!Array.isArray(results) || fieldIds.length === 0) return nameMap;
+
+   results.forEach(obs => {
+      if (Array.isArray(obs.ofvs)) {
+         obs.ofvs.forEach(ofv => {
+            const fid = String(ofv.field_id);
+            if (fieldIds.includes(fid) && ofv.name && !nameMap[fid]) {
+               nameMap[fid] = ofv.name;
+            }
+         });
+      }
+   });
+   return nameMap;
 }
 
 function getAnnotationText(annotations, attrId, valueMap) {
@@ -352,6 +370,17 @@ function buildRowCells(obs, rowIndex) {
    // Evidence of Presence (attribute ID 22)
    if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
       cells.push({ innerText: getAnnotationText(obs.annotations, 22, EVIDENCE_MAP) });
+   }
+
+   // Observation fields (matching the exact order of obsFieldIds)
+   if (Array.isArray(obsFieldIds) && obsFieldIds.length > 0) {
+      obsFieldIds.forEach(fid => {
+         const match = Array.isArray(obs.ofvs)
+            ? obs.ofvs.find(ofv => String(ofv.field_id) === fid)
+            : null;
+         const val = (match && match.value !== null && match.value !== '') ? String(match.value) : '-';
+         cells.push({ innerText: val });
+      });
    }
 
    // Observer (icon + clickable login)
@@ -436,6 +465,18 @@ function renderTable(xobj) {
       let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
    }
+
+   // Observation Fields column
+   const obsFieldIds = p_obs_fields
+      ? p_obs_fields.split(',').map(id => id.trim()).filter(Boolean)
+      : [];
+   const obsFieldNames = getObsFieldNameMap(results, obsFieldIds);
+
+   obsFieldIds.forEach(fid => {
+      const headerLabel = obsFieldNames[fid] || ('Field #' + fid);
+      labels.push({ innerText: headerLabel });
+   });
+
 
    // Observer column
    let obsState = setUser(appState, '');
