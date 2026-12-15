@@ -295,12 +295,12 @@ function buildRowCells(obs, rowIndex) {
    let cells = [];
    const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
 
-   // 1. Row Number (#)
+   // Row Number (#)
    cells.push({
       innerHTML: '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer">' + rowIndex + '</a>'
    });
 
-   // 2. Taxon Default Photo (circular)
+   // Taxon Default Photo (circular)
    const taxonPhotoUrl = obs.taxon && obs.taxon.default_photo ? obs.taxon.default_photo.square_url : '';
    cells.push({
       innerHTML: taxonPhotoUrl
@@ -308,7 +308,7 @@ function buildRowCells(obs, rowIndex) {
          : '-'
    });
 
-   // 3. Name (clickable to filter by taxon, or Unknown if taxon is null)
+   // Name (clickable to filter by taxon, or Unknown if taxon is null)
    if (obs.taxon) {
       let rowTaxonState = setTaxonId(appState, String(obs.taxon.id));
       rowTaxonState = setTaxonName(rowTaxonState, obs.taxon.name || '');
@@ -331,7 +331,7 @@ function buildRowCells(obs, rowIndex) {
       cells.push({ innerText: 'Unknown' });
    }
 
-   // 4. Obs Photo (rounded square)
+   // Obs Photo (rounded square)
    const obsPhotoUrl = Array.isArray(obs.photos) && obs.photos.length > 0 ? obs.photos[0].url : '';
    cells.push({
       innerHTML: obsPhotoUrl
@@ -344,17 +344,17 @@ function buildRowCells(obs, rowIndex) {
       cells.push({ innerText: getAnnotationText(obs.annotations, 1, LIFE_STAGE_MAP) });
    }
 
-   // 6. Sex / M/F (attribute ID 9)
+   // Sex / M/F (attribute ID 9)
    if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 9) });
+      cells.push({ innerText: getAnnotationText(obs.annotations, 9, SEX_MAP) });
    }
 
-   // 7. Evidence of Presence (attribute ID 22)
+   // Evidence of Presence (attribute ID 22)
    if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
+      cells.push({ innerText: getAnnotationText(obs.annotations, 22, EVIDENCE_MAP) });
    }
 
-   // 8. Observer (icon + clickable login)
+   // Observer (icon + clickable login)
    if (obs.user && obs.user.login) {
       let rowUserState = setUser(appState, String(obs.user.id));
       rowUserState = setPage(rowUserState, '1');
