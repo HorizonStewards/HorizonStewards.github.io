@@ -91,7 +91,7 @@ function buildPage( config ) {
             subIconsStr += config.subIcons[r].name + ':';
             subIconsStr += config.subIcons[r].taxonId;
         }
-        configParams += '&sub_icons=' + encodeURIComponent(subIconsStr);
+        configParams += '&show=' + encodeURIComponent(subIconsStr);
     }
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
