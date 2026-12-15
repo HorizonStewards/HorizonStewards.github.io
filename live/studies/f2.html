@@ -475,16 +475,17 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
       if (notesText === '-') {
          cells.push({ innerText: '-' });
       } else {
-         let noteDiv = document.createElement('div');
-         noteDiv.innerText = notesText;
+         const escapedNotes = typeof escapeHtml === 'function'
+            ? escapeHtml(notesText)
+            : notesText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
          if (notesText.length > 40 || notesText.includes('\n')) {
-            noteDiv.className = 'notes-truncated';
-            noteDiv.title = 'Click to view full note';
-            noteDiv.addEventListener('click', () => openNotesModal(notesText));
+            cells.push({
+               innerHTML: '<div class="notes-truncated" data-obs-id="' + obs.id + '" title="Click to view full note">' + escapedNotes + '</div>'
+            });
+         } else {
+            cells.push({ innerText: notesText });
          }
-
-         cells.push({ appendChild: noteDiv });
       }
    }
 
@@ -620,6 +621,17 @@ function renderTable(xobj) {
       let rowCells = buildRowCells(results[q], startIndex + q, obsFieldIds);
       faddelems('td', brow, rowCells);
    }
+
+   // listen for a click of the field notes
+   tbody.addEventListener('click', (e) => {
+      const target = e.target.closest('.notes-truncated');
+      if (!target) return;
+      const obsId = Number(target.getAttribute('data-obs-id'));
+      const matchedObs = results.find(item => item.id === obsId);
+      if (matchedObs && matchedObs.description) {
+         openNotesModal(matchedObs.description.trim());
+      }
+   });
 
    // Pagination controls
    let nav = faddelem('div', container, { id: 'nav' });
