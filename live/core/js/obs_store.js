@@ -20,6 +20,7 @@ function readAppState(params) {
       project:        (sp.get('project') || '').trim(),
       component:      sp.get('component') || '',
       page:           sp.get('page') || '1',
+      title:          sp.get('title') || ' ',
       taxonid:        sp.get('taxonid') || '',
       taxonname:      sp.get('taxonname') || '',
       menuid:         sp.get('menuid') || '',
@@ -50,6 +51,7 @@ let appState = readAppState();
 function getProject(state)        { return state.project || ''; }
 function getComponent(state)      { return state.component || ''; }
 function getPage(state)           { return state.page || '1'; }
+function getTitle(state)          { return state.title || ' '; }
 function getTaxonId(state)        { return state.taxonid || ''; }
 function getTaxonName(state)      { return state.taxonname || ''; }
 function getMenuId(state)         { return state.menuid || ''; }
@@ -68,6 +70,7 @@ function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? st
 // --- Setters (immutable shallow copies) ---
 function setProject(state, val)        { return Object.assign({}, state, { project: val }); }
 function setPage(state, val)           { return Object.assign({}, state, { page: val }); }
+function setTitle(state, val)          { return Object.assign({}, state, { title: val }); }
 function setTaxonId(state, val)        { return Object.assign({}, state, { taxonid: val }); }
 function setTaxonName(state, val)      { return Object.assign({}, state, { taxonname: val }); }
 function setMenuId(state, val)         { return Object.assign({}, state, { menuid: val }); }
@@ -149,6 +152,7 @@ function buildParameterList(state) {
    if (state.project)        out.set('project', state.project);
    if (state.component)      out.set('component', state.component);
    if (state.page && state.page !== '1') out.set('page', state.page);
+   if (state.title)          out.set('title', state.title);
    if (state.taxonid)        out.set('taxonid', state.taxonid);
    if (state.taxonname)      out.set('taxonname', state.taxonname);
    if (state.menuid)         out.set('menuid', state.menuid);
