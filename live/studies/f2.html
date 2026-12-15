@@ -259,7 +259,7 @@ function buildRowCells(obs, rowIndex) {
       const escapedTaxName = typeof escapeHtml === 'function' ? escapeHtml(rawTaxName) : rawTaxName;
 
       const formattedText = escapedPrefName
-         ? '<span style="font-size:larger">' + escapedPrefName + '</span><br><span style="font-style:italic">(' + escapedTaxName + ')</span>'
+         ? '<span style="font-size:larger; font-weight:normal;">' + escapedPrefName + '</span><br><span style="font-style:italic">(' + escapedTaxName + ')</span>'
          : '<span style="font-style:italic">' + escapedTaxName + '</span>';
 
       cells.push({
