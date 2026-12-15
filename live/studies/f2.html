@@ -377,6 +377,12 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
       cells.push({ innerText: getAnnotationText(obs.annotations, 22, EVIDENCE_MAP) });
    }
 
+   // Field Notes (obs.description)
+   if (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes') {
+      const notesText = (obs.description && obs.description.trim()) ? obs.description.trim() : '-';
+      cells.push({ innerText: notesText });
+   }
+
    // Observation fields (matching the exact order of obsFieldIds)
    if (Array.isArray(obsFieldIds) && obsFieldIds.length > 0) {
       obsFieldIds.forEach(fid => {
@@ -469,6 +475,11 @@ function renderTable(xobj) {
       let hasFilter = Boolean(searchParams.get('evidence'));
       let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
+   }
+
+   // Field Notes column
+   if (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes') {
+      labels.push({ innerText: 'Field Notes' });
    }
 
    // Observation Fields column
