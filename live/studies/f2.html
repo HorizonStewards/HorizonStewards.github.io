@@ -280,11 +280,15 @@ function buildMenu(results) {
 
 }
 
-function getAnnotationText(annotations, attrId) {
+function getAnnotationText(annotations, attrId, valueMap) {
    if (!Array.isArray(annotations) || annotations.length === 0) return '-';
    const matches = annotations.filter(a => a.controlled_attribute_id === attrId);
    if (matches.length === 0) return '-';
-   return matches.map(m => (m.controlled_value && m.controlled_value.label) ? m.controlled_value.label : m.controlled_value_id).join(', ');
+   return matches.map(m => {
+      const valId = String(m.controlled_value_id);
+      if (valueMap && valueMap[valId]) return valueMap[valId];
+      return (m.controlled_value && m.controlled_value.label) ? m.controlled_value.label : valId;
+   }).join(', ');
 }
 
 function buildRowCells(obs, rowIndex) {
@@ -335,9 +339,9 @@ function buildRowCells(obs, rowIndex) {
          : '-'
    });
 
-   // 5. Life Stage (attribute ID 1)
-   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 1) });
+   // Life Stage (attribute ID 1)
+   if (p_show_ls === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 1, LIFE_STAGE_MAP) });
    }
 
    // 6. Sex / M/F (attribute ID 9)
