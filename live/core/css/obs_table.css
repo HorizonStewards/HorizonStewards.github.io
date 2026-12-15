@@ -46,6 +46,10 @@
       text-decoration: none;
    }
 
+   .navbar > a:last-child {
+      margin-left: auto;
+   }
+
    .dd_title {
       float: left;
       font-size: 15px;
