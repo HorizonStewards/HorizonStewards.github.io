@@ -373,15 +373,20 @@ function buildShowDropdown(navbar) {
 
    const activeTaxonId = getTaxonId(appState);
    const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
-   const rawLabel = matchedItem
+   let rawLabel = matchedItem
       ? matchedItem.nm
       : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
+
+   if (rawLabel && rawLabel.trim().toLowerCase() === 'all') {
+      rawLabel = 'Show';
+   }
+
    const activeLabel = rawLabel ? rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1) : '';
 
    let dropdown = faddelem('div', navbar, { className: 'dropdown' });
    faddelem('button', dropdown, {
       className: 'dropbtn',
-      innerHTML: activeLabel
+      innerHTML: activeLabel + ' &#9662;'
    });
 
    let content = faddelem('div', dropdown, { className: 'dropdown-content' });
