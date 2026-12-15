@@ -429,6 +429,33 @@ function formatTaxonNameHtml(taxon) {
       : '<span style="font-style:italic">' + escapedTaxName + '</span>';
 }
 
+function buildAnnotationCell(annotations, attrId, setterFn, valueMap) {
+   const matches = Array.isArray(annotations)
+      ? annotations.filter(a => a.controlled_attribute_id === attrId)
+      : [];
+
+   if (matches.length === 0) {
+      let noneState = setterFn(appState, 'null');
+      noneState = setPage(noneState, '1');
+      let noneUrl = window.location.pathname + buildParameterList(noneState);
+      return { innerHTML: furlHtml(noneUrl, '[none]') };
+   }
+
+   const linksHtml = matches.map(m => {
+      const valId = String(m.controlled_value_id);
+      const label = (valueMap && valueMap[valId])
+         ? valueMap[valId]
+         : ((m.controlled_value && m.controlled_value.label) ? m.controlled_value.label : valId);
+
+      let valState = setterFn(appState, valId);
+      valState = setPage(valState, '1');
+      let valUrl = window.location.pathname + buildParameterList(valState);
+      return furlHtml(valUrl, String(label));
+   }).join(', ');
+
+   return { innerHTML: linksHtml };
+}
+
 function buildRowCells(obs, rowIndex, obsFieldIds) {
    let cells = [];
    const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
@@ -469,18 +496,18 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
    });
 
    // Life Stage (attribute ID 1)
-   if (p_show_ls === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 1, LIFE_STAGE_MAP) });
+   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
+      cells.push(buildAnnotationCell(obs.annotations, 1, setLifeStage, LIFE_STAGE_MAP));
    }
 
    // Sex / M/F (attribute ID 9)
    if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 9, SEX_MAP) });
+      cells.push(buildAnnotationCell(obs.annotations, 9, setSex, typeof SEX_MAP !== 'undefined' ? SEX_MAP : null));
    }
 
    // Evidence of Presence (attribute ID 22)
    if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 22, EVIDENCE_MAP) });
+      cells.push(buildAnnotationCell(obs.annotations, 22, setEvidence, typeof EVIDENCE_MAP !== 'undefined' ? EVIDENCE_MAP : null));
    }
 
    // Field Notes (obs.description with ellipsis & modal on overflow)
