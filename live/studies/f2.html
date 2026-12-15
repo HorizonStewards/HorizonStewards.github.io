@@ -417,6 +417,8 @@ function buildMenu(results) {
 
    if (hasShowMenu) {
       buildShowDropdown(navbar);
+   } else {
+      buildNavTitle(navbar, appState.title || 'Observations Data Table');
    }
 
    faddelem('p', document.body).appendChild(navbar);
