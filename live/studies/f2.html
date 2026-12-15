@@ -503,7 +503,7 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
       }
    }
 
-   // Observation fields (matching the exact order of obsFieldIds)
+   // Observation fields (clickable to filter by fieldname + fieldvalue)
    if (Array.isArray(obsFieldIds) && obsFieldIds.length > 0) {
       obsFieldIds.forEach(fid => {
          const match = Array.isArray(obs.ofvs)
@@ -511,11 +511,23 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
             : null;
 
          if (!match || match.value === null || match.value === '') {
-            cells.push({ innerText: ' ' });
-         } else if (match.datatype === 'taxon' && match.taxon) {
-            cells.push({ innerHTML: formatTaxonNameHtml(match.taxon) });
+            cells.push({ innerText: '-' });
          } else {
-            cells.push({ innerText: String(match.value) });
+            let rowFieldState = setFieldFilter(appState, match.name, String(match.value));
+            rowFieldState = setPage(rowFieldState, '1');
+            let filterFieldUrl = window.location.pathname + buildParameterList(rowFieldState);
+
+            let displayHtml = '';
+            if (match.datatype === 'taxon' && match.taxon) {
+               displayHtml = formatTaxonNameHtml(match.taxon);
+            } else {
+               const rawVal = String(match.value);
+               displayHtml = typeof escapeHtml === 'function' ? escapeHtml(rawVal) : rawVal;
+            }
+
+            cells.push({
+               innerHTML: '<a href="' + filterFieldUrl + '">' + displayHtml + '</a>'
+            });
          }
       });
    }
@@ -608,15 +620,30 @@ function renderTable(xobj) {
       labels.push({ innerText: 'Field Notes' });
    }
 
-   // Observation Fields column
+   // Observation fields
    const obsFieldIds = p_obs_fields
       ? p_obs_fields.split(',').map(id => id.trim()).filter(Boolean)
       : [];
    const obsFieldNames = getObsFieldNameMap(results, obsFieldIds);
+   const activeFieldNames = getFieldNames(appState);
+   const activeFieldValues = getFieldValues(appState);
 
    obsFieldIds.forEach(fid => {
       const headerLabel = obsFieldNames[fid] || ('Field #' + fid);
-      labels.push({ innerText: headerLabel });
+      const matchIdx = activeFieldNames.findIndex(n => n.toLowerCase() === headerLabel.toLowerCase());
+      const hasFieldValueFilter = matchIdx >= 0 && Boolean(activeFieldValues[matchIdx]);
+
+      let resetFieldLink = '';
+      if (hasFieldValueFilter) {
+         let resetState = removeFieldFilter(appState, headerLabel);
+         resetState = setPage(resetState, '1');
+         let resetUrl = window.location.pathname + buildParameterList(resetState);
+         resetFieldLink = ' ' + furlHtml(resetUrl, iconHtml);
+      }
+
+      labels.push({
+         innerHTML: '<span class="filterable-header">' + headerLabel + resetFieldLink + '</span>'
+      });
    });
 
    // Observer column
