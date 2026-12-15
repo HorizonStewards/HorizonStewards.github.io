@@ -810,6 +810,12 @@ function buildPage(xobj) {
          faddelem('span', lbl, { innerText: opt.text });
 
          radio.addEventListener('click', function () {
+            const hadAnnotationFilter = Boolean(
+               winurlparams.get('lifestage') ||
+               winurlparams.get('sx') ||
+               winurlparams.get('evidence')
+            );
+
             toggleParams.forEach(param => winurlparams.delete(param));
 
             if (lastCheckedRadio === this) {
@@ -820,6 +826,16 @@ function buildPage(xobj) {
                lastCheckedRadio = this;
                activeToggleParam = opt.param;
                winurlparams.set(opt.param, 'yes');
+            }
+
+            if (hadAnnotationFilter) {
+               winurlparams.delete('lifestage');
+               winurlparams.delete('sx');
+               winurlparams.delete('evidence');
+               winurlparams.set('page', '1');
+               const qs = winurlparams.toString();
+               window.location.href = winurlexsearchstr + (qs ? '?' + qs : '');
+               return;
             }
 
             p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
