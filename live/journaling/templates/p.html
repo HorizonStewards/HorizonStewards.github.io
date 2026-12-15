@@ -136,11 +136,16 @@ function buildPage( config ) {
   }
 }
 
+</script>
+<script type="text/javascript"   src="../core/js/ConfigManager.js"></script>
+<script type="text/javascript"   src="../core/js/api_fetch.js"></script>
+<script>
+  
 async function gatherResources() {
   let json_path = '../../core/json/' + paramConfig + '.json';
 
   try {
-    const response = await fetch(json_path);
+      const config  = await asyncGetConfiguration( json_path, COMPONENT_STUDIES, studyTitle );
     if (!response.ok) {
       const err = new Error('HTTP ' + response.status);
       err.status = response.status;
