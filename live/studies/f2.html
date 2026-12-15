@@ -309,7 +309,7 @@ let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams = new URLSearchParams(winurlsearchstr);
 
 // Clean duplicate show_* radio parameters immediately on load
-const toggleParams = ['show_ls', 'show_evidence', 'show_sex', 'show_notes'];
+const toggleParams = ['show_ls', 'show_evidence', 'show_sex'];
 const activeToggles = toggleParams.filter(param => winurlparams.get(param) === 'yes');
 let activeToggleParam = activeToggles[0] || '';
 
@@ -323,7 +323,7 @@ if (activeToggles.length > 1) {
 let p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
 let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
 let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
-let p_show_notes    = (activeToggleParam === 'show_notes')    ? 'yes' : 'no';
+let p_show_notes    = (winurlparams.get('show_notes') === 'yes') ? 'yes' : 'no';
    
 let p_project       = winurlparams.get('project') || '';
 let p_obs_fields    = winurlparams.get('obs_fields') || '';
@@ -678,8 +678,7 @@ function buildPage(xobj) {
       const radioOptions = [
          { param: 'show_ls',       text: 'life stage' },
          { param: 'show_evidence', text: 'evidence' },
-         { param: 'show_sex',      text: 'sex' },
-         { param: 'show_notes',    text: 'notes' }
+         { param: 'show_sex',      text: 'sex' }
       ];
       
       let lastCheckedRadio = null;
