@@ -281,9 +281,9 @@ function buildMenu(results) {
 }
 
 function getAnnotationText(annotations, attrId, valueMap) {
-   if (!Array.isArray(annotations) || annotations.length === 0) return '-';
+   if (!Array.isArray(annotations) || annotations.length === 0) return '[ none ]';
    const matches = annotations.filter(a => a.controlled_attribute_id === attrId);
-   if (matches.length === 0) return '-';
+   if (matches.length === 0) return '[ none ]';
    return matches.map(m => {
       const valId = String(m.controlled_value_id);
       if (valueMap && valueMap[valId]) return valueMap[valId];
