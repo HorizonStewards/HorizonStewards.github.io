@@ -309,7 +309,7 @@ function getAnnotationText(annotations, attrId, valueMap) {
    }).join(', ');
 }
 
-function buildRowCells(obs, rowIndex) {
+function buildRowCells(obs, rowIndex, obsFieldIds) {
    let cells = [];
    const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
 
@@ -477,7 +477,6 @@ function renderTable(xobj) {
       labels.push({ innerText: headerLabel });
    });
 
-
    // Observer column
    let obsState = setUser(appState, '');
    obsState = setPage(obsState, '1');
@@ -497,7 +496,7 @@ function renderTable(xobj) {
 
    for (let q = 0; q < results.length; q++) {
       let brow = faddelem('tr', tbody);
-      let rowCells = buildRowCells(results[q], startIndex + q);
+      let rowCells = buildRowCells(results[q], startIndex + q, obsFieldIds);
       faddelems('td', brow, rowCells);
    }
 
