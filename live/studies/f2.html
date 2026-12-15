@@ -370,7 +370,107 @@ function buildRowCells(obs, rowIndex) {
    return cells;
 }
 
-function buildPage( xobj ) {
+function renderTable(xobj) {
+   let container = document.getElementById('table-container');
+   if (!container) {
+      container = faddelem('div', document.body, { id: 'table-container' });
+   }
+   container.innerHTML = '';
+
+   let results = xobj.results;
+   let total_results = xobj.total_results;
+   let per_page = xobj.per_page;
+   let page_curr = xobj.page;
+   let page_max = Math.ceil(total_results / per_page);
+   let page_prev = (page_curr > 1) ? page_curr - 1 : null;
+   let page_next = (page_curr < page_max) ? page_curr + 1 : null;
+
+   let iconHtml = 'ⓧ';
+   let searchParams = new URLSearchParams(window.location.search);
+
+   let labels = [{ innerText: '#' }, { innerText: 'Photo' }];
+
+   // Taxon name column
+   let nameState = setTaxonId(appState, '');
+   nameState = setTaxonName(nameState, '');
+   nameState = setPage(nameState, '1');
+   let taxonUrl = './field_study.html' + buildParameterList(nameState);
+   let hasTaxonFilter = Boolean(searchParams.get('taxonid'));
+   let resetTaxonLink = hasTaxonFilter ? ' ' + furl2(taxonUrl, iconHtml) : '';
+   labels.push({ innerHTML: '<span class="filterable-header">Name' + resetTaxonLink + '</span>' });
+
+   labels.push({ innerText: 'Obs Photo' });
+
+   // Life stages column
+   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
+      let urlState = setLifeStage(appState, '');
+      urlState = setPage(urlState, '1');
+      let resetUrl = './field_study.html' + buildParameterList(urlState);
+      let hasFilter = Boolean(searchParams.get('lifestage'));
+      let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+      labels.push({ innerHTML: '<span class="filterable-header">Life Stage' + resetLink + '</span>' });
+   }
+
+   // Sex column
+   if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
+      let urlState = setSex(appState, '');
+      urlState = setPage(urlState, '1');
+      let resetUrl = './field_study.html' + buildParameterList(urlState);
+      let hasFilter = Boolean(searchParams.get('sx'));
+      let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+      labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
+   }
+
+   // Evidence of presence column
+   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
+      let urlState = setEvidence(appState, '');
+      urlState = setPage(urlState, '1');
+      let resetUrl = './field_study.html' + buildParameterList(urlState);
+      let hasFilter = Boolean(searchParams.get('evidence'));
+      let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+      labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
+   }
+
+   // Observer column
+   let obsState = setUser(appState, '');
+   obsState = setPage(obsState, '1');
+   let obsUrl = './field_study.html' + buildParameterList(obsState);
+   let hasUserFilter = Boolean(searchParams.get('user'));
+   let resetUserLink = hasUserFilter ? ' ' + furl2(obsUrl, iconHtml) : '';
+   labels.push({ innerHTML: '<span class="filterable-header">Observer' + resetUserLink + '</span>' });
+
+   // Build table
+   let table = faddelem('table', container, { id: 'main' });
+   let thead = faddelem('thead', table);
+   let hrow = faddelem('tr', thead);
+   faddelems('th', hrow, labels);
+
+   let tbody = faddelem('tbody', table);
+   let startIndex = ((page_curr - 1) * per_page) + 1;
+
+   for (let q = 0; q < results.length; q++) {
+      let brow = faddelem('tr', tbody);
+      let rowCells = buildRowCells(results[q], startIndex + q);
+      faddelems('td', brow, rowCells);
+   }
+
+   // Pagination controls
+   let nav = faddelem('div', container, { id: 'nav' });
+   (page_curr <= 1)
+      ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on first page', innerHTML: '&laquo;' })
+      : faddelem('a', nav, { classList: 'button', title: 'first page', id: 'button_first', innerHTML: '&laquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, 1) });
+   (page_prev === null)
+      ? faddelem('span', nav, { classList: 'button_inactive', title: 'no previous page', innerHTML: '‹' })
+      : faddelem('a', nav, { classList: 'button', title: 'previous page', id: 'button_prev', innerHTML: '‹', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_prev) });
+   (page_next === null)
+      ? faddelem('span', nav, { classList: 'button_inactive', title: 'no next page', innerHTML: '›' })
+      : faddelem('a', nav, { classList: 'button', title: 'next page', id: 'button_next', innerHTML: '›', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_next) });
+   (page_curr >= page_max)
+      ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on last page', innerHTML: '&raquo;' })
+      : faddelem('a', nav, { classList: 'button', title: 'last page', id: 'button_last', innerHTML: '&raquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_max) });
+}
+
+function buildPage(xobj) {
    let results = xobj.results;
 
    if (results && results.length > 0) {
@@ -378,8 +478,6 @@ function buildPage( xobj ) {
       let per_page = xobj.per_page;
       let page_curr = xobj.page;
       let page_max = Math.ceil(total_results / per_page);
-      let page_prev = (page_curr > 1) ? page_curr - 1 : null;
-      let page_next = (page_curr < page_max) ? page_curr + 1 : null;
 
       buildMenu(results);
 
@@ -407,7 +505,7 @@ function buildPage( xobj ) {
 
       radioOptions.forEach(opt => {
          let lbl = faddelem('label', rightBox);
-         let isChecked = winurlparams.get(opt.param) === 'yes';
+         let isChecked = (opt.param === activeToggleParam);
          let radio = faddelem('input', lbl, {
             type: 'radio',
             name: 'col_toggle',
@@ -420,107 +518,31 @@ function buildPage( xobj ) {
          faddelem('span', lbl, { innerText: opt.text });
 
          radio.addEventListener('click', function () {
-            let nextParams = new URLSearchParams(window.location.search);
-            nextParams.delete('show_ls');
-            nextParams.delete('show_evidence');
-            nextParams.delete('show_sex');
+            toggleParams.forEach(param => winurlparams.delete(param));
 
             if (lastCheckedRadio === this) {
                this.checked = false;
                lastCheckedRadio = null;
+               activeToggleParam = '';
             } else {
                lastCheckedRadio = this;
-               nextParams.set(opt.param, 'yes');
+               activeToggleParam = opt.param;
+               winurlparams.set(opt.param, 'yes');
             }
 
-            let qs = nextParams.toString();
-            window.location.href = window.location.pathname + (qs ? '?' + qs : '');
+            p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
+            p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
+            p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
+
+            winurlsearchstr = winurlparams.toString() ? '?' + winurlparams.toString() : '';
+            window.history.replaceState(null, '', winurlexsearchstr + winurlsearchstr);
+
+            renderTable(xobj);
          });
       });
 
-      let iconHtml = 'ⓧ';
-      let searchParams = new URLSearchParams(window.location.search);
-
-      let labels = [{ innerText: '#' }, { innerText: 'Photo' }];
-
-      // Taxon name column
-      let nameState = setTaxonId(appState, '');
-      nameState = setTaxonName(nameState, '');
-      nameState = setPage(nameState, '1');
-      let taxonUrl = './field_study.html' + buildParameterList(nameState);
-      let hasTaxonFilter = Boolean(searchParams.get('taxonid'));
-      let resetTaxonLink = hasTaxonFilter ? ' ' + furl2(taxonUrl, iconHtml) : '';
-      labels.push({ innerHTML: '<span class="filterable-header">Name' + resetTaxonLink + '</span>' });
-      
-      labels.push({ innerText: 'Obs Photo' });
-
-      // Life stages column
-      if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
-         let urlState = setLifeStage(appState, '');
-         urlState = setPage(urlState, '1');
-         let resetUrl = './field_study.html' + buildParameterList(urlState);
-         let hasFilter = Boolean(searchParams.get('lifestage'));
-         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-         labels.push({ innerHTML: '<span class="filterable-header">Life Stage' + resetLink + '</span>' });
-      }
-
-      // Sex column
-      if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
-         let urlState = setSex(appState, '');
-         urlState = setPage(urlState, '1');
-         let resetUrl = './field_study.html' + buildParameterList(urlState);
-         let hasFilter = Boolean(searchParams.get('sx'));
-         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-         labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
-      }
-
-      // Evidence of presence column
-      if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
-         let urlState = setEvidence(appState, '');
-         urlState = setPage(urlState, '1');
-         let resetUrl = './field_study.html' + buildParameterList(urlState);
-         let hasFilter = Boolean(searchParams.get('evidence'));
-         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-         labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
-      }
-
-      // Observer column
-      let obsState = setUser(appState, '');
-      obsState = setPage(obsState, '1');
-      let obsUrl = './field_study.html' + buildParameterList(obsState);
-      let hasUserFilter = Boolean(searchParams.get('user'));
-      let resetUserLink = hasUserFilter ? ' ' + furl2(obsUrl, iconHtml) : '';
-      labels.push({ innerHTML: '<span class="filterable-header">Observer' + resetUserLink + '</span>' });
-
-      // Build table
-      let table = faddelem('table', document.body, { id: 'main' });
-      let thead = faddelem('thead', table);
-      let hrow = faddelem('tr', thead);
-      faddelems('th', hrow, labels);
-
-      let tbody = faddelem('tbody', table);
-      let startIndex = ((page_curr - 1) * per_page) + 1;
-
-      for (let q = 0; q < results.length; q++) {
-         let brow = faddelem('tr', tbody);
-         let rowCells = buildRowCells(results[q], startIndex + q);
-         faddelems('td', brow, rowCells);
-      }
-
-      // Pagination controls
-      let nav = faddelem('div', document.body, { id: 'nav' });
-      (page_curr <= 1)
-         ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on first page', innerHTML: '&laquo;' })
-         : faddelem('a', nav, { classList: 'button', title: 'first page', id: 'button_first', innerHTML: '&laquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, 1) });
-      (page_prev === null)
-         ? faddelem('span', nav, { classList: 'button_inactive', title: 'no previous page', innerHTML: '&#8249;' })
-         : faddelem('a', nav, { classList: 'button', title: 'previous page', id: 'button_prev', innerHTML: '&#8249;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_prev) });
-      (page_next === null)
-         ? faddelem('span', nav, { classList: 'button_inactive', title: 'no next page', innerHTML: '&#8250;' })
-         : faddelem('a', nav, { classList: 'button', title: 'next page', id: 'button_next', innerHTML: '&#8250;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_next) });
-      (page_curr >= page_max)
-         ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on last page', innerHTML: '&raquo;' })
-         : faddelem('a', nav, { classList: 'button', title: 'last page', id: 'button_last', innerHTML: '&raquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_max) });
+      // Render table & pagination without re-fetching on radio toggle
+      renderTable(xobj);
    } else {
       faddelem('p', document.body, { innerText: 'No results returned.' });
    }
