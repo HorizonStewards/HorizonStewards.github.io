@@ -95,6 +95,8 @@ if (missingParams.length > 0) {
         encodeURIComponent(paramConfig) + 
         '&component=' + COMPONENT_STUDIES + '&studytitle=' + encodeURIComponent(studyTitle) + '&outlinks=off&hide_dash=yes';
 
+  console.log('url ' + mobileUrl);
+
   // Populate the live preview
   document.getElementById('preview-intro').innerHTML = introUrl;
   document.getElementById('preview-mobile').src = mobileUrl; 
