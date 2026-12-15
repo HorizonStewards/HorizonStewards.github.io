@@ -392,9 +392,21 @@ function buildShowDropdown(navbar) {
    let content = faddelem('div', dropdown, { className: 'dropdown-content' });
 
    showItems.forEach(item => {
-      let itemState = setTaxonId(appState, item.taxon_id);
-      itemState = setTaxonName(itemState, item.taxon_id ? item.nm : '');
-      itemState = setPage(itemState, '1');
+      let itemState = Object.assign({}, appState, {
+         page: '1',
+         taxonid: item.taxon_id,
+         taxonname: item.taxon_id ? item.nm : '',
+         menuid: '',
+         placemenuid: '',
+         user: '',
+         on: '',
+         month: '',
+         lifestage: '',
+         sx: '',
+         evidence: '',
+         activityfilter: '',
+         fieldvalues: getFieldNames(appState).map(() => '')
+      });
       let itemUrl = window.location.pathname + buildParameterList(itemState);
 
       let iconHtml = item.icon ? '<span>' + item.icon + '</span>' : '';
