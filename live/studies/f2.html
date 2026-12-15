@@ -258,6 +258,7 @@ let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
 let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
    
 let p_project       = winurlparams.get('project') || '';
+let p_page          = winurlparams.get('page') || '1';
    
 let url = window.location.origin + window.location.pathname;
 
@@ -603,7 +604,7 @@ function setupAPIParams() {
    if (typeof p_without_term_id !== 'undefined' && p_without_term_id) { api_params += '&without_term_id=' + p_without_term_id; }
    if (typeof p_not_user_id !== 'undefined' && p_not_user_id) { api_params += '&not_user_id=' + p_not_user_id; }
 
-   api_params += getPageParam(appState, '&page=');
+   api_params += '&page=' + p_page;
    api_params += '&per_page=' + CONST_OBSERVATIONS_PER_PAGE;
 
    api_params = api_params.replace(/%2522/g, '%22').replace(/%252F/g, '%2F');
