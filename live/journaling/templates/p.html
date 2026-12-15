@@ -88,7 +88,7 @@ function buildPage( config ) {
         let subIconsStr = '➕:All:';
         for (let r = 0; r < config.subIcons.length; r++) {
             subIconsStr += ':' + config.subIcons[r].icon + ':';
-            subIconsStr += config.subIcons[r].nm + ':';
+            subIconsStr += config.subIcons[r].name + ':';
             subIconsStr += config.subIcons[r].taxonId;
         }
         configParams += '&sub_icons=' + encodeURIComponent(subIconsStr);
