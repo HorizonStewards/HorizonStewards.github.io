@@ -89,40 +89,42 @@ async function buildPage(manifestData) {
       const rawConfig = await cfgResponse.json();
       const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
 
-      const hasObservers    = configs.some(c => (c.component || '').trim().toLowerCase()   === 'observers');
-      const hasStudies      = configs.some(c => (c.component || '').trim().toLowerCase()   === 'studies');
-      const hasInteractions = configs.some(c => (c.study_title || '').trim().toLowerCase() === 'interactions');
-    
+      const hasObservers = configs.some(c => (c.component || '').trim().toLowerCase() === 'observers');
+      const interactionsConfig = configs.find( c => (c.component || '').trim().toLowerCase() === 'studies' &&
+                                                    (c.study_title || '').trim().toLowerCase() === 'interactions');
+
       let linksAdded = 0;
 
       if (hasObservers) {
-        const leaderboardUrl = templateBase + 'plant_monitoring.html'
-          + '?params=' + encodeURIComponent(paramVal)
-          + '&project_name=' + encodeURIComponent(projectName);
+         const leaderboardUrl = templateBase + 'plant_monitoring.html'
+                                             + '?params=' + encodeURIComponent(paramVal)
+                                             + '&project_name=' + encodeURIComponent(projectName);
 
-        const li = faddelem('li', listEl);
-        faddelem('a', li, {
-          href: leaderboardUrl,
-          textContent: 'Plant Monitoring Leaderboard ↗',
-          target: '_blank',
-          rel: 'noopener noreferrer'
-        });
-        linksAdded++;
+         const li = faddelem('li', listEl);
+         faddelem('a', li, {
+             href: leaderboardUrl,
+             textContent: 'Plant Monitoring Leaderboard ↗',
+             target: '_blank',
+             rel: 'noopener noreferrer'
+         });
+         linksAdded++;
       }
 
-      if (hasStudies && hasInteractions) {
-        const tableUrl = templateBase + 'plant_monitoring_table.html'
-          + '?params=' + encodeURIComponent(paramVal)
-          + '&project_name=' + encodeURIComponent(projectName);
+      if (interactionsConfig) {
+         const studyTitle = (interactionsConfig.study_title || '').trim();
+         const tableUrl = templateBase + 'plant_monitoring_table.html'
+                                       + '?params=' + encodeURIComponent(paramVal)
+                                       + '&project_name=' + encodeURIComponent(projectName)
+                                       + '&study_title=' + encodeURIComponent(studyTitle);
 
-        const li = faddelem('li', listEl);
-        faddelem('a', li, {
-          href: tableUrl,
-          textContent: 'Plant Monitoring Table ↗',
-          target: '_blank',
-          rel: 'noopener noreferrer'
-        });
-        linksAdded++;
+         const li = faddelem('li', listEl);
+         faddelem('a', li, {
+              href: tableUrl,
+              textContent: 'Plant Monitoring Table ↗',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+         });
+         linksAdded++;
       }
 
       if (linksAdded === 0) {
