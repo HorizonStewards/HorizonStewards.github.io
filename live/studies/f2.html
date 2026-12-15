@@ -224,6 +224,8 @@ function buildMenu(results) {
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
+   buildNavTitle( navbar, 'Title' ) {
+
    if (typeof p_hide_dash !== 'undefined' && p_hide_dash === 'no') {
       let homeState = clearForDashParams(appState);
       let homeUrl = '../admin/dashboard.html';
@@ -282,18 +284,18 @@ function buildRowCells(obs, rowIndex) {
       cells.push({ innerText: getAnnotationText(obs.annotations, 9) });
    }
 
-   // 6. Obs Photo
+   // 6. Evidence of Presence (attribute ID 22)
+   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
+   }
+
+   // 7. Obs Photo
    const obsPhotoUrl = Array.isArray(obs.photos) && obs.photos.length > 0 ? obs.photos[0].url : '';
    cells.push({
       innerHTML: obsPhotoUrl
          ? '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer"><img class="thumb-img" src="' + obsPhotoUrl + '" alt="" loading="lazy" /></a>'
          : '-'
    });
-
-   // 7. Evidence of Presence (attribute ID 22)
-   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
-      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
-   }
 
    // 8. Observer (clickable to filter by user)
    if (obs.user && obs.user.login) {
