@@ -209,6 +209,20 @@
       row-gap: 2px;
    }
 
+   .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+   }
+
+   .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+   }
+
    @supports (-webkit-touch-callout: none) {
       .navbar a, .dropbtn, .dd_title {
          -webkit-tap-highlight-color: transparent !important;
@@ -367,9 +381,32 @@ function buildPage( xobj ) {
       faddelem('span', leftBox, { innerText: 'page:' });
       faddelem('span', leftBox, { innerText: page_curr + ' of ' + page_max });
       
-      faddelem('div', infoRow, {
-         className: 'info-box info-box-right',
-         innerHTML: 'Right box text'
+      let rightBox = faddelem('div', infoRow, { className: 'info-box info-box-right radio-group' });
+      const radioOptions = [
+         { value: 'lifestage', text: 'life stage' },
+         { value: 'evidence',  text: 'evidence' },
+         { value: 'sex',       text: 'sex' }
+      ];
+
+      let lastCheckedRadio = null;
+
+      radioOptions.forEach(opt => {
+         let lbl = faddelem('label', rightBox);
+         let radio = faddelem('input', lbl, {
+            type: 'radio',
+            name: 'col_toggle',
+            value: opt.value
+         });
+         faddelem('span', lbl, { innerText: opt.text });
+
+         radio.addEventListener('click', function () {
+            if (lastCheckedRadio === this) {
+               this.checked = false;
+               lastCheckedRadio = null;
+            } else {
+               lastCheckedRadio = this;
+            }
+         });
       });
 
       let iconHtml = 'ⓧ';
