@@ -417,6 +417,18 @@ function getAnnotationText(annotations, attrId, valueMap) {
    }).join(', ');
 }
 
+function formatTaxonNameHtml(taxon) {
+   if (!taxon) return '';
+   const rawPrefName = taxon.preferred_common_name ? taxon.preferred_common_name.toLowerCase() : '';
+   const rawTaxName = taxon.name || '';
+   const escapedPrefName = typeof escapeHtml === 'function' ? escapeHtml(rawPrefName) : rawPrefName;
+   const escapedTaxName = typeof escapeHtml === 'function' ? escapeHtml(rawTaxName) : rawTaxName;
+
+   return escapedPrefName
+      ? '<span style="font-size:larger; font-weight:normal;">' + escapedPrefName + '</span><br><span style="font-style:italic">(' + escapedTaxName + ')</span>'
+      : '<span style="font-style:italic">' + escapedTaxName + '</span>';
+}
+
 function buildRowCells(obs, rowIndex, obsFieldIds) {
    let cells = [];
    const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
@@ -441,17 +453,8 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
       rowTaxonState = setPage(rowTaxonState, '1');
       let filterTaxonUrl = window.location.pathname + buildParameterList(rowTaxonState);
 
-      const rawPrefName = obs.taxon.preferred_common_name ? obs.taxon.preferred_common_name.toLowerCase() : '';
-      const rawTaxName = obs.taxon.name || '';
-      const escapedPrefName = typeof escapeHtml === 'function' ? escapeHtml(rawPrefName) : rawPrefName;
-      const escapedTaxName = typeof escapeHtml === 'function' ? escapeHtml(rawTaxName) : rawTaxName;
-
-      const formattedText = escapedPrefName
-         ? '<span style="font-size:larger; font-weight:normal;">' + escapedPrefName + '</span><br><span style="font-style:italic">(' + escapedTaxName + ')</span>'
-         : '<span style="font-style:italic">' + escapedTaxName + '</span>';
-
       cells.push({
-         innerHTML: '<a href="' + filterTaxonUrl + '">' + formattedText + '</a>'
+         innerHTML: '<a href="' + filterTaxonUrl + '">' + formatTaxonNameHtml( obs.taxon ) + '</a>'
       });
    } else {
       cells.push({ innerText: 'Unknown' });
@@ -506,8 +509,14 @@ function buildRowCells(obs, rowIndex, obsFieldIds) {
          const match = Array.isArray(obs.ofvs)
             ? obs.ofvs.find(ofv => String(ofv.field_id) === fid)
             : null;
-         const val = (match && match.value !== null && match.value !== '') ? String(match.value) : '-';
-         cells.push({ innerText: val });
+
+         if (!match || match.value === null || match.value === '') {
+            cells.push({ innerText: ' ' });
+         } else if (match.datatype === 'taxon' && match.taxon) {
+            cells.push({ innerHTML: formatTaxonNameHtml(match.taxon) });
+         } else {
+            cells.push({ innerText: String(match.value) });
+         }
       });
    }
 
