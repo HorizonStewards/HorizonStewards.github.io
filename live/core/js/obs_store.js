@@ -20,7 +20,7 @@ function readAppState(params) {
       project:        (sp.get('project') || '').trim(),
       component:      sp.get('component') || '',
       page:           sp.get('page') || '1',
-      title:          sp.get('title') || ' ',
+      title:          sp.get('title') || '',
       taxonid:        sp.get('taxonid') || '',
       taxonname:      sp.get('taxonname') || '',
       menuid:         sp.get('menuid') || '',
@@ -51,7 +51,7 @@ let appState = readAppState();
 function getProject(state)        { return state.project || ''; }
 function getComponent(state)      { return state.component || ''; }
 function getPage(state)           { return state.page || '1'; }
-function getTitle(state)          { return state.title || ' '; }
+function getTitle(state)          { return state.title || ''; }
 function getTaxonId(state)        { return state.taxonid || ''; }
 function getTaxonName(state)      { return state.taxonname || ''; }
 function getMenuId(state)         { return state.menuid || ''; }
