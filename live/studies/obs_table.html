@@ -130,10 +130,9 @@ function buildMenu(results) {
    navbar.className = 'navbar v2-menu';
 
    if (appState.hide_dash === 'no') {
-      let homeState = clearForDashParams(appState);
-      let homeUrl = '../admin/dashboard.html';
-      let navConfig = { home_utf8: appState.home_utf8 };
-      buildNavHome(navbar, homeUrl, homeState, navConfig, '&#x276E; Back');
+      const p = winurlparams.get('params');
+      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/dashboard.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
+      faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
    }
 
    if (hasShowMenu) {
