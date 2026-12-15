@@ -766,23 +766,19 @@ function initAppWithSplash(winurlparams, startCallback) {
     }    
   
     let showSplash = false;
+    const splashParam = winurlparams.get('splash');
 
-    if (winurlparams.get('splash') === 'yes') {
+    if (splashParam === 'yes') {
         showSplash = true;
+    } else if (splashParam === 'no') {
+        showSplash = false;
     } else {
         try {
-            const now = Date.now();
-            const windowMs = 15000; // 15-second burst window across all entry points
-            const lastAutoLoad = parseInt(localStorage.getItem('inat_widget_last_autoload') || '0', 10);
-
-            if (now - lastAutoLoad < windowMs) {
-                showSplash = true; // Embed #2+ across any entry point gets the Launch button
-            } else {
-                localStorage.setItem('inat_widget_last_autoload', now.toString());
+            if (window.parent && window.parent.frames && window.parent.frames.length > 1) {
+                showSplash = (window.parent.frames[0] !== window.self);
             }
         } catch (e) {
-            // Fallback if third-party storage is blocked inside a strict sandboxed iframe
-            showSplash = (winurlparams.get('splash') !== 'no');
+            showSplash = true;
         }
     }
 
@@ -829,4 +825,5 @@ function initAppWithSplash(winurlparams, startCallback) {
         startCallback();
     });
 }
+
 
