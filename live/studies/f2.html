@@ -166,7 +166,8 @@
    /* 4. IMAGES */
    img { margin: 0px; padding: 0px; border: 0px; display: block; object-fit: cover; object-position: center; }
    .icon { height: 48px; width: 48px; border-radius: 50%; }
-   .photo { height: 54px; width: 54px; border-radius: 5px 5px 5px 5px; }
+   .smallicon { height: 24px; width: 24px; border-radius: 50%; }
+   .photo { height: 48px; width: 48px; border-radius: 5px; }
 
    /* 5. LINKS & PAGINATION */
    p { width: 100%; min-width: 375px; margin: 0.7em 0; }
@@ -300,11 +301,11 @@ function buildRowCells(obs, rowIndex) {
 
       const userIconUrl = obs.user.icon || obs.user.icon_url || '';
       const iconImg = userIconUrl
-         ? '<img class="icon" src="' + userIconUrl + '" alt="" loading="lazy" />'
+         ? '<img class="smallicon" src="' + userIconUrl + '" alt="" loading="lazy" />'
          : '';
 
       cells.push({
-         innerHTML: '<a href="' + filterUserUrl + '" style="display:inline-flex; align-items:center; gap:8px;">' + iconImg + '<span>' + obs.user.login + '</span></a>'
+         innerHTML: '<a href="' + filterUserUrl + '" style="display:inline-flex; align-items:center; gap:6px;">' + iconImg + '<span>' + obs.user.login + '</span></a>'
       });
    } else {
       cells.push({ innerText: '-' });
