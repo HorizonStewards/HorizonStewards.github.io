@@ -336,8 +336,6 @@ let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
 let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
 let p_show_notes    = (winurlparams.get('show_notes') === 'yes') ? 'yes' : 'no';
 
-let p_hide_dash     = winurlparams.get('hide_dash') || 'no';
-let p_project       = winurlparams.get('project') || '';
 let p_obs_fields    = winurlparams.get('obs_fields') || '';
 let p_page          = winurlparams.get('page') || '1';
    
@@ -402,7 +400,7 @@ function buildShowDropdown(navbar) {
 }
 
 function buildMenu(results) {
-   const hasBackBtn = (p_hide_dash === 'no');
+   const hasBackBtn = (appState.hide_dash === 'no');
    const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
 
    if (!hasBackBtn && !hasShowMenu) return;
@@ -413,7 +411,7 @@ function buildMenu(results) {
    if (hasBackBtn) {
       let homeState = clearForDashParams(appState);
       let homeUrl = '../admin/dashboard.html';
-      let navConfig = { home_utf8: p_home_utf8 };
+      let navConfig = { home_utf8: appState.home_utf8 };
       buildNavHome(navbar, homeUrl, homeState, navConfig, '<strong>&#x276E; Back</strong>');
    }
 
@@ -927,7 +925,7 @@ function buildPage(xobj) {
 function setupAPIParams() {
    let api_params = '';
 
-   api_params += '&project_id=' + p_project;
+   api_params += '&project_id=' + appState.project;
 
    // --- Consolidated iNat Multi-Field API Builder ---
    const fieldNames = winurlparams.getAll('fieldname');
@@ -997,7 +995,7 @@ function setupAPIParams() {
 async function gatherResources() {
    let api_base  = 'https://api.inaturalist.org/v2/observations?fields=all';
 
-   if (!p_project) {
+   if (!appState.project) {
       faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>Project url param missing.</span>' });
       return;
    }
