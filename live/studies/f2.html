@@ -210,9 +210,11 @@
    }
 
    .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      display: grid;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      row-gap: 4px;
+      column-gap: 14px;
       text-align: left;
    }
 
