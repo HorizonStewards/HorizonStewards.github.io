@@ -635,7 +635,7 @@ function renderTable(xobj) {
 
       let resetFieldLink = '';
       if (hasFieldValueFilter) {
-         let resetState = removeFieldFilter(appState, headerLabel);
+         let resetState = setFieldFilter(appState, headerLabel, '');
          resetState = setPage(resetState, '1');
          let resetUrl = window.location.pathname + buildParameterList(resetState);
          resetFieldLink = ' ' + furlHtml(resetUrl, iconHtml);
@@ -731,7 +731,7 @@ function buildPage(xobj) {
          getMonth(appState) ||
          getObsDate(appState) ||
          getActivityFilter(appState) ||
-         getFieldNames(appState).length > 0
+         getFieldValues(appState).some(v => Boolean(v))
       );
 
       if (hasAnyFilter) {
@@ -748,8 +748,7 @@ function buildPage(xobj) {
             sx: '',
             evidence: '',
             activityfilter: '',
-            fieldnames: [],
-            fieldvalues: []
+            fieldvalues: getFieldNames(appState).map(() => '')
          });
          let clearUrl = window.location.pathname + buildParameterList(clearedState);
          faddelem('a', leftGroup, {
