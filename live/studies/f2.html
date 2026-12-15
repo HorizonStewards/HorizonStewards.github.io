@@ -1,8 +1,8 @@
-<!DOCTYPE html>               
-<html lang="en">                     
-           
-<head> 
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />  
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
 <meta name="description" content="Field Study" />
 <link rel="apple-touch-icon" sizes="180x180" href="../core/assets/plant-icon-192.png" />
@@ -12,189 +12,438 @@
 <link rel="manifest"                         href="../core/assets/plant_club.webmanifest" />
 <link rel="stylesheet" type="text/css"       href="../core/css/studies.css" />
 <meta name="apple-mobile-web-app-title" content="Field Study" />
-<script type="text/javascript" src='../core/js/common_functions.js'> </script>
-<script type="text/javascript" src='../core/js/study_store.js'> </script>
+<script type="text/javascript" src="../core/js/common_functions.js"></script>
+<script type="text/javascript" src="../core/js/study_store.js"></script>
 <title>Field Study</title>
-</head>
 
 <style>
-  /* 1. THE GUTTER FRAME */
-  body {
-    padding-left: 25px;
-    padding-right: 25px;
-    margin: 0;
-    box-sizing: border-box;
-  }
+   :root {
+      background: var(--color-base);
+      color: var(--color-text);
+      font: 14px Sans-Serif;
+      --color-base: black;
+      --color-alt: #171717;
+      --color-brand: #333;
+      --color-text: #bababa;
+      --color-text-invert: #dcdcdc;
+      --color-text-link: cornflowerblue;
+      --color-border: #444;
+      --color-hover: #444;
+      --color-base-translucent: rgba(0,0,0,0.85);
+   }
 
-</style>
-<body>
-  
-<script>
-let winurlstr = window.location.href; 
-let winurlsearchstr = window.location.search; 
-let winurlexsearchstr = winurlstr.replace(winurlsearchstr,''); 
+   /* circular inat logo */
+   .inat-badge {
+      display: inline-block;
+      width: 1.5em;
+      height: 1.5em;
+      vertical-align: -0.3em;
+      object-fit: contain;
+      margin-right: 0.35em;
+      filter: brightness(0);
+   }
+   @media (prefers-color-scheme: dark) {
+      .inat-badge { filter: none; }
+   }
 
-let winurlparams = new URLSearchParams(winurlsearchstr); 
- 
-let url = window.location.origin + window.location.pathname;   
+   /* 1. THE GUTTER FRAME */
+   body {
+      padding-left: 25px;
+      padding-right: 25px;
+      margin: 0;
+      box-sizing: border-box;
+   }
 
-function buildMenu( results, config ) {
-      if( p_hide_dash === 'no' ) {
-          let homeState   = clearForDashParams(appState);
-          let homeUrl     = '../admin/dashboard.html';
-          console.log('utf8 ' + config.home_utf8);
-          buildNavHome( navbar, homeUrl, homeState, config, '<strong>&#x276E; Back</strong>' );
+   .navbar {
+      overflow: hidden;
+      background-color: var(--color-brand);
+      border-radius: 5px;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      min-height: 2.8em;
+   }
+
+   .navbar a, .dd_title {
+      display: inline-block;
+      float: left;
+      font-size: 15px;
+      color: #dcdcdc;
+      text-align: center;
+      padding: 12px 14px;
+      text-decoration: none;
+   }
+
+   .dropdown {
+      float: left;
+      overflow: hidden;
+      cursor: pointer;
+      font-size: 15px;
+      border: none;
+      outline: none;
+      color: #dcdcdc;
+      background-color: inherit;
+      font-family: inherit;
+      margin: 0;
+   }
+
+   .dropbtn {
+      display: inline-block;
+      cursor: pointer;
+      font-size: 15px;
+      border: none;
+      outline: none;
+      color: #dcdcdc;
+      padding: 12px 14px;
+      background-color: inherit;
+      font-family: inherit;
+      margin: 0;
+   }
+
+   .navbar a:hover, .dropdown:hover .dropbtn, .dropbtn:focus {
+      background-color: black;
+      color: #dcdcdc;
+   }
+
+   .dropdown-content {
+      display: none;
+      position: absolute;
+      font-size: 15px;
+      background-color: #f9f9f9;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 20;
+   }
+
+   .dropdown-content a {
+      float: none;
+      color: black;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+   }
+
+   .v2-menu .dropdown-content a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      padding: 8px 12px;
+   }
+
+   .dropdown-content a:hover {
+      background-color: #eef4fa;
+      color: black;
+   }
+
+   .dropdown-content a:first-child {
+      border-radius: 5px 5px 0 0;
+   }
+
+   .dropdown-content a:last-child {
+      border-radius: 0 0 5px 5px;
+   }
+
+   .dropdown:hover .dropdown-content, .show {
+      display: block;
+   }
+
+   /* 2. DATA TABLE & STICKY HEADERS */
+   #main {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+   }
+
+   #main th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--color-brand);
+      color: var(--color-text-invert);
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--color-border);
+      white-space: nowrap;
+   }
+
+   #main td {
+      padding: 8px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+   }
+
+   #main tbody tr:hover {
+      background-color: var(--color-alt);
+   }
+
+   .thumb-img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+   }
+
+   .filterable-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+   }
+
+   /* Target only iOS Safari to fix the 2px jump and shading */
+   @supports (-webkit-touch-callout: none) {
+      .navbar a, .dropbtn, .dd_title {
+         -webkit-tap-highlight-color: transparent;
+         line-height: 1.2;
       }
+   }
+</style>
+</head>
 
-      // Append the DOM nodes to the body
+<body>
+
+<script>
+let winurlstr = window.location.href;
+let winurlsearchstr = window.location.search;
+let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
+
+let winurlparams = new URLSearchParams(winurlsearchstr);
+let url = window.location.origin + window.location.pathname;
+
+function buildMenu(results, config) {
+   let navbar = document.createElement('div');
+   navbar.className = 'navbar v2-menu';
+
+   if (typeof p_hide_dash !== 'undefined' && p_hide_dash === 'no') {
+      let homeState = clearForDashParams(appState);
+      let homeUrl = '../admin/dashboard.html';
+      buildNavHome(navbar, homeUrl, homeState, config, '<strong>&#x276E; Back</strong>');
       faddelem('p', document.body).appendChild(navbar);
+   }
 }
 
-function builePage( xobj, config ) { 
-   let results = xobj.results; 
-   let box_array = [];   
- 
-   if (results) {
+function getAnnotationText(annotations, attrId) {
+   if (!Array.isArray(annotations) || annotations.length === 0) return '-';
+   const matches = annotations.filter(a => a.controlled_attribute_id === attrId);
+   if (matches.length === 0) return '-';
+   return matches.map(m => (m.controlled_value && m.controlled_value.label) ? m.controlled_value.label : m.controlled_value_id).join(', ');
+}
+
+function buildRowCells(obs, rowIndex, config) {
+   let cells = [];
+   const obsUri = obs.uri || ('https://inaturalist.org' + obs.id);
+
+   // 1. Row Number (#)
+   cells.push({
+      innerHTML: '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer">' + rowIndex + '</a>'
+   });
+
+   // 2. Taxon Default Photo
+   const taxonPhotoUrl = obs.taxon && obs.taxon.default_photo ? obs.taxon.default_photo.square_url : '';
+   cells.push({
+      innerHTML: taxonPhotoUrl
+         ? '<img class="thumb-img" src="' + taxonPhotoUrl + '" alt="" loading="lazy" />'
+         : '-'
+   });
+
+   // 3. Name (clickable to filter by taxon, or Unknown if taxon is null)
+   if (obs.taxon) {
+      let rowTaxonState = setTaxonId(appState, String(obs.taxon.id));
+      rowTaxonState = setTaxonName(rowTaxonState, obs.taxon.name || '');
+      rowTaxonState = setPage(rowTaxonState, '1');
+      let filterTaxonUrl = './field_study.html' + buildParameterList(rowTaxonState);
+
+      let common = obs.taxon.preferred_common_name ? '<strong>' + obs.taxon.preferred_common_name + '</strong><br>' : '';
+      let sci = '<em>' + (obs.taxon.name || '') + '</em>';
+      cells.push({
+         innerHTML: '<a href="' + filterTaxonUrl + '">' + common + sci + '</a>'
+      });
+   } else {
+      cells.push({ innerText: 'Unknown' });
+   }
+
+   // 4. Life Stage (attribute ID 1)
+   if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 1) });
+   }
+
+   // 5. Sex / M/F (attribute ID 9)
+   if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 9) });
+   }
+
+   // 6. Obs Photo
+   const obsPhotoUrl = Array.isArray(obs.photos) && obs.photos.length > 0 ? obs.photos[0].url : '';
+   cells.push({
+      innerHTML: obsPhotoUrl
+         ? '<a href="' + obsUri + '" target="_blank" rel="noopener noreferrer"><img class="thumb-img" src="' + obsPhotoUrl + '" alt="" loading="lazy" /></a>'
+         : '-'
+   });
+
+   // 7. Evidence of Presence (attribute ID 22)
+   if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
+      cells.push({ innerText: getAnnotationText(obs.annotations, 22) });
+   }
+
+   // 8. Month
+   if (config && config.showMonth === 'yes') {
+      const monthVal = obs.observed_on_details && obs.observed_on_details.month ? obs.observed_on_details.month : '-';
+      cells.push({ innerText: String(monthVal) });
+   }
+
+   // 9. Date & Field Notes (conditional)
+   if (getComponent(appState) === COMPONENT_VISITS || (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes')) {
+      if (getComponent(appState) === COMPONENT_VISITS) {
+         cells.push({ innerText: obs.observed_on || '-' });
+      }
+      cells.push({ innerText: obs.description || '' });
+   }
+
+   // 10. Observer (clickable to filter by user)
+   if (obs.user && obs.user.login) {
+      let rowUserState = setUser(appState, String(obs.user.id));
+      rowUserState = setPage(rowUserState, '1');
+      let filterUserUrl = './field_study.html' + buildParameterList(rowUserState);
+      cells.push({
+         innerHTML: '<a href="' + filterUserUrl + '">' + obs.user.login + '</a>'
+      });
+   } else {
+      cells.push({ innerText: '-' });
+   }
+
+   return cells;
+}
+
+function buildPage(xobj, config) {
+   let results = xobj.results;
+
+   if (results && results.length > 0) {
       let total_results = xobj.total_results;
       let per_page = xobj.per_page;
       let page_curr = xobj.page;
-      let page_max = Math.ceil(total_results/per_page);
-      let page_prev = ((page_curr>1)?page_curr-1:null);
-      let page_next = ((page_curr<page_max)?page_curr+1:null);
+      let page_max = Math.ceil(total_results / per_page);
+      let page_prev = (page_curr > 1) ? page_curr - 1 : null;
+      let page_next = (page_curr < page_max) ? page_curr + 1 : null;
 
       buildMenu(results, config);
 
-      let iconHtml = 'ⓧ'; 
+      let iconHtml = 'ⓧ';
+      let searchParams = new URLSearchParams(window.location.search);
 
-      let merged = 'observation field';
-      labels = [{innerText:'#'}];
-      labels.push({innerText:'Photo'});
+      let labels = [{ innerText: '#' }, { innerText: 'Photo' }];
 
-      // taxon name column...
-      let nameState = appState;
-      nameState = setTaxonId(nameState, '');
+      // Taxon name column
+      let nameState = setTaxonId(appState, '');
       nameState = setTaxonName(nameState, '');
       nameState = setPage(nameState, '1');
       let taxonUrl = './field_study.html' + buildParameterList(nameState);
-
-      let hasTaxonFilter = window.location.search.includes('taxonid=') && !window.location.search.includes('taxonid=&');
+      let hasTaxonFilter = Boolean(searchParams.get('taxonid'));
       let resetTaxonLink = hasTaxonFilter ? ' ' + furl2(taxonUrl, iconHtml) : '';
-
       labels.push({ innerHTML: '<span class="filterable-header">Name' + resetTaxonLink + '</span>' });
 
-      // life stages column...
-      if( p_show_ls === 'yes' ) { 
-          let urlState = appState; 
-          urlState = setLifeStage(urlState, ''); 
-          urlState = setPage(urlState, '1'); 
-          let resetUrl = './field_study.html' + buildParameterList(urlState); 
-
-          // Is a valid, active lifestage filter currently in the URL string? 
-          let hasFilter = window.location.search.includes('lifestage=') && 
-                         !window.location.search.includes('lifestage=&'); 
-
-          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-
-          labels.push({ innerHTML: '<span class="filterable-header">Life Stage' + resetLink + '</span>' });
+      // Life stages column
+      if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
+         let urlState = setLifeStage(appState, '');
+         urlState = setPage(urlState, '1');
+         let resetUrl = './field_study.html' + buildParameterList(urlState);
+         let hasFilter = Boolean(searchParams.get('lifestage'));
+         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+         labels.push({ innerHTML: '<span class="filterable-header">Life Stage' + resetLink + '</span>' });
       }
 
-      // sex column...
-      if( p_show_sex === 'yes' ) { 
-          let urlState = appState; 
-          urlState = setSex(urlState, '');  
-          urlState = setPage(urlState, '1'); 
-          let resetUrl = './field_study.html' + buildParameterList(urlState); 
-
-          // Is a valid, active sx filter currently in the URL string? 
-          let hasFilter = window.location.search.includes('sx=') && 
-                         !window.location.search.includes('sx=&'); 
-
-          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-
-          labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
-      }
-    
-      labels.push({innerText:'Obs Photo'});
-
-      // evidence of presence column...
-      if( p_show_evidence === 'yes' ) {
-          let urlState = appState; 
-          urlState = setEvidence(urlState, ''); 
-          urlState = setPage(urlState, '1'); 
-          let resetUrl = './field_study.html' + buildParameterList(urlState); 
-
-          // Check the exact 'evidence' URL parameter rather than a substring
-          let searchParams = new URLSearchParams(window.location.search);
-          let evidenceVal = searchParams.get('evidence');
-          let hasFilter = evidenceVal !== null && evidenceVal !== ''; 
-
-          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-
-          labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
+      // Sex column
+      if (typeof p_show_sex !== 'undefined' && p_show_sex === 'yes') {
+         let urlState = setSex(appState, '');
+         urlState = setPage(urlState, '1');
+         let resetUrl = './field_study.html' + buildParameterList(urlState);
+         let hasFilter = Boolean(searchParams.get('sx'));
+         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+         labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
       }
 
-      // month column...
-      if( config.showMonth === 'yes' ) { 
-          let urlState = appState; 
-          urlState = setMonth(urlState, ''); 
-          urlState = setPage(urlState, '1'); 
-          let resetUrl = './field_study.html' + buildParameterList(urlState); 
+      labels.push({ innerText: 'Obs Photo' });
 
-          // Is a valid, active lifestage filter currently in the URL string? 
-          let hasFilter = window.location.search.includes('month=') && 
-                         !window.location.search.includes('month=&'); 
-
-          let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
-
-          labels.push({ innerHTML: '<span class="filterable-header">Month' + resetLink + '</span>' });
-      }
-    
-      let table = faddelem('table',document.body,{id:'main'});
-      let thead = faddelem('thead',table);
-      let hrow = faddelem('tr',thead);
-
-      //labels.push({innerText:'User Photo'});
-      if( getComponent(appState) === COMPONENT_VISITS || p_show_notes === 'yes' ) {
-          if( getComponent(appState) ===  COMPONENT_VISITS ) { labels.push({innerText:'Date'}); }
-          labels.push({innerText:'Field Notes'});
+      // Evidence of presence column
+      if (typeof p_show_evidence !== 'undefined' && p_show_evidence === 'yes') {
+         let urlState = setEvidence(appState, '');
+         urlState = setPage(urlState, '1');
+         let resetUrl = './field_study.html' + buildParameterList(urlState);
+         let hasFilter = Boolean(searchParams.get('evidence'));
+         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+         labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
       }
 
-      // Observer column...
-      let obsState = appState; 
-      obsState = setUser(obsState, '');
-      obsState = setPage(obsState, '1'); 
-      let obsUrl = './field_study.html' + buildParameterList(obsState); 
-
-
-      faddelems('th',hrow,labels);
-
-      let tbody = faddelem('tbody',table);
-    
-      // loop through array of rows stored on object.
-      for( let q=0; q<tempBrow.length; q++ ){
-           let brow = faddelem('tr',tbody);
-           faddelems('td',brow,tempBrow[q]);
+      // Month column
+      if (config && config.showMonth === 'yes') {
+         let urlState = setMonth(appState, '');
+         urlState = setPage(urlState, '1');
+         let resetUrl = './field_study.html' + buildParameterList(urlState);
+         let hasFilter = Boolean(searchParams.get('month'));
+         let resetLink = hasFilter ? ' ' + furl2(resetUrl, iconHtml) : '';
+         labels.push({ innerHTML: '<span class="filterable-header">Month' + resetLink + '</span>' });
       }
 
-      // buttons to go to prev or next page
-      let nav = faddelem('div',document.body,{id:'nav'});
-      (page_curr<=1)?faddelem('span',nav,{classList:'button_inactive',title:'already on first page',innerHTML:'&laquo'}):faddelem('a',nav,{classList:'button',title:'first page',id:'button_first',innerHTML:'&laquo',href:fpageurl(winurlexsearchstr,winurlparams,per_page,1)});
-      (page_prev===null)?faddelem('span',nav,{classList:'button_inactive',title:'no previous page',innerHTML:'&#8249'}):faddelem('a',nav,{classList:'button',title:'previous page',id:'button_prev',innerHTML:'&#8249',href:fpageurl(winurlexsearchstr,winurlparams,per_page,page_prev)});
-      (page_next===null)?faddelem('span',nav,{classList:'button_inactive',title:'no next page',innerHTML:'&#8250'}):faddelem('a',nav,{classList:'button',title:'next page',id:'button_next',innerHTML:'&#8250',href:fpageurl(winurlexsearchstr,winurlparams,per_page,page_next)});
-      (page_curr>=page_max)?faddelem('span',nav,{classList:'button_inactive',title:'already on last page',innerHTML:'&raquo'}):faddelem('a',nav,{classList:'button',title:'last page',id:'button_last',innerHTML:'&raquo',href:fpageurl(winurlexsearchstr,winurlparams,per_page,page_max)});
+      // Date & Field Notes columns
+      if (getComponent(appState) === COMPONENT_VISITS || (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes')) {
+         if (getComponent(appState) === COMPONENT_VISITS) {
+            labels.push({ innerText: 'Date' });
+         }
+         labels.push({ innerText: 'Field Notes' });
+      }
+
+      // Observer column
+      let obsState = setUser(appState, '');
+      obsState = setPage(obsState, '1');
+      let obsUrl = './field_study.html' + buildParameterList(obsState);
+      let hasUserFilter = Boolean(searchParams.get('user'));
+      let resetUserLink = hasUserFilter ? ' ' + furl2(obsUrl, iconHtml) : '';
+      labels.push({ innerHTML: '<span class="filterable-header">Observer' + resetUserLink + '</span>' });
+
+      // Build table
+      let table = faddelem('table', document.body, { id: 'main' });
+      let thead = faddelem('thead', table);
+      let hrow = faddelem('tr', thead);
+      faddelems('th', hrow, labels);
+
+      let tbody = faddelem('tbody', table);
+      let startIndex = ((page_curr - 1) * per_page) + 1;
+
+      for (let q = 0; q < results.length; q++) {
+         let brow = faddelem('tr', tbody);
+         let rowCells = buildRowCells(results[q], startIndex + q, config);
+         faddelems('td', brow, rowCells);
+      }
+
+      // Pagination controls
+      let nav = faddelem('div', document.body, { id: 'nav' });
+      (page_curr <= 1)
+         ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on first page', innerHTML: '&laquo;' })
+         : faddelem('a', nav, { classList: 'button', title: 'first page', id: 'button_first', innerHTML: '&laquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, 1) });
+      (page_prev === null)
+         ? faddelem('span', nav, { classList: 'button_inactive', title: 'no previous page', innerHTML: '&#8249;' })
+         : faddelem('a', nav, { classList: 'button', title: 'previous page', id: 'button_prev', innerHTML: '&#8249;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_prev) });
+      (page_next === null)
+         ? faddelem('span', nav, { classList: 'button_inactive', title: 'no next page', innerHTML: '&#8250;' })
+         : faddelem('a', nav, { classList: 'button', title: 'next page', id: 'button_next', innerHTML: '&#8250;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_next) });
+      (page_curr >= page_max)
+         ? faddelem('span', nav, { classList: 'button_inactive', title: 'already on last page', innerHTML: '&raquo;' })
+         : faddelem('a', nav, { classList: 'button', title: 'last page', id: 'button_last', innerHTML: '&raquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_max) });
+   } else {
+      faddelem('p', document.body, { innerText: 'No results returned.' });
    }
-   else { faddelem('p',document.body,{innerText:'No results returned.'}); }; 
-};
-
+}
 </script>
 
-<script type="text/javascript"   src="../core/js/api_fetch.js"></script>
- 
+<script type="text/javascript" src="../core/js/api_fetch.js"></script>
+
 <script>
-function setupAPIParams( config ) {
+function setupAPIParams(config) {
    let api_params = '';
- 
-   api_params += '?project_id='+config.project;
+
+   api_params += '?project_id=' + config.project;
 
    // --- Consolidated iNat Multi-Field API Builder ---
    const initialParams = new URLSearchParams(window.location.search);
@@ -203,132 +452,117 @@ function setupAPIParams( config ) {
 
    const lowerCaseNames = initialNames.map(name => name.toLowerCase());
 
-   // Core Rule: If the URL has no active filters (First Entrance), use your config defaults
-   if( config.fieldName && !lowerCaseNames.includes(config.fieldName.toLowerCase() ) ) {
-       api_params += '&field:' + config.fieldName;
-       if( config.fieldValue ) {
-           api_params += '=' + encodeURIComponent(config.fieldValue);
-       }
+   // Core Rule: If the URL has no active filters (First Entrance), use config defaults
+   if (config.fieldName && !lowerCaseNames.includes(config.fieldName.toLowerCase())) {
+      api_params += '&field:' + config.fieldName;
+      if (config.fieldValue) {
+         api_params += '=' + encodeURIComponent(config.fieldValue);
+      }
    }
 
-   // 2. Sequential Loop: Process whatever filters are explicitly remaining in the URL bar
+   // Sequential Loop: Process remaining filters in the URL bar
    initialNames.forEach((name, index) => {
-     const value = initialValues[index];
-     if( name && value ) {
+      const value = initialValues[index];
+      if (name && value) {
          api_params += '&field:' + name + '=' + encodeURIComponent(value);
-     }
+      }
    });
-  
-   if( getObsDate(appState)    ) { api_params += '&on='       + getObsDate(appState); }
 
-   if( getUser(appState) ) {
-       api_params += '&user_id=' + getUser(appState);
-   } else if( config.userId ) { 
-       api_params += '&user_id='  + config.userId; 
+   if (getObsDate(appState)) { api_params += '&on=' + getObsDate(appState); }
+
+   if (getUser(appState)) {
+      api_params += '&user_id=' + getUser(appState);
+   } else if (config.userId) {
+      api_params += '&user_id=' + config.userId;
    }
- 
+
    api_params += getPlaceMenuIdParam(appState, '&place_id=');
 
-   // if a taxon_id was chosen from a row in the table, use that taxon_id.  if not, 
-   // use the menu_id if one was passed in.
-   console.log('sub ' + config.defaultTaxonId);
-   if( getTaxonId(appState) ) {
-       api_params += '&taxon_id='+getTaxonId(appState);
-   } else if( getMenuId(appState) ) { 
-       api_params += '&taxon_id=' + getMenuId(appState); 
-   } else {
-       if( config.defaultTaxonId ) {
-           api_params += '&taxon_id=' + config.defaultTaxonId;
-       }
+   if (getTaxonId(appState)) {
+      api_params += '&taxon_id=' + getTaxonId(appState);
+   } else if (getMenuId(appState)) {
+      api_params += '&taxon_id=' + getMenuId(appState);
+   } else if (config.defaultTaxonId) {
+      api_params += '&taxon_id=' + config.defaultTaxonId;
    }
 
-   // if a filter has been chosen, get the filter api params
-   if( getActivityFilter(appState) ) {
-       api_params += getFilterAPIParams(config);
+   if (getActivityFilter(appState)) {
+      api_params += getFilterAPIParams(config);
    }
 
-   if( config.defaultPlace ) { api_params += '&place_id='        + config.defaultPlace; }
+   if (config.defaultPlace) { api_params += '&place_id=' + config.defaultPlace; }
 
-   // filter for month...
-   if( getMonth(appState) ) {
-       if( getMonth(appState) !== 'null' ) {
-           api_params += '&month=' + getMonth(appState);
-       }
-   } else if( config.defaultMonths ) {
-           api_params += '&month=' + config.defaultMonths;
-   }
-           
-   // filter for life stage annotation...
-   if( getLifeStage(appState) ) { 
-       if( getLifeStage(appState) === 'null' ) {
-           api_params += '&without_term_id=1';
-       } else {
-           api_params += '&term_id=1&term_value_id='  + getLifeStage(appState);
-       }
+   // Filter for month
+   if (getMonth(appState)) {
+      if (getMonth(appState) !== 'null') {
+         api_params += '&month=' + getMonth(appState);
+      }
+   } else if (config.defaultMonths) {
+      api_params += '&month=' + config.defaultMonths;
    }
 
-   // filter for sex annotation...
-   if( getSex(appState) ) {
-       if( getSex(appState) === 'null' ) {
-           api_params += '&without_term_id=9';
-       } else {
-           api_params += '&term_id=9&term_value_id=' + getSex(appState);
-       }
+   // Filter for life stage annotation
+   if (getLifeStage(appState)) {
+      if (getLifeStage(appState) === 'null') {
+         api_params += '&without_term_id=1';
+      } else {
+         api_params += '&term_id=1&term_value_id=' + getLifeStage(appState);
+      }
    }
 
-   // filter for evidence annotation...
-   if( getEvidence(appState) ) { 
-       if( getEvidence(appState) === 'null' ) {
-           api_params += '&without_term_id=22';
-       } else {
-           api_params += '&term_id=22&term_value_id='  + getEvidence(appState);
-       }
+   // Filter for sex annotation
+   if (getSex(appState)) {
+      if (getSex(appState) === 'null') {
+         api_params += '&without_term_id=9';
+      } else {
+         api_params += '&term_id=9&term_value_id=' + getSex(appState);
+      }
    }
- 
-   if( p_without_term_id )   { api_params += '&without_term_id=' + p_without_term_id; }
-   if( p_not_user_id )       { api_params += '&not_user_id='     + p_not_user_id; }
 
-   if( config.obsAPIParams ) { api_params += config.obsAPIParams; }
+   // Filter for evidence annotation
+   if (getEvidence(appState)) {
+      if (getEvidence(appState) === 'null') {
+         api_params += '&without_term_id=22';
+      } else {
+         api_params += '&term_id=22&term_value_id=' + getEvidence(appState);
+      }
+   }
 
-   // set the params for the identify link to the exact filtration parameters
-   // to be used in the api transaction that will populate the table with whatever 
-   // filtrations were selected.
-   if( config.identifyEnabled === 'yes' ) {
-       identify_params = api_params;
-   } 
-          
+   if (typeof p_without_term_id !== 'undefined' && p_without_term_id) { api_params += '&without_term_id=' + p_without_term_id; }
+   if (typeof p_not_user_id !== 'undefined' && p_not_user_id) { api_params += '&not_user_id=' + p_not_user_id; }
+
+   if (config.obsAPIParams) { api_params += config.obsAPIParams; }
+
+   if (config.identifyEnabled === 'yes') {
+      identify_params = api_params;
+   }
+
    api_params += getPageParam(appState, '&page=');
-   api_params += '&per_page='+CONST_OBSERVATIONS_PER_PAGE;
+   api_params += '&per_page=' + CONST_OBSERVATIONS_PER_PAGE;
 
-   // This prevents the application loop from inadvertently double-encoding quotes (%2522)
-   // This would break if there is ever a % symbol stored in a field value...may need to revisit
-   api_params = api_params.replace(/%2522/g, '%22').replace(/%252F/g, '%2F'); 
- 
+   api_params = api_params.replace(/%2522/g, '%22').replace(/%252F/g, '%2F');
+
    return api_params;
 }
-   
-async function gatherResources() {
-  let api_base  = 'https://api.inaturalist.org/v1/observations';
- 
-  try {
-   
-      // Await the result of getObservations() and store the actual data
-      const api_url       = api_base+api_params;
-      console.log('api url: ' + api_url);
-      const obs_data      = await apiFetch( api_url ); 
-     
-      // Pass the data to the buildPage function
-      buildPage(obs_data, config); 
 
-    } catch (error) {
-      console.error("An error occurred:", error);
-      faddelem('p', document.body, {innerHTML:('<span id="error">⚠️<br><br>' + error.message + '</span>')});
+async function gatherResources() {
+   let api_base = 'https://inaturalist.org';
+
+   try {
+      const api_params = setupAPIParams(config);
+      const api_url = api_base + api_params;
+      console.log('api url: ' + api_url);
+      const obs_data = await apiFetch(api_url);
+
+      buildPage(obs_data, config);
+   } catch (error) {
+      console.error('An error occurred:', error);
+      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>' + error.message + '</span>' });
       throw error;
-    }
+   }
 }
 
 initAppWithSplash(winurlparams, gatherResources);
-  
 </script>
 </body>
 
