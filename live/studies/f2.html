@@ -403,8 +403,6 @@ function buildMenu(results) {
    const hasBackBtn = (appState.hide_dash === 'yes');
    const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
 
-   if (!hasBackBtn && !hasShowMenu) return;
-
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
