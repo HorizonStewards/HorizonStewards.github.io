@@ -47,8 +47,8 @@
   <!-- Top Section (100% width, auto-height to fit text) -->
   <div id="preview-intro" style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;"></div>
 
-  <!-- Bottom Section (Borderless, 100% width, capped height for sticky headers) -->
-  <iframe id="preview-mobile" width="100%" height="380" style="width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
+  <!-- Bottom Section (Borderless, 100% width, fixed height for sticky headers) -->
+  <iframe id="preview-mobile" width="100%" height="650" style="width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
 </div>
 
 <script>
@@ -103,37 +103,6 @@ if (missingParams.length > 0) {
 
   document.getElementById('journal-embed-code').textContent = buildEmbedSnippet();
 
-  document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(MAX_TABLE_HEIGHT);
-
-  function syncFrameHeight() {
-    try {
-      const doc = mobileIframe.contentDocument || mobileIframe.contentWindow.document;
-      if (doc && doc.body) {
-        doc.body.style.margin = '0';
-        doc.body.style.padding = '0';
-
-        const measuredHeight = Math.max(
-          doc.body.scrollHeight,
-          doc.documentElement.scrollHeight
-        );
-        if (measuredHeight > 0) {
-          const finalHeight = Math.min(measuredHeight, MAX_TABLE_HEIGHT);
-          mobileIframe.style.height = finalHeight + 'px';
-          mobileIframe.setAttribute('height', finalHeight);
-          document.getElementById('journal-embed-code').textContent = buildEmbedSnippet(finalHeight);
-        }
-      }
-    } catch (e) {
-      // Ignore if cross-origin
-    }
-  }
-
-  mobileIframe.addEventListener('load', function() {
-    syncFrameHeight();
-    setTimeout(syncFrameHeight, 500);
-    setTimeout(syncFrameHeight, 1500);
-  });
-
   document.getElementById('copy-embed-btn').addEventListener('click', function() {
     const codeText = document.getElementById('journal-embed-code').textContent;
     const btn = this;
@@ -150,3 +119,4 @@ if (missingParams.length > 0) {
 
 </body>
 </html>
+
