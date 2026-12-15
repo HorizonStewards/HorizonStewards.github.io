@@ -79,20 +79,20 @@ function buildPage( config ) {
     document.getElementById('embed-workspace').style.display = 'block';
 
     // pull anything off of config that is needed to create url parameters for obs_table.
-    console.log( 'project ' + config.project);
-    console.log( ' obs fields ' + config.obsFields);
     let configParams = config.project     ? '&project='     + encodeURIComponent(config.project) : '';
     configParams    += config.obsFields  ? '&obs_fields='  + encodeURIComponent(config.obsFields) : '';
     configParams    += config.fieldName  ? '&fieldname='   + encodeURIComponent(config.fieldName) : '';
     configParams    += config.fieldValue ? '&fieldvalue='  + encodeURIComponent(config.fieldValue) : '';
 
-    if (config.subIcons) { configParams    += '➕:All:'; }
-    for( let r=0; r<config.subIcons.length; r++ ) {
-         configParams += config.subIcons[r].icon + ':';
-         configParams += config.subIcons[r].nm + ':';
-         configParams += config.subIcons[r].taxonId;
+    if (config.subIcons && config.subIcons.length > 0) {
+        let subIconsStr = '➕:All:';
+        for (let r = 0; r < config.subIcons.length; r++) {
+            subIconsStr += config.subIcons[r].icon + ':';
+            subIconsStr += config.subIcons[r].nm + ':';
+            subIconsStr += config.subIcons[r].taxonId;
+        }
+        configParams += '&sub_icons=' + encodeURIComponent(subIconsStr);
     }
-    console.log( ' config Params ' + configParams);
 
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
