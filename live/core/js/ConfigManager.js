@@ -211,6 +211,11 @@ function getMapZoom( config ) {
  */
 class ConfigManager {
     constructor(jsonData) {
+        // No try-catch needed here anymore, as ConfigurationItem doesn't throw errors
+        this.configurations = jsonData.configurations.map(config => {
+            // All items are processed and kept in the array, even if data is partial
+            return new ConfigurationItem(config);
+        });
 
         this.plantProject    = jsonData.plant_project;
         this.plantField      = jsonData.plant_field;
