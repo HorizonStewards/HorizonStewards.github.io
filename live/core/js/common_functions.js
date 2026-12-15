@@ -685,6 +685,33 @@ function sortWithNull(arr, ascending = true) {
   return arr;
 }
 
+function buildObsTableParams(config, defaultSubIcons = []) {
+    if (!config) {
+        return '';
+    }
+
+    let configParams = config.project     ? '&project='     + encodeURIComponent(config.project) : '';
+    configParams    += config.obsFields  ? '&obs_fields='  + encodeURIComponent(config.obsFields) : '';
+    configParams    += config.fieldName  ? '&fieldname='   + encodeURIComponent(config.fieldName) : '';
+    configParams    += config.fieldValue ? '&fieldvalue='  + encodeURIComponent(config.fieldValue) : '';
+
+    const iconsToUse = (config.subIcons && config.subIcons.length > 0)
+        ? config.subIcons
+        : defaultSubIcons;
+
+    if (iconsToUse && iconsToUse.length > 0) {
+        let subIconsStr = '➕:All:';
+        for (let r = 0; r < iconsToUse.length; r++) {
+            subIconsStr += ',' + iconsToUse[r].icon + ':';
+            subIconsStr += iconsToUse[r].name + ':';
+            subIconsStr += iconsToUse[r].taxonId;
+        }
+        configParams += '&show=' + encodeURIComponent(subIconsStr);
+    }
+
+    return configParams;
+}
+
 //**************************************
 // Species Counts Table Column Helpers *
 //**************************************
