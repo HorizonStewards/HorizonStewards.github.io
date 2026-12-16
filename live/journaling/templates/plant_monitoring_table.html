@@ -64,6 +64,18 @@ const paramConfig = (getParams(appState) || winurlparams.get('params') || '').tr
 const projectName = (winurlparams.get('project_name') || '').trim();
 const studyTitle  = (winurlparams.get('study_title') || '').trim();
 
+function buildSavedFilterParams() {
+  const filterKeys = ['taxonid', 'lockshow', 'show_ls', 'lifestage', 'show_evidence', 'evidence', 'show_sex', 'sx'];
+  let extra = '';
+  filterKeys.forEach(function(key) {
+    const val = (winurlparams.get(key) || '').trim();
+    if (val) {
+      extra += '&' + key + '=' + encodeURIComponent(val);
+    }
+  });
+  return extra;
+}
+  
 function buildPage( config ) {
   const missingParams = [];
   if (!paramConfig) { missingParams.push('params'); }
@@ -80,14 +92,15 @@ function buildPage( config ) {
 
     // pull anything off of config that is needed to create url parameters for obs_table.
     const configParams = buildObsTableParams(config);
-
+    const savedFilters = buildSavedFilterParams();
+    
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
       '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
 
     const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
         encodeURIComponent(paramConfig) + '&component=studies' + 
-        '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
+        '&studytitle=' + encodeURIComponent(studyTitle) + configParams + savedFilters +
         '&outlinks=off&blanktargs=yes&hide_dash=yes';
 
     const fullScreenBtnHtml =
