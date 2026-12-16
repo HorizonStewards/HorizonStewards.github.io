@@ -20,7 +20,7 @@
 <script type="text/javascript" src="../../core/js/store.js"></script>
 
 <div id="embed-workspace" style="display: none;">
-  <!-- Instructions for Journal Authors -->
+  <!-- 1. Instructions for Journal Authors -->
   <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
     <strong style="display: block; margin-bottom: 6px; font-size: 14px;">How to configure this table in your iNaturalist journal post:</strong>
     <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
@@ -29,19 +29,19 @@
     </ol>
   </div>
 
-  <!-- Bottom Section (Borderless, 100% width, fixed height for sticky headers) -->
-  <iframe id="preview-mobile" width="100%" height="450" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
-
-  <!-- Dropdown Controls Above the Line -->
+  <!-- 2. Drop-down Controls -->
   <div id="config-controls" style="margin: 16px 0 0 0; display: flex; align-items: center; gap: 10px;">
     <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
     <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
   </div>
 
-  <!-- Divider Line -->
-  <hr style="border: 0; border-top: 1px solid #dddddd; margin: 16px 0 14px 0;" />
+  <!-- 3. Divider Line -->
+  <hr style="border: 0; border-top: 1px solid #dddddd; margin: 16px 0 16px 0;" />
 
-  <!-- Full Screen Button Below Line -->
+  <!-- 4. Table (Borderless, 100% width, fixed height for sticky headers) -->
+  <iframe id="preview-mobile" width="100%" height="450" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
+
+  <!-- Full Screen Button Below Table -->
   <div id="preview-fullscreen-wrap"></div>
 </div>
 
@@ -103,7 +103,9 @@ function buildPage( config ) {
 
     function getCurrentTableUrl() {
       const selectedTaxon = document.getElementById('taxon-select').value;
-      const taxonParam = selectedTaxon ? '&taxon=' + encodeURIComponent(selectedTaxon) : '';
+      const taxonParam = selectedTaxon
+        ? '&taxonid=' + encodeURIComponent(selectedTaxon)
+        : '';
 
       return baseTableUrl + '?params=' +
           encodeURIComponent(paramConfig) + '&component=studies' + 
@@ -159,5 +161,4 @@ gatherResources();
 </script>
 </body>
 </html>
-
 
