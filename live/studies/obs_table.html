@@ -507,6 +507,14 @@ function renderTable(xobj) {
       : faddelem('a', nav, { classList: 'button', title: 'last page', id: 'button_last', innerHTML: '&raquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_max) });
 }
 
+function renderErrorCard(innerHtml) {
+   const backdrop = faddelem('div', document.body, { id: 'error-backdrop' });
+   return faddelem('div', backdrop, {
+      id: 'error',
+      innerHTML: innerHtml
+   });
+}
+   
 function renderEmptyResults() {
    const baseState = Object.assign({}, appState, {
       page: '1',
@@ -525,11 +533,7 @@ function renderEmptyResults() {
    });
 
    const resetUrl = window.location.pathname + buildParameterList(baseState);
-   const backdrop = faddelem('div', document.body, { id: 'error-backdrop' });
-   const errCard = faddelem('div', backdrop, {
-      id: 'error',
-      innerHTML: '⚠️<br><br>No observations found.<br><br>'
-   });
+   const errCard = renderErrorCard('⚠️<br><br>No observations found.<br><br>');
 
    faddelem('a', errCard, {
       href: resetUrl,
@@ -766,7 +770,7 @@ async function gatherResources() {
    let api_base  = 'https://api.inaturalist.org/v2/observations?fields=all';
 
    if (!appState.project) {
-      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>Project url param missing.</span>' });
+      renderErrorCard('⚠️<br><br>Project url param missing.');
       return;
    }
    
@@ -779,7 +783,7 @@ async function gatherResources() {
       buildPage(obs_data);
    } catch (error) {
       console.error('An error occurred:', error);
-      faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>' + error.message + '</span>' });
+      renderErrorCard('⚠️<br><br>Project url param missing.');
       throw error;
    }
 }
