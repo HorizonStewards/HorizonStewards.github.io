@@ -42,6 +42,7 @@ let p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
 let p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
 let p_show_notes    = (winurlparams.get('show_notes') === 'yes') ? 'yes' : 'no';
 
+let p_lockshow      = winurlparams.get('lockshow') || 'no';
 let p_obs_fields    = winurlparams.get('obs_fields') || '';
 let p_page          = winurlparams.get('page') || '1';
    
@@ -135,7 +136,15 @@ function buildMenu() {
    navbar.className = 'navbar v2-menu';
 
    if (hasShowMenu) {
-      buildShowDropdown(navbar);
+      if( p_lockshow === 'yes' ) { 
+          const activeTaxonId = getTaxonId(appState);
+          const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
+          let rawLabel = matchedItem ? matchedItem.nm : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
+
+          buildNavTitle(navbar, rawLabel);
+      } else {
+          buildShowDropdown(navbar);
+      }
    } else {
       buildNavTitle(navbar, appState.title || 'Observations Data Table');
    }
