@@ -42,6 +42,7 @@ function readAppState(params) {
       show_notes:     sp.get('show_notes') === 'yes' ? 'yes' : '',
       home_utf8:      sp.get('home_utf8') || '',
       show:           (sp.get('show') || '').trim(),
+      lockshow:       (sp.get('lockshow') || '').trim(),      
       fieldnames:     fieldnames,
       fieldvalues:    fieldvalues
    };
@@ -68,6 +69,7 @@ function getSex(state)            { return state.sx || ''; }
 function getEvidence(state)       { return state.evidence || ''; }
 function getActivityFilter(state) { return state.activityfilter || ''; }
 function getObsFields(state)      { return state.obs_fields || ''; }
+function getLockShow(state)       { return state.lockshow || ''; }
 function getFieldNames(state)     { return Array.isArray(state.fieldnames) ? state.fieldnames.slice() : []; }
 function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? state.fieldvalues.slice() : []; }
 
@@ -88,6 +90,7 @@ function setLifeStage(state, val)      { return Object.assign({}, state, { lifes
 function setSex(state, val)            { return Object.assign({}, state, { sx: val }); }
 function setEvidence(state, val)       { return Object.assign({}, state, { evidence: val }); }
 function setActivityFilter(state, val) { return Object.assign({}, state, { activityfilter: val }); }
+function setLockShow(state, val)       { return Object.assign({}, state, { lockshow: val }); }
 function setObsFields(state, val)      { return Object.assign({}, state, { obs_fields: val }); }
 
 // Add or update a single fieldname/fieldvalue filter pair (or pass '' for value to require existence only)
@@ -166,6 +169,7 @@ function buildParameterList(state) {
    if (state.activityfilter) out.set('activityfilter', state.activityfilter);
    if (state.obs_fields)     out.set('obs_fields', state.obs_fields);
    if (state.show) out.set('show', state.show);
+   if (state.lockshow) out.set('lockshow', state.lockshow);
 
    if (state.hide_dash && state.hide_dash !== 'no') out.set('hide_dash', state.hide_dash);
    if (showLs)               out.set('show_ls', showLs);
