@@ -37,7 +37,6 @@
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
       <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
       <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
-      <span id="lock-icon-show" style="display: none; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #555555; background-color: #eef1f4; border: 1px solid #d0d7de; border-radius: 12px; cursor: default; user-select: none;"></span>
     </div>
 
     <!-- Row 2: Annotation Checkboxes -->
@@ -52,7 +51,6 @@
       <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
         <input type="checkbox" class="annotation-toggle" data-param="show_sex" /> Sex
       </label>
-      <span id="lock-icon-annot" style="display: none; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #555555; background-color: #eef1f4; border: 1px solid #d0d7de; border-radius: 12px; cursor: default; user-select: none;"></span>
     </div>
 
     <!-- Row 3: Annotation Value Dropdown (Bottom Left, conditional) & Save Configuration Button (Always Bottom Right) -->
@@ -60,7 +58,6 @@
       <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
         <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
         <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
-        <span id="lock-icon-annotval" style="display: none; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #555555; background-color: #eef1f4; border: 1px solid #d0d7de; border-radius: 12px; cursor: default; user-select: none;"></span>
       </div>
 
       <a id="save-config-btn" href="#" style="display: inline-block; margin-left: auto; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Save Configuration</a>
@@ -93,37 +90,6 @@ const ANNOTATION_CONFIG = {
   show_evidence: { label: 'Evidence:',   valParam: 'evidence',  mapRef: () => (typeof EVIDENCE_MAP   !== 'undefined' ? EVIDENCE_MAP   : {}) },
   show_sex:      { label: 'Sex:',        valParam: 'sx',        mapRef: () => (typeof SEX_MAP        !== 'undefined' ? SEX_MAP        : {}) }
 };
-
-const PADLOCK_LOCKED_SVG =
-  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
-  '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
-  '</svg>';
-
-function setLockIconState(elId, isLocked, lockedTitle) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  if (isLocked) {
-    el.innerHTML = '&#128274; <span>Locked</span>';
-    el.title = lockedTitle;
-    el.style.display = 'inline-flex';
-  } else {
-    el.innerHTML = '';
-    el.title = '';
-    el.style.display = 'none';
-  }
-}
-
-function updateLockIcons() {
-  const p = new URLSearchParams(window.location.search);
-  const isShowLocked     = !!(p.get('lockshow') || '').trim();
-  const isAnnotLocked    = (p.get('lockannot') || '').trim() === 'yes';
-  const isAnnotValLocked = (p.get('lockannotval') || '').trim() === 'yes';
-
-  setLockIconState('lock-icon-show',     isShowLocked,     'This filter is locked in the journal post');
-  setLockIconState('lock-icon-annot',    isAnnotLocked,    'This annotation menu is locked in the journal post');
-  setLockIconState('lock-icon-annotval', isAnnotValLocked, 'This annotation value is locked in the journal post');
-}
 
 function populateTaxonDropdown(config, defaultSubIcons = []) {
   const selectEl = document.getElementById('taxon-select');
