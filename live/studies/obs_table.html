@@ -145,7 +145,7 @@ function buildMenu() {
           } else {
               const matchedItem = showItems.find(item => item.taxon_id === p_lockshow);
               let rawLabel = matchedItem ? matchedItem.nm : (getTaxonName(appState) || 'Filtered');
-              buildNavTitle(navbar, rawLabel);
+              buildNavTitle(navbar, capitalizeWords(rawLabel));
           }
       } else {
           buildShowDropdown(navbar);
