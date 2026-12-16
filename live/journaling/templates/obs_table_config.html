@@ -128,17 +128,17 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   labelEl.textContent = meta.label;
   selectEl.innerHTML = '';
 
-  const noneOpt = document.createElement('option');
-  noneOpt.value = '';
-  noneOpt.textContent = '[ none ]';
-  selectEl.appendChild(noneOpt);
-
   Object.keys(mapObj).forEach(function(key) {
     const opt = document.createElement('option');
     opt.value = key;
     opt.textContent = mapObj[key];
     selectEl.appendChild(opt);
   });
+
+  const noneOpt = document.createElement('option');
+  noneOpt.value = '';
+  noneOpt.textContent = '[ none ]';
+  selectEl.appendChild(noneOpt);
 
   if (preselectVal) { selectEl.value = preselectVal; }
   wrapEl.style.display = 'flex';
