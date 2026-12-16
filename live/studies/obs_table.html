@@ -605,8 +605,10 @@ function buildPage(xobj) {
       faddelem('span', leftBox, { innerText: 'page:' });
       faddelem('span', leftBox, { innerText: page_curr + ' of ' + page_max });
 
+      const isTaxonLocked = (p_lockshow === 'yes');
+
       const hasAnyFilter = Boolean(
-         getTaxonId(appState) ||
+         (!isTaxonLocked && getTaxonId(appState)) ||
          getUser(appState) ||
          getLifeStage(appState) ||
          getSex(appState) ||
@@ -620,9 +622,9 @@ function buildPage(xobj) {
       if (hasAnyFilter) {
          let clearedState = Object.assign({}, appState, {
             page: '1',
-            taxonid: '',
-            taxonname: '',
-            menuid: '',
+            taxonid: isTaxonLocked ? appState.taxonid : '',
+            taxonname: isTaxonLocked ? appState.taxonname : '',
+            menuid: isTaxonLocked ? appState.menuid : '',
             placemenuid: '',
             user: '',
             on: '',
@@ -634,6 +636,9 @@ function buildPage(xobj) {
             fieldvalues: getFieldNames(appState).map(() => '')
          });
          let clearUrl = window.location.pathname + buildParameterList(clearedState);
+         if (isTaxonLocked && !clearUrl.includes('lockshow=')) {
+            clearUrl += (clearUrl.includes('?') ? '&' : '?') + 'lockshow=yes';
+         }
          faddelem('a', leftGroup, {
             className: 'clear-filters-link',
             href: clearUrl,
