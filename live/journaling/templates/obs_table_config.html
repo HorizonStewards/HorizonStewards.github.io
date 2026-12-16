@@ -41,29 +41,30 @@
       <span id="lock-icon-show" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
     </div>
 
-    <!-- Row 2: Annotation Checkboxes (Left) & Save Configuration Button (Right) -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #333333;">
-        <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-          <input type="checkbox" class="annotation-toggle" data-param="show_ls" /> Life Stage
-        </label>
-        <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-          <input type="checkbox" class="annotation-toggle" data-param="show_evidence" /> Evidence
-        </label>
-        <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-          <input type="checkbox" class="annotation-toggle" data-param="show_sex" /> Sex
-        </label>
-        <span id="lock-icon-annot" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
-      </div>
-
-      <a id="save-config-btn" href="#" style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Save Configuration</a>
+    <!-- Row 2: Annotation Checkboxes -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; color: #333333;">
+      <strong style="font-weight: bold; font-size: 14px; color: #333333;">Annotations:</strong>
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_ls" /> Life Stage
+      </label>
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_evidence" /> Evidence
+      </label>
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_sex" /> Sex
+      </label>
+      <span id="lock-icon-annot" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
     </div>
 
-    <!-- Row 3: Annotation Value Dropdown (Appears below checkboxes when checked) -->
-    <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
-      <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
-      <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
-      <span id="lock-icon-annotval" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
+    <!-- Row 3: Annotation Value Dropdown (Bottom Left, conditional) & Save Configuration Button (Always Bottom Right) -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
+        <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
+        <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+        <span id="lock-icon-annotval" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
+      </div>
+
+      <a id="save-config-btn" href="#" style="display: inline-block; margin-left: auto; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Save Configuration</a>
     </div>
   </div>
 
