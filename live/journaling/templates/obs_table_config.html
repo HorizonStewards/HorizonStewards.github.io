@@ -53,9 +53,10 @@ let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
 
 appState = buildStateFromParams(winurlparams);
 
-const paramConfig = (getParams(appState) || winurlparams.get('params') || '').trim();
-const projectName = (winurlparams.get('project_name') || '').trim();
-const studyTitle  = (winurlparams.get('study_title') || '').trim();
+const paramConfig   = (getParams(appState) || winurlparams.get('params') || '').trim();
+const projectName   = (winurlparams.get('project_name') || '').trim();
+const studyTitle    = (winurlparams.get('study_title') || '').trim();
+const initialTaxon  = (winurlparams.get('taxonid') || '').trim();
 
 function populateTaxonDropdown(config, defaultSubIcons = []) {
   const selectEl = document.getElementById('taxon-select');
@@ -79,6 +80,22 @@ function populateTaxonDropdown(config, defaultSubIcons = []) {
       selectEl.appendChild(opt);
     }
   }
+
+  if (initialTaxon) {
+    selectEl.value = initialTaxon;
+  }
+}
+
+function syncPageUrlParam(taxonId) {
+  const currentParams = new URLSearchParams(window.location.search);
+  if (taxonId) {
+    currentParams.set('taxonid', taxonId);
+  } else {
+    currentParams.delete('taxonid');
+  }
+  const newQuery = currentParams.toString();
+  const newUrl = winurlexsearchstr + (newQuery ? '?' + newQuery : '');
+  window.history.replaceState({}, '', newUrl);
 }
 
 function buildPage( config ) {
@@ -114,6 +131,9 @@ function buildPage( config ) {
     }
 
     function updatePreview() {
+      const selectedTaxon = document.getElementById('taxon-select').value;
+      syncPageUrlParam(selectedTaxon);
+
       const mobileUrl = getCurrentTableUrl();
       document.getElementById('preview-mobile').src = mobileUrl;
 
@@ -161,4 +181,5 @@ gatherResources();
 </script>
 </body>
 </html>
+
 
