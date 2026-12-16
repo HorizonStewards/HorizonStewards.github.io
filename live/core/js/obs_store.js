@@ -17,6 +17,7 @@ function readAppState(params) {
    });
 
    return {
+      params:         (sp.get('params') || '').trim(),
       project:        (sp.get('project') || '').trim(),
       component:      sp.get('component') || '',
       page:           sp.get('page') || '1',
@@ -141,6 +142,7 @@ function buildParameterList(state) {
 
    const out = new URLSearchParams();
 
+   if (state.params)         out.set('params', state.params);
    if (state.project)        out.set('project', state.project);
    if (state.component)      out.set('component', state.component);
    if (state.page && state.page !== '1') out.set('page', state.page);
