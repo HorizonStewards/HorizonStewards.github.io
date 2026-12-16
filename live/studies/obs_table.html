@@ -140,6 +140,7 @@ function buildMenu() {
    if (hasShowMenu) {
       if( p_lockshow === 'yes' ) { 
           const showItems = parseShowMenu(appState.show);
+          console.log( ' shoe items ' + JSON.stringify(showItems));
           if (showItems.length === 0) { 
              buildNavTitle(navbar, defaultTitle)  
           } else {
