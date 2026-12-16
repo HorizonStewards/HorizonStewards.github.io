@@ -214,7 +214,7 @@ function buildPage( config ) {
     syncPageUrlParams(selectedTaxon, activeParam, selectedVal);
 
     let extraParams = selectedTaxon
-      ? '&taxonid=' + encodeURIComponent(selectedTaxon) + '&lockshow=yes'
+      ? '&taxonid=' + encodeURIComponent(selectedTaxon) + '&lockshow=' + encodeURIComponent(selectedTaxon)
       : '';
 
     if (activeParam && ANNOTATION_CONFIG[activeParam]) {
