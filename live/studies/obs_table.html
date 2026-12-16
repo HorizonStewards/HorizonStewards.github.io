@@ -525,21 +525,20 @@ function renderEmptyResults() {
    });
 
    const resetUrl = window.location.pathname + buildParameterList(baseState);
-   const errSpan = faddelem('p', document.body).appendChild(
-      faddelem('span', null, {
-         id: 'error',
-         innerHTML: '⚠️<br><br>No observations found.<br><br>'
-      })
-   );
+   const backdrop = faddelem('div', document.body, { id: 'error-backdrop' });
+   const errCard = faddelem('div', backdrop, {
+      id: 'error',
+      innerHTML: '⚠️<br><br>No observations found.<br><br>'
+   });
 
-   faddelem('a', errSpan, {
+   faddelem('a', errCard, {
       href: resetUrl,
       textContent: 'Clear all filters'
    });
 
    if (window.history.length > 1) {
-      faddelem('span', errSpan, { innerHTML: ' &nbsp;|&nbsp; ' });
-      const backLink = faddelem('a', errSpan, {
+      faddelem('span', errCard, { innerHTML: ' &nbsp;|&nbsp; ' });
+      const backLink = faddelem('a', errCard, {
          href: '#',
          textContent: 'Go back'
       });
