@@ -17,7 +17,7 @@
 
 <body>
 <script type="text/javascript" src="../../core/js/common_functions.js"></script>
-<script type="text/javascript" src="../../core/js/store.js"></script>
+<script type="text/javascript" src="../../core/js/obs_store.js"></script>
 
 <div id="embed-workspace" style="display: none;">
   <!-- 1. Collapsible Instructions for Journal Authors -->
@@ -79,8 +79,6 @@ let winurlstr         = window.location.href;
 let winurlsearchstr   = window.location.search;
 let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
 let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
-
-appState = buildStateFromParams(winurlparams);
 
 const paramConfig  = (getParams(appState) || winurlparams.get('params') || '').trim();
 const projectName  = (winurlparams.get('project_name') || '').trim();
