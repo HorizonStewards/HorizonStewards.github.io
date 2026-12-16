@@ -68,7 +68,7 @@ const projectName = (winurlparams.get('project_name') || '').trim();
 const studyTitle  = (winurlparams.get('study_title') || '').trim();
 
 function buildSavedFilterParams() {
-  const filterKeys = ['taxonid', 'taxonname', 'lockshow', 'show_ls', 'lifestage', 'show_evidence', 'evidence', 'show_sex', 'sx'];
+  const filterKeys = ['taxonid', 'taxonname', 'lockshow', 'lockannot', 'lockannotval', 'show_ls', 'lifestage', 'show_evidence', 'evidence', 'show_sex', 'sx'];
   let extra = '';
   filterKeys.forEach(function(key) {
     const val = (winurlparams.get(key) || '').trim();
