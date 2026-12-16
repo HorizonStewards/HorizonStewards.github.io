@@ -116,11 +116,11 @@ function buildShowDropdown(navbar) {
       let itemUrl = window.location.pathname + buildParameterList(itemState);
 
       let iconHtml = item.icon ? '<span>' + item.icon + '</span>' : '';
-      faddelem('a', content, {
+      const linkEl = faddelem('a', content, {
          href: itemUrl,
          innerHTML: iconHtml + '<span>' + item.nm + '</span>'
       });
-
+      
       linkEl.addEventListener('click', (e) => {
          e.preventDefault();
          window.location.href = window.location.pathname + buildParameterList(itemState);
