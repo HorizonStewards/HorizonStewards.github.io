@@ -19,6 +19,7 @@ function readAppState(params) {
    return {
       params:         (sp.get('params') || '').trim(),
       project:        (sp.get('project') || '').trim(),
+      studytitle:     (sp.get('studytitle') || '').trim(),
       component:      sp.get('component') || '',
       page:           sp.get('page') || '1',
       title:          sp.get('title') || '',
@@ -49,8 +50,10 @@ function readAppState(params) {
 let appState = readAppState();
 
 // --- Getters ---
+function getParams(state)         { return state.params || ''; }
 function getProject(state)        { return state.project || ''; }
 function getComponent(state)      { return state.component || ''; }
+function getStudyTitle(state)     { return state.studytitle || ''; }
 function getPage(state)           { return state.page || '1'; }
 function getTitle(state)          { return state.title || ''; }
 function getTaxonId(state)        { return state.taxonid || ''; }
@@ -69,7 +72,9 @@ function getFieldNames(state)     { return Array.isArray(state.fieldnames) ? sta
 function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? state.fieldvalues.slice() : []; }
 
 // --- Setters (immutable shallow copies) ---
+function setParams(state, val)         { return Object.assign({}, state, { params: val }); }
 function setProject(state, val)        { return Object.assign({}, state, { project: val }); }
+function setStudyTitle(state, val)     { return Object.assign({}, state, { studytitle: val }); }
 function setPage(state, val)           { return Object.assign({}, state, { page: val }); }
 function setTitle(state, val)          { return Object.assign({}, state, { title: val }); }
 function setTaxonId(state, val)        { return Object.assign({}, state, { taxonid: val }); }
@@ -144,6 +149,7 @@ function buildParameterList(state) {
 
    if (state.params)         out.set('params', state.params);
    if (state.project)        out.set('project', state.project);
+   if (state.studytitle)     out.set('studytitle', state.studytitle);
    if (state.component)      out.set('component', state.component);
    if (state.page && state.page !== '1') out.set('page', state.page);
    if (state.title)          out.set('title', state.title);
