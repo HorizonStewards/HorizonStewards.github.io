@@ -418,12 +418,14 @@ function renderTable(xobj) {
 
    labels.push({ innerText: 'Obs Photo' });
 
+   const isAnnotValLocked = (getLockAnnotVal(appState) === 'yes');
+
    // Life stages column
    if (typeof p_show_ls !== 'undefined' && p_show_ls === 'yes') {
       let urlState = setLifeStage(appState, '');
       urlState = setPage(urlState, '1');
       let resetUrl = window.location.pathname + buildParameterList(urlState);
-      let hasFilter = Boolean(searchParams.get('lifestage'));
+      let hasFilter = !isAnnotValLocked && Boolean(searchParams.get('lifestage'));
       let resetLink = hasFilter ? ' ' + furlHtml(resetUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">Life Stage' + resetLink + '</span>' });
    }
@@ -433,7 +435,7 @@ function renderTable(xobj) {
       let urlState = setSex(appState, '');
       urlState = setPage(urlState, '1');
       let resetUrl = window.location.pathname + buildParameterList(urlState);
-      let hasFilter = Boolean(searchParams.get('sx'));
+      let hasFilter = !isAnnotValLocked && Boolean(searchParams.get('sx'));
       let resetLink = hasFilter ? ' ' + furlHtml(resetUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">M/F' + resetLink + '</span>' });
    }
@@ -443,11 +445,11 @@ function renderTable(xobj) {
       let urlState = setEvidence(appState, '');
       urlState = setPage(urlState, '1');
       let resetUrl = window.location.pathname + buildParameterList(urlState);
-      let hasFilter = Boolean(searchParams.get('evidence'));
+      let hasFilter = !isAnnotValLocked && Boolean(searchParams.get('evidence'));
       let resetLink = hasFilter ? ' ' + furlHtml(resetUrl, iconHtml) : '';
       labels.push({ innerHTML: '<span class="filterable-header">Evidence' + resetLink + '</span>' });
    }
-
+   
    // Field Notes column
    if (typeof p_show_notes !== 'undefined' && p_show_notes === 'yes') {
       labels.push({ innerText: 'Field Notes' });
@@ -606,20 +608,23 @@ function buildPage(xobj) {
       faddelem('span', leftBox, { innerText: 'page:' });
       faddelem('span', leftBox, { innerText: page_curr + ' of ' + page_max });
 
-      const isTaxonLocked = (p_lockshow === 'yes');
-
-      const lockedTaxonId = (p_lockshow || '').trim();
+      const lockedTaxonId  = String(getLockShow(appState) || p_lockshow || '').trim();
       const currentTaxonId = String(getTaxonId(appState) || '').trim();
       const hasTaxonChange = lockedTaxonId
          ? (currentTaxonId !== lockedTaxonId)
          : Boolean(currentTaxonId);
 
+      const isAnnotValLocked = (getLockAnnotVal(appState) === 'yes');
+      const hasAnnotFilter   = !isAnnotValLocked && Boolean(
+         getLifeStage(appState) ||
+         getSex(appState) ||
+         getEvidence(appState)
+      );
+
       const hasAnyFilter = Boolean(
          hasTaxonChange ||
          getUser(appState) ||
-         getLifeStage(appState) ||
-         getSex(appState) ||
-         getEvidence(appState) ||
+         hasAnnotFilter ||
          getMonth(appState) ||
          getObsDate(appState) ||
          getActivityFilter(appState) ||
@@ -636,9 +641,9 @@ function buildPage(xobj) {
             user: '',
             on: '',
             month: '',
-            lifestage: '',
-            sx: '',
-            evidence: '',
+            lifestage: isAnnotValLocked ? appState.lifestage : '',
+            sx:        isAnnotValLocked ? appState.sx        : '',
+            evidence:  isAnnotValLocked ? appState.evidence  : '',
             activityfilter: '',
             fieldvalues: getFieldNames(appState).map(() => '')
          });
@@ -654,68 +659,70 @@ function buildPage(xobj) {
       }
 
       // right box
-      let rightBox = faddelem('div', infoRow, { className: 'info-box info-box-right radio-group' });
-      const radioOptions = [
-         { param: 'show_ls',       text: 'life stage' },
-         { param: 'show_evidence', text: 'evidence' },
-         { param: 'show_sex',      text: 'sex' }
-      ];
-      
-      let lastCheckedRadio = null;
+      if (getLockAnnot(appState) !== 'yes') {
+         let rightBox = faddelem('div', infoRow, { className: 'info-box info-box-right radio-group' });
+         const radioOptions = [
+            { param: 'show_ls',       text: 'life stage' },
+            { param: 'show_evidence', text: 'evidence' },
+            { param: 'show_sex',      text: 'sex' }
+         ];
+         
+         let lastCheckedRadio = null;
 
-      radioOptions.forEach(opt => {
-         let lbl = faddelem('label', rightBox);
-         let isChecked = (opt.param === activeToggleParam);
-         let radio = faddelem('input', lbl, {
-            type: 'radio',
-            name: 'col_toggle',
-            value: opt.param,
-            checked: isChecked
-         });
-         if (isChecked) {
-            lastCheckedRadio = radio;
-         }
-         faddelem('span', lbl, { innerText: opt.text });
-
-         radio.addEventListener('click', function () {
-            const hadAnnotationFilter = Boolean(
-               winurlparams.get('lifestage') ||
-               winurlparams.get('sx') ||
-               winurlparams.get('evidence')
-            );
-
-            toggleParams.forEach(param => winurlparams.delete(param));
-
-            if (lastCheckedRadio === this) {
-               this.checked = false;
-               lastCheckedRadio = null;
-               activeToggleParam = '';
-            } else {
-               lastCheckedRadio = this;
-               activeToggleParam = opt.param;
-               winurlparams.set(opt.param, 'yes');
+         radioOptions.forEach(opt => {
+            let lbl = faddelem('label', rightBox);
+            let isChecked = (opt.param === activeToggleParam);
+            let radio = faddelem('input', lbl, {
+               type: 'radio',
+               name: 'col_toggle',
+               value: opt.param,
+               checked: isChecked
+            });
+            if (isChecked) {
+               lastCheckedRadio = radio;
             }
+            faddelem('span', lbl, { innerText: opt.text });
 
-            if (hadAnnotationFilter) {
-               winurlparams.delete('lifestage');
-               winurlparams.delete('sx');
-               winurlparams.delete('evidence');
-               winurlparams.set('page', '1');
-               const qs = winurlparams.toString();
-               window.location.href = winurlexsearchstr + (qs ? '?' + qs : '');
-               return;
-            }
+            radio.addEventListener('click', function () {
+               const hadAnnotationFilter = Boolean(
+                  winurlparams.get('lifestage') ||
+                  winurlparams.get('sx') ||
+                  winurlparams.get('evidence')
+               );
 
-            p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
-            p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
-            p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
+               toggleParams.forEach(param => winurlparams.delete(param));
 
-            winurlsearchstr = winurlparams.toString() ? '?' + winurlparams.toString() : '';
-            window.history.replaceState(null, '', winurlexsearchstr + winurlsearchstr);
+               if (lastCheckedRadio === this) {
+                  this.checked = false;
+                  lastCheckedRadio = null;
+                  activeToggleParam = '';
+               } else {
+                  lastCheckedRadio = this;
+                  activeToggleParam = opt.param;
+                  winurlparams.set(opt.param, 'yes');
+               }
 
-            renderTable(xobj);
+               if (hadAnnotationFilter) {
+                  winurlparams.delete('lifestage');
+                  winurlparams.delete('sx');
+                  winurlparams.delete('evidence');
+                  winurlparams.set('page', '1');
+                  const qs = winurlparams.toString();
+                  window.location.href = winurlexsearchstr + (qs ? '?' + qs : '');
+                  return;
+               }
+
+               p_show_ls       = (activeToggleParam === 'show_ls')       ? 'yes' : 'no';
+               p_show_evidence = (activeToggleParam === 'show_evidence') ? 'yes' : 'no';
+               p_show_sex      = (activeToggleParam === 'show_sex')      ? 'yes' : 'no';
+
+               winurlsearchstr = winurlparams.toString() ? '?' + winurlparams.toString() : '';
+               window.history.replaceState(null, '', winurlexsearchstr + winurlsearchstr);
+
+               renderTable(xobj);
+            });
          });
-      });
+      }
 
       // Render table & pagination without re-fetching on radio toggle
       renderTable(xobj);
