@@ -405,11 +405,14 @@ function renderTable(xobj) {
    let labels = [{ innerText: '#' }, { innerText: 'Photo' }];
 
    // Taxon name column
-   let nameState = setTaxonId(appState, '');
+   const lockedTaxonId  = String(getLockShow(appState) || '').trim();
+   const currentTaxonId = String(getTaxonId(appState) || searchParams.get('taxonid') || '').trim();
+   const hasTaxonFilter = Boolean(currentTaxonId) && (currentTaxonId !== lockedTaxonId);
+
+   let nameState = setTaxonId(appState, lockedTaxonId || '');
    nameState = setTaxonName(nameState, '');
    nameState = setPage(nameState, '1');
    let taxonUrl = window.location.pathname + buildParameterList(nameState);
-   let hasTaxonFilter = Boolean(searchParams.get('taxonid'));
    let resetTaxonLink = hasTaxonFilter ? ' ' + furlHtml(taxonUrl, iconHtml) : '';
    labels.push({ innerHTML: '<span class="filterable-header">Name' + resetTaxonLink + '</span>' });
 
