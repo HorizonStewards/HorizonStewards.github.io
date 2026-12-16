@@ -135,10 +135,10 @@ function getPlaceMenuIdParam(state, prefix) {
 function buildParameterList(state) {
    // Sync toggle flags from live URL bar so in-place radio toggles carry over to all links
    const liveParams = new URLSearchParams(window.location.search);
-   const showLs       = (state.show_ls === 'yes' || (!('show_ls' in state) && liveParams.get('show_ls') === 'yes')) ? 'yes' : '';
-   const showEvidence = (state.show_evidence === 'yes' || (!('show_evidence' in state) && liveParams.get('show_evidence') === 'yes')) ? 'yes' : '';
-   const showSex      = (state.show_sex === 'yes' || (!('show_sex' in state) && liveParams.get('show_sex') === 'yes')) ? 'yes' : '';
-   const showNotes    = (state.show_notes === 'yes' || (!('show_notes' in state) && liveParams.get('show_notes') === 'yes')) ? 'yes' : '';
+   const showLs       = (liveParams.get('show_ls') === 'yes' || state.show_ls === 'yes') ? 'yes' : '';
+   const showEvidence = (liveParams.get('show_evidence') === 'yes' || state.show_evidence === 'yes') ? 'yes' : '';
+   const showSex      = (liveParams.get('show_sex') === 'yes' || state.show_sex === 'yes') ? 'yes' : '';
+   const showNotes    = (liveParams.get('show_notes') === 'yes' || state.show_notes === 'yes') ? 'yes' : '';
 
    const out = new URLSearchParams();
 
