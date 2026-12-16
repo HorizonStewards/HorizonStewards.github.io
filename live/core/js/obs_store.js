@@ -46,6 +46,7 @@ function readAppState(params) {
       lockshow:       (sp.get('lockshow') || '').trim(), 
       lockannot:      sp.get('lockannot') === 'yes' ? 'yes' : '',
       lockannotval:   sp.get('lockannotval') === 'yes' ? 'yes' : '',
+      theme:          (sp.get('theme') || '').trim().toLowerCase(),
       fieldnames:     fieldnames,
       fieldvalues:    fieldvalues
    };
@@ -73,8 +74,9 @@ function getEvidence(state)       { return state.evidence || ''; }
 function getActivityFilter(state) { return state.activityfilter || ''; }
 function getObsFields(state)      { return state.obs_fields || ''; }
 function getLockShow(state)       { return state.lockshow || ''; }
-function getLockAnnot(state)    { return state.lockannot || ''; }
-function getLockAnnotVal(state) { return state.lockannotval || ''; }
+function getLockAnnot(state)      { return state.lockannot || ''; }
+function getLockAnnotVal(state)   { return state.lockannotval || ''; }
+function getTheme(state)          { return state.theme || ''; }
 function getFieldNames(state)     { return Array.isArray(state.fieldnames) ? state.fieldnames.slice() : []; }
 function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? state.fieldvalues.slice() : []; }
 
@@ -96,6 +98,7 @@ function setSex(state, val)            { return Object.assign({}, state, { sx: v
 function setEvidence(state, val)       { return Object.assign({}, state, { evidence: val }); }
 function setActivityFilter(state, val) { return Object.assign({}, state, { activityfilter: val }); }
 function setLockShow(state, val)       { return Object.assign({}, state, { lockshow: val }); }
+function setTheme(state, val)          { return Object.assign({}, state, { theme: (val || '').trim().toLowerCase() }); }
 function setObsFields(state, val)      { return Object.assign({}, state, { obs_fields: val }); }
 
 // Add or update a single fieldname/fieldvalue filter pair (or pass '' for value to require existence only)
@@ -173,10 +176,11 @@ function buildParameterList(state) {
    if (state.evidence)       out.set('evidence', state.evidence);
    if (state.activityfilter) out.set('activityfilter', state.activityfilter);
    if (state.obs_fields)     out.set('obs_fields', state.obs_fields);
-   if (state.show) out.set('show', state.show);
-   if (state.lockshow) out.set('lockshow', state.lockshow);
-   if (state.lockannot)    out.set('lockannot', state.lockannot);
-   if (state.lockannotval) out.set('lockannotval', state.lockannotval);
+   if (state.show)           out.set('show', state.show);
+   if (state.lockshow)       out.set('lockshow', state.lockshow);
+   if (state.lockannot)      out.set('lockannot', state.lockannot);
+   if (state.lockannotval)   out.set('lockannotval', state.lockannotval);
+   if (state.theme)          out.set('theme', state.theme);
 
    if (state.hide_dash && state.hide_dash !== 'no') out.set('hide_dash', state.hide_dash);
    if (showLs)               out.set('show_ls', showLs);
