@@ -135,18 +135,25 @@ function buildMenu() {
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
+   let defaultTitle = appState.title || 'Observations Data Table';
+
    if (hasShowMenu) {
       if( p_lockshow === 'yes' ) { 
-          const activeTaxonId = getTaxonId(appState);
-          const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
-          let rawLabel = matchedItem ? matchedItem.nm : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
+          const showItems = parseShowMenu(appState.show);
+          if (showItems.length === 0) { 
+             buildNavTitle(navbar, defaultTitle)  
+          } else {
+             const activeTaxonId = getTaxonId(appState);
+             const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
+             let rawLabel = matchedItem ? matchedItem.nm : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
 
-          buildNavTitle(navbar, rawLabel);
+             buildNavTitle(navbar, rawLabel);
+          }
       } else {
           buildShowDropdown(navbar);
       }
    } else {
-      buildNavTitle(navbar, appState.title || 'Observations Data Table');
+      buildNavTitle(navbar, defaultTitle);
    }
 
    if (appState.hide_dash === 'no') {
