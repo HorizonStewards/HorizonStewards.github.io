@@ -136,7 +136,7 @@ function buildMenu(results) {
    }
 
    if (appState.hide_dash === 'no') {
-      const p = winurlparams.get('params');
+      const p = appState.params;
       const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/dashboard.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
       faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
    }
