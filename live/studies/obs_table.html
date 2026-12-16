@@ -46,7 +46,7 @@ let p_show_notes    = (winurlparams.get('show_notes') === 'yes') ? 'yes' : 'no';
 let p_lockshow      = winurlparams.get('lockshow') || '';
 let p_obs_fields    = winurlparams.get('obs_fields') || '';
 let p_page          = winurlparams.get('page') || '1';
-let theme           = (winurlparams.get('theme') || '').trim().toLowerCase();
+let p_theme         = (winurlparams.get('theme') || '').trim().toLowerCase();
    
 let url = window.location.origin + window.location.pathname;
 
