@@ -30,15 +30,35 @@
   </div>
 
   <!-- 2. Drop-down Controls -->
-  <div id="config-controls" style="margin: 16px 0 0 0; display: flex; align-items: center; gap: 10px;">
-    <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
-    <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+  <!-- 2. Configuration Controls -->
+  <div id="config-controls" style="margin: 16px 0 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
+      <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #333333;">
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_ls" /> Life Stage
+      </label>
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_evidence" /> Evidence
+      </label>
+      <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <input type="checkbox" class="annotation-toggle" data-param="show_sex" /> Sex
+      </label>
+    </div>
+
+    <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
+      <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
+      <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+    </div>
   </div>
 
   <!-- 3. Divider Line -->
   <hr style="border: 0; border-top: 1px solid #dddddd; margin: 16px 0 16px 0;" />
 
-  <!-- 4. Table (Borderless, 100% width, fixed height for sticky headers) -->
+  <!-- 4. Display-Only Scrollable Table Wrapper -->
   <div style="position: relative; width: 100%; height: 450px; border-radius: 12px; overflow: hidden;">
     <iframe id="preview-mobile" width="100%" height="450" style="width: 100%; height: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
     <div title="Preview only — use the controls above to configure" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10; cursor: default;"></div>
@@ -56,10 +76,16 @@ let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
 
 appState = buildStateFromParams(winurlparams);
 
-const paramConfig   = (getParams(appState) || winurlparams.get('params') || '').trim();
-const projectName   = (winurlparams.get('project_name') || '').trim();
-const studyTitle    = (winurlparams.get('study_title') || '').trim();
-const initialTaxon  = (winurlparams.get('taxonid') || '').trim();
+const paramConfig  = (getParams(appState) || winurlparams.get('params') || '').trim();
+const projectName  = (winurlparams.get('project_name') || '').trim();
+const studyTitle   = (winurlparams.get('study_title') || '').trim();
+const initialTaxon = (winurlparams.get('taxonid') || '').trim();
+
+const ANNOTATION_CONFIG = {
+  show_ls:       { label: 'Life Stage:', valParam: 'lifestage', mapRef: () => (typeof LIFE_STAGE_MAP !== 'undefined' ? LIFE_STAGE_MAP : {}) },
+  show_evidence: { label: 'Evidence:',   valParam: 'evidence',  mapRef: () => (typeof EVIDENCE_MAP   !== 'undefined' ? EVIDENCE_MAP   : {}) },
+  show_sex:      { label: 'Sex:',        valParam: 'sx',        mapRef: () => (typeof SEX_MAP        !== 'undefined' ? SEX_MAP        : {}) }
+};
 
 function populateTaxonDropdown(config, defaultSubIcons = []) {
   const selectEl = document.getElementById('taxon-select');
@@ -70,35 +96,66 @@ function populateTaxonDropdown(config, defaultSubIcons = []) {
   allOpt.textContent = '➕ All';
   selectEl.appendChild(allOpt);
 
-  const iconsToUse = (config && config.subIcons && config.subIcons.length > 0)
-    ? config.subIcons
-    : defaultSubIcons;
-
-  if (iconsToUse && iconsToUse.length > 0) {
-    for (let r = 0; r < iconsToUse.length; r++) {
-      const item = iconsToUse[r];
-      const opt = document.createElement('option');
-      opt.value = item.taxonId != null ? String(item.taxonId) : '';
-      opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.name || '');
-      selectEl.appendChild(opt);
-    }
+  const iconsToUse = (config && config.subIcons && config.subIcons.length > 0) ? config.subIcons : defaultSubIcons;
+  for (let r = 0; r < iconsToUse.length; r++) {
+    const item = iconsToUse[r];
+    const opt = document.createElement('option');
+    opt.value = item.taxonId != null ? String(item.taxonId) : '';
+    opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.name || '');
+    selectEl.appendChild(opt);
   }
-
-  if (initialTaxon) {
-    selectEl.value = initialTaxon;
-  }
+  if (initialTaxon) { selectEl.value = initialTaxon; }
 }
 
-function syncPageUrlParam(taxonId) {
-  const currentParams = new URLSearchParams(window.location.search);
-  if (taxonId) {
-    currentParams.set('taxonid', taxonId);
-  } else {
-    currentParams.delete('taxonid');
+function getActiveAnnotationParam() {
+  const checked = document.querySelector('.annotation-toggle:checked');
+  return checked ? checked.getAttribute('data-param') : '';
+}
+
+function populateAnnotationValues(activeParam, preselectVal = '') {
+  const wrapEl   = document.getElementById('annotation-value-wrap');
+  const labelEl  = document.getElementById('annotation-value-label');
+  const selectEl = document.getElementById('annotation-value-select');
+
+  if (!activeParam || !ANNOTATION_CONFIG[activeParam]) {
+    wrapEl.style.display = 'none';
+    selectEl.innerHTML = '';
+    return;
   }
-  const newQuery = currentParams.toString();
-  const newUrl = winurlexsearchstr + (newQuery ? '?' + newQuery : '');
-  window.history.replaceState({}, '', newUrl);
+
+  const meta = ANNOTATION_CONFIG[activeParam];
+  const mapObj = meta.mapRef();
+  labelEl.textContent = meta.label;
+  selectEl.innerHTML = '';
+
+  const anyOpt = document.createElement('option');
+  anyOpt.value = '';
+  anyOpt.textContent = 'All (' + meta.label.replace(':', '') + ')';
+  selectEl.appendChild(anyOpt);
+
+  Object.keys(mapObj).forEach(function(key) {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = mapObj[key];
+    selectEl.appendChild(opt);
+  });
+
+  if (preselectVal) { selectEl.value = preselectVal; }
+  wrapEl.style.display = 'flex';
+}
+
+function syncPageUrlParams(taxonId, activeParam, selectedVal) {
+  const p = new URLSearchParams(window.location.search);
+  taxonId ? p.set('taxonid', taxonId) : p.delete('taxonid');
+
+  ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx'].forEach(k => p.delete(k));
+
+  if (activeParam && ANNOTATION_CONFIG[activeParam]) {
+    p.set(activeParam, 'yes');
+    if (selectedVal) { p.set(ANNOTATION_CONFIG[activeParam].valParam, selectedVal); }
+  }
+  const q = p.toString();
+  window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
 }
 
 function buildPage( config ) {
@@ -107,49 +164,69 @@ function buildPage( config ) {
   if (!projectName) { missingParams.push('project_name'); }
 
   if (missingParams.length > 0) {
-     const errMsg = 'Missing required URL parameter(s): <strong>' + missingParams.join(', ') + '</strong><br><br>' +
-                    'Example: ?params=monitors&amp;project_name=Horizon';
-     faddelem('p', document.body, {
-        innerHTML: '<span id="error">⚠️<br><br>' + errMsg + '</span>'
-     });
-  } else {
-    document.getElementById('embed-workspace').style.display = 'block';
-
-    populateTaxonDropdown(config);
-
-    // pull anything off of config that is needed to create url parameters for obs_table.
-    const configParams = buildObsTableParams(config);
-    const baseTableUrl = 'https://' + 'horizonstewards.github.io/live/studies/obs_table.html';
-
-    function getCurrentTableUrl() {
-      const selectedTaxon = document.getElementById('taxon-select').value;
-      const taxonParam = selectedTaxon
-        ? '&taxonid=' + encodeURIComponent(selectedTaxon)
-        : '';
-
-      return baseTableUrl + '?params=' +
-          encodeURIComponent(paramConfig) + '&component=studies' + 
-          '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
-          taxonParam + '&outlinks=off&blanktargs=yes&hide_dash=yes';
-    }
-
-    function updatePreview() {
-      const selectedTaxon = document.getElementById('taxon-select').value;
-      syncPageUrlParam(selectedTaxon);
-
-      const mobileUrl = getCurrentTableUrl();
-      document.getElementById('preview-mobile').src = mobileUrl;
-
-      document.getElementById('preview-fullscreen-wrap').innerHTML =
-        '<p style="text-align: right; margin: 10px 0 24px 0;">\n' +
-        '  <a href="' + mobileUrl + '" target="_blank" rel="noopener noreferrer" ' +
-        'style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a>\n' +
-        '</p>';
-    }
-
-    document.getElementById('taxon-select').addEventListener('change', updatePreview);
-    updatePreview();
+    const errMsg = 'Missing required URL parameter(s): <strong>' + missingParams.join(', ') + '</strong><br><br>Example: ?params=monitors&amp;project_name=Horizon';
+    faddelem('p', document.body, { innerHTML: '<span id="error">⚠️<br><br>' + errMsg + '</span>' });
+    return;
   }
+
+  document.getElementById('embed-workspace').style.display = 'block';
+  populateTaxonDropdown(config);
+
+  let initParam = '', initVal = '';
+  ['show_ls', 'show_evidence', 'show_sex'].forEach(param => {
+    if (winurlparams.get(param) === 'yes') {
+      initParam = param;
+      initVal = (winurlparams.get(ANNOTATION_CONFIG[param].valParam) || '').trim();
+    }
+  });
+
+  if (initParam) {
+    const box = document.querySelector('.annotation-toggle[data-param="' + initParam + '"]');
+    if (box) { box.checked = true; }
+    populateAnnotationValues(initParam, initVal);
+  }
+
+  const configParams = buildObsTableParams(config);
+  const baseTableUrl = 'https://' + 'horizonstewards.github.io/live/studies/obs_table.html';
+
+  function updatePreview() {
+    const selectedTaxon = document.getElementById('taxon-select').value;
+    const activeParam   = getActiveAnnotationParam();
+    const selectedVal   = document.getElementById('annotation-value-select').value;
+
+    syncPageUrlParams(selectedTaxon, activeParam, selectedVal);
+
+    let extraParams = selectedTaxon ? '&taxonid=' + encodeURIComponent(selectedTaxon) : '';
+    if (activeParam && ANNOTATION_CONFIG[activeParam]) {
+      extraParams += '&' + activeParam + '=yes';
+      if (selectedVal) {
+        extraParams += '&' + ANNOTATION_CONFIG[activeParam].valParam + '=' + encodeURIComponent(selectedVal);
+      }
+    }
+
+    const mobileUrl = baseTableUrl + '?params=' + encodeURIComponent(paramConfig) +
+      '&component=studies&studytitle=' + encodeURIComponent(studyTitle) +
+      configParams + extraParams + '&outlinks=off&blanktargs=yes&hide_dash=yes';
+
+    document.getElementById('preview-mobile').src = mobileUrl;
+    document.getElementById('preview-fullscreen-wrap').innerHTML =
+      '<p style="text-align: right; margin: 10px 0 24px 0;"><a href="' + mobileUrl +
+      '" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a></p>';
+  }
+
+  document.querySelectorAll('.annotation-toggle').forEach(cb => {
+    cb.addEventListener('change', function() {
+      if (this.checked) {
+        document.querySelectorAll('.annotation-toggle').forEach(o => { if (o !== cb) o.checked = false; });
+      }
+      populateAnnotationValues(getActiveAnnotationParam(), '');
+      updatePreview();
+    });
+  });
+
+  document.getElementById('taxon-select').addEventListener('change', updatePreview);
+  document.getElementById('annotation-value-select').addEventListener('change', updatePreview);
+  updatePreview();
 }
 
 </script>
