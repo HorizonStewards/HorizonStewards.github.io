@@ -159,7 +159,7 @@ function syncPageUrlParams(taxonId, activeParam, selectedVal) {
   const p = new URLSearchParams(window.location.search);
   if (taxonId) {
     p.set('taxonid', taxonId);
-    p.set('lockshow', 'yes');
+    p.set('lockshow', taxonId);
   } else {
     p.delete('taxonid');
     p.delete('lockshow');
