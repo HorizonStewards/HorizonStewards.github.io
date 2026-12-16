@@ -56,6 +56,11 @@
       min-height: 2.8em;
    }*/
 
+   .navbar > :first-child,
+   .navbar > .dropdown:first-child .dropbtn {
+      border-radius: 5px 0 0 5px;
+   }
+
    .navbar a {
       display: inline-block;
       float: left;
