@@ -768,10 +768,10 @@ function setupAPIParams() {
 
 async function gatherResources() {
    let api_base  = 'https://api.inaturalist.org/v2/observations?fields=all';
-   let json_path = json_root + appState.params;
+   let json_path = json_root + getParams(appState);
     
    try {
-      const config  = await asyncGetConfiguration( json_path, appState.component, appState.studyTitle );
+      const config  = await asyncGetConfiguration( json_path, getComponent(appState), getStudyTitle(appState) );
 
       const api_params = setupAPIParams(config);
       const api_url = api_base + api_params;
