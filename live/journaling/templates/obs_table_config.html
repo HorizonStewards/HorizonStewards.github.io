@@ -155,20 +155,6 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   wrapEl.style.display = 'flex';
 }
 
-function syncPageUrlParams(taxonId, activeParam, selectedVal) {
-  const p = new URLSearchParams(window.location.search);
-  taxonId ? p.set('taxonid', taxonId) : p.delete('taxonid');
-
-  ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx'].forEach(k => p.delete(k));
-
-  if (activeParam && ANNOTATION_CONFIG[activeParam]) {
-    p.set(activeParam, 'yes');
-    if (selectedVal) { p.set(ANNOTATION_CONFIG[activeParam].valParam, selectedVal); }
-  }
-  const q = p.toString();
-  window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
-}
-
 function buildPage( config ) {
   const missingParams = [];
   if (!paramConfig) { missingParams.push('params'); }
@@ -207,7 +193,10 @@ function buildPage( config ) {
 
     syncPageUrlParams(selectedTaxon, activeParam, selectedVal);
 
-    let extraParams = selectedTaxon ? '&taxonid=' + encodeURIComponent(selectedTaxon) : '';
+    let extraParams = selectedTaxon
+      ? '&taxonid=' + encodeURIComponent(selectedTaxon) + '&lockshow=yes'
+      : '';
+
     if (activeParam && ANNOTATION_CONFIG[activeParam]) {
       extraParams += '&' + activeParam + '=yes';
       if (selectedVal) {
@@ -221,7 +210,7 @@ function buildPage( config ) {
 
     document.getElementById('preview-mobile').src = mobileUrl;
 
-    const returnPage = 'plant_monitoring_table.html'; 
+    const returnPage = 'your_target_page.html'; // <-- replace with your destination page
     document.getElementById('save-config-btn').href = returnPage + window.location.search;
   }
 
