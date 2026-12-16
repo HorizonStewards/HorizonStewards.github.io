@@ -28,7 +28,6 @@
       position: relative;
       width: 100%;
       box-sizing: border-box;
-      overflow: hidden;
       background-color: var(--color-brand);
       border-radius: 5px;
       display: flex;
