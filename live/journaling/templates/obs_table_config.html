@@ -165,12 +165,18 @@ function syncPageUrlParams(taxonId, activeParam, selectedVal) {
     p.delete('lockshow');
   }
 
-  ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx'].forEach(k => p.delete(k));
+  // Inside syncPageUrlParams(...)
+  ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx', 'lockannot', 'lockannotval'].forEach(k => p.delete(k));
 
   if (activeParam && ANNOTATION_CONFIG[activeParam]) {
     p.set(activeParam, 'yes');
-    if (selectedVal) { p.set(ANNOTATION_CONFIG[activeParam].valParam, selectedVal); }
+    p.set('lockannot', 'yes');
+    if (selectedVal) {
+      p.set(ANNOTATION_CONFIG[activeParam].valParam, selectedVal);
+      p.set('lockannotval', 'yes');
+    }
   }
+
   const q = p.toString();
   window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
 }
@@ -218,9 +224,9 @@ function buildPage( config ) {
       : '';
 
     if (activeParam && ANNOTATION_CONFIG[activeParam]) {
-      extraParams += '&' + activeParam + '=yes';
+      extraParams += '&' + activeParam + '=yes&lockannot=yes';
       if (selectedVal) {
-        extraParams += '&' + ANNOTATION_CONFIG[activeParam].valParam + '=' + encodeURIComponent(selectedVal);
+        extraParams += '&' + ANNOTATION_CONFIG[activeParam].valParam + '=' + encodeURIComponent(selectedVal) + '&lockannotval=yes';
       }
     }
 
