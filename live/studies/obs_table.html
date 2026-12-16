@@ -97,6 +97,7 @@ function buildShowDropdown(navbar) {
    });
 
    let content = faddelem('div', dropdown, { className: 'dropdown-content' });
+   const isAnnotValLocked = (getLockAnnotVal(appState) === 'yes');
 
    showItems.forEach(item => {
       let itemState = Object.assign({}, appState, {
@@ -108,9 +109,9 @@ function buildShowDropdown(navbar) {
          user: '',
          on: '',
          month: '',
-         lifestage: '',
-         sx: '',
-         evidence: '',
+         lifestage: isAnnotValLocked ? appState.lifestage : '',
+         sx:        isAnnotValLocked ? appState.sx        : '',
+         evidence:  isAnnotValLocked ? appState.evidence  : '',
          activityfilter: '',
          fieldvalues: getFieldNames(appState).map(() => '')
       });
@@ -124,7 +125,7 @@ function buildShowDropdown(navbar) {
       
       linkEl.addEventListener('click', (e) => {
          e.preventDefault();
-         window.location.href = window.location.pathname + buildParameterList(itemState);
+         window.location.href = itemUrl;
       });
    });
 }
