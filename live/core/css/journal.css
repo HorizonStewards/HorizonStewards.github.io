@@ -22,7 +22,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
   width: 100%;
-  max-width: 800px;
+  max-width: 1200px; /* or remove this line completely for full-width */
   margin: 0 auto;
   padding: 12px 16px;
   box-sizing: border-box;
