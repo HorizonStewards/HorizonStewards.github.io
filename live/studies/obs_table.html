@@ -507,6 +507,49 @@ function renderTable(xobj) {
       : faddelem('a', nav, { classList: 'button', title: 'last page', id: 'button_last', innerHTML: '&raquo;', href: fpageurl(winurlexsearchstr, winurlparams, per_page, page_max) });
 }
 
+function renderEmptyResults() {
+   const baseState = Object.assign({}, appState, {
+      page: '1',
+      taxonid: '',
+      taxonname: '',
+      menuid: '',
+      placemenuid: '',
+      user: '',
+      on: '',
+      month: '',
+      lifestage: '',
+      sx: '',
+      evidence: '',
+      activityfilter: '',
+      fieldvalues: getFieldNames(appState).map(() => '')
+   });
+
+   const resetUrl = window.location.pathname + buildParameterList(baseState);
+   const errSpan = faddelem('p', document.body).appendChild(
+      faddelem('span', null, {
+         id: 'error',
+         innerHTML: '⚠️<br><br>No observations found.<br><br>'
+      })
+   );
+
+   faddelem('a', errSpan, {
+      href: resetUrl,
+      textContent: 'Clear all filters'
+   });
+
+   if (window.history.length > 1) {
+      faddelem('span', errSpan, { innerHTML: ' &nbsp;|&nbsp; ' });
+      const backLink = faddelem('a', errSpan, {
+         href: '#',
+         textContent: 'Go back'
+      });
+      backLink.addEventListener('click', (e) => {
+         e.preventDefault();
+         window.history.back();
+      });
+   }
+}
+
 function buildPage(xobj) {
    let results = xobj.results;
 
@@ -518,6 +561,11 @@ function buildPage(xobj) {
       let page_max = Math.min(Math.ceil(total_results / per_page), api_page_limit);
 
       buildMenu(results);
+
+      if (!xobj || !xobj.results || xobj.results.length === 0) {
+         renderEmptyResults();
+         return;
+      }
 
       // Two boxes between navbar and table (left & right justified)
       let infoRow = faddelem('div', document.body, { className: 'info-boxes' });
