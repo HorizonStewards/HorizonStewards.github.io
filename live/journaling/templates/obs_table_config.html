@@ -128,10 +128,10 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   labelEl.textContent = meta.label;
   selectEl.innerHTML = '';
 
-  const anyOpt = document.createElement('option');
-  anyOpt.value = '';
-  anyOpt.textContent = 'All (' + meta.label.replace(':', '') + ')';
-  selectEl.appendChild(anyOpt);
+  const noneOpt = document.createElement('option');
+  noneOpt.value = '';
+  noneOpt.textContent = '[ none ]';
+  selectEl.appendChild(noneOpt);
 
   Object.keys(mapObj).forEach(function(key) {
     const opt = document.createElement('option');
