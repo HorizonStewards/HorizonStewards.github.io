@@ -123,7 +123,7 @@ function buildShowDropdown(navbar) {
    });
 }
 
-function buildMenu(results) {
+function buildMenu() {
    const hasShowMenu = parseShowMenu(appState.show).length > 0;
 
    let navbar = document.createElement('div');
@@ -560,7 +560,7 @@ function buildPage(xobj) {
       let api_page_limit = Math.floor(10000 / per_page);
       let page_max = Math.min(Math.ceil(total_results / per_page), api_page_limit);
 
-      buildMenu(results);
+      buildMenu();
 
       if (!xobj || !xobj.results || xobj.results.length === 0) {
          renderEmptyResults();
@@ -684,7 +684,8 @@ function buildPage(xobj) {
       // Render table & pagination without re-fetching on radio toggle
       renderTable(xobj);
    } else {
-      faddelem('p', document.body, { innerText: 'No results returned.' });
+      buildMenu();
+      renderEmptyResults();
    }
 }
 </script>
