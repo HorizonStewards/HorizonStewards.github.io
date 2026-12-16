@@ -31,6 +31,7 @@
   </div>
 
   <!-- Copy-Paste Code Box for Journal Authors -->
+  <div style="width: 100%; margin: 0 0 24px 0; border: 1px solid #d0d7de; border-radius: 6px; background-color: #f6f8fa; overflow: hidden; box-sizing: border-box;">
     <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background-color: #eef1f4; border-bottom: 1px solid #d0d7de; font-size: 13px; font-weight: bold; color: #333;">
       <span>iNaturalist Journal Embed Code (Copy &amp; Paste)</span>
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -38,7 +39,9 @@
         <button type="button" id="copy-embed-btn" style="cursor: pointer; padding: 4px 12px; font-size: 12px; font-weight: bold; color: #333; background-color: #ffffff; border: 1px solid #c0c7ce; border-radius: 4px;">Copy Code</button>
       </div>
     </div>
-  
+    <pre style="margin: 0; padding: 12px; overflow-x: auto; font-family: monospace; font-size: 12px; line-height: 1.45; color: #24292f; background-color: #f6f8fa;"><code id="journal-embed-code"></code></pre>
+  </div>
+
   <!-- Live Preview Divider -->
   <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;">Live Preview</h3>
 
@@ -65,7 +68,7 @@ const projectName = (winurlparams.get('project_name') || '').trim();
 const studyTitle  = (winurlparams.get('study_title') || '').trim();
 
 function buildSavedFilterParams() {
-  const filterKeys = ['taxonid', 'lockshow', 'show_ls', 'lifestage', 'show_evidence', 'evidence', 'show_sex', 'sx'];
+  const filterKeys = ['taxonid', 'taxonname', 'lockshow', 'show_ls', 'lifestage', 'show_evidence', 'evidence', 'show_sex', 'sx'];
   let extra = '';
   filterKeys.forEach(function(key) {
     const val = (winurlparams.get(key) || '').trim();
@@ -75,7 +78,7 @@ function buildSavedFilterParams() {
   });
   return extra;
 }
-  
+
 function buildPage( config ) {
   const missingParams = [];
   if (!paramConfig) { missingParams.push('params'); }
@@ -93,20 +96,20 @@ function buildPage( config ) {
     const configBtn = document.getElementById('configure-table-btn');
     if (configBtn) {
       configBtn.addEventListener('click', function() {
-        const configPage = 'obs_table_config.html'; // <-- match your config page filename
+        const configPage = 'obs_table_config.html';
         window.location.href = configPage + window.location.search;
       });
     }
-    
-    // pull anything off of config that is needed to create url parameters for obs_table.
+
     const configParams = buildObsTableParams(config);
     const savedFilters = buildSavedFilterParams();
-    
+
     const journalTitle = '<h3>Interactions Data Table</h3>\n';
     const introHtml =
       '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
 
-    const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
+    const baseTableUrl = 'https://' + 'horizonstewards.github.io/live/studies/obs_table.html';
+    const mobileUrl = baseTableUrl + '?params=' +
         encodeURIComponent(paramConfig) + '&component=studies' + 
         '&studytitle=' + encodeURIComponent(studyTitle) + configParams + savedFilters +
         '&outlinks=off&blanktargs=yes&hide_dash=yes';
@@ -151,12 +154,10 @@ function buildPage( config ) {
     });
   }
 }
-
 </script>
-<script type="text/javascript"   src="../../core/js/ConfigManager.js"></script>
-<script type="text/javascript"   src="../../core/js/api_fetch.js"></script>
+<script type="text/javascript" src="../../core/js/ConfigManager.js"></script>
+<script type="text/javascript" src="../../core/js/api_fetch.js"></script>
 <script>
-  
 async function gatherResources() {
   let json_path = '../../core/json/' + paramConfig;
 
@@ -180,8 +181,8 @@ async function gatherResources() {
 }
 
 gatherResources();
-
 </script>
 </body>
 </html>
+
 
