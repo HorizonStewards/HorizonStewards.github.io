@@ -696,6 +696,7 @@ function buildObsTableParams(config, defaultSubIcons = []) {
     configParams    += config.fieldValue ? '&fieldvalue='  + encodeURIComponent(config.fieldValue) : '';
 
     console.log( ' def2 ' + JSON.stringify( defaultSubIcons) );
+    console.log( ' cdef ' + JSON.stringify(config.subIcons) );
     const iconsToUse = (config.subIcons && config.subIcons.length > 0)
         ? config.subIcons
         : defaultSubIcons;
