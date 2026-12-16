@@ -32,17 +32,17 @@
     </ol>
   </details>
 
-  <!-- 2. Configuration Controls -->
-  <div id="config-controls" style="margin: 16px 0 0 0; display: flex; flex-direction: column; gap: 12px;">
+  <!-- 2. Configuration Controls (2-Column Aligned Grid) -->
+  <div id="config-controls" style="margin: 16px 0 0 0; display: grid; grid-template-columns: max-content 1fr; row-gap: 12px; column-gap: 14px; align-items: center; font-size: 14px; color: #333333;">
     <!-- Row 1: Taxon Dropdown -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-      <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
+    <label for="taxon-select" style="font-weight: bold; white-space: nowrap;">Initial Filter (Show):</label>
+    <div>
       <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
     </div>
 
     <!-- Row 2: Annotation Checkboxes -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; color: #333333;">
-      <strong style="font-weight: bold; font-size: 14px; color: #333333;">Annotations:</strong>
+    <strong style="font-weight: bold; white-space: nowrap;">Annotations:</strong>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
       <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
         <input type="checkbox" class="annotation-toggle" data-param="show_ls" /> Life Stage
       </label>
@@ -54,10 +54,10 @@
       </label>
     </div>
 
-    <!-- Row 3: Annotation Value Dropdown (Bottom Left, conditional) & Save Configuration Button (Always Bottom Right) -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
-        <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
+    <!-- Row 3: Annotation Value Dropdown (Conditional) & Save Button (Always Bottom Right) -->
+    <label for="annotation-value-select" id="annotation-value-label" style="display: none; font-weight: bold; white-space: nowrap;">Value:</label>
+    <div style="grid-column: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <div id="annotation-value-wrap" style="display: none; align-items: center;">
         <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
       </div>
 
@@ -124,13 +124,17 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
 
   if (!activeParam || !ANNOTATION_CONFIG[activeParam]) {
     wrapEl.style.display = 'none';
+    if (labelEl) { labelEl.style.display = 'none'; }
     selectEl.innerHTML = '';
     return;
   }
 
   const meta = ANNOTATION_CONFIG[activeParam];
   const mapObj = meta.mapRef();
-  labelEl.textContent = meta.label;
+  if (labelEl) {
+    labelEl.textContent = meta.label;
+    labelEl.style.display = 'inline-block';
+  }
   selectEl.innerHTML = '';
 
   const allOpt = document.createElement('option');
