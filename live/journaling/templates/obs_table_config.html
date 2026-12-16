@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="apple-mobile-web-app-title" content="iNat Obs Table Config" />
+<meta name="description" content="iNat Obs Table Config" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../core/assets/plant-icon-192.png" />
+<link rel="icon" type="image/png"            href="../../core/assets/plant-icon-96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml"        href="../../core/assets/plant-icon-96.svg" />
+<link rel="shortcut icon"                    href="../../core/assets/plant-club.ico" />
+<link rel="manifest"                         href="../../core/assets/plant_club.webmanifest" />
+<link rel="stylesheet" type="text/css"       href="../../core/css/journal.css" />
+<title>iNat Obs Table Config</title>
+</head>
+
+<body>
+<script type="text/javascript" src="../../core/js/common_functions.js"></script>
+<script type="text/javascript" src="../../core/js/store.js"></script>
+
+<div id="embed-workspace" style="display: none;">
+  <!-- Three-Step Instructions for Journal Authors -->
+  <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
+    <strong style="display: block; margin-bottom: 6px; font-size: 14px;">This page allows you to adjust how the table will appear to visitors to your journal post.  This is what they will see when they first enter your journal page (and what they will return to if they clear all of their filters within the table).  If the journal post is about butterflies, pick butterflies from the drop down and hit "Save Configuration", for example.</strong>
+    <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
+      <li>Choose filtration options within the table until you like how it appears.</li>
+      <li>Click <strong>Save Configuration</strong.</li>
+    </ol>
+  </div>
+
+  <!-- Live Preview Divider -->
+  <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;">Live Preview</h3>
+
+  <!-- Top Section (100% width, auto-height to fit text) -->
+  <div id="preview-intro" style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;"></div>
+
+  <!-- Bottom Section (Borderless, 100% width, fixed height for sticky headers) -->
+  <iframe id="preview-mobile" width="100%" height="450" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
+
+  <!-- Full Screen Button Below Bottom Section -->
+  <div id="preview-fullscreen-wrap"></div>
+</div>
+
+<script>
+let winurlstr         = window.location.href;
+let winurlsearchstr   = window.location.search;
+let winurlexsearchstr = winurlstr.replace(winurlsearchstr, '');
+let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
+
+appState = buildStateFromParams(winurlparams);
+
+const paramConfig = (getParams(appState) || winurlparams.get('params') || '').trim();
+const projectName = (winurlparams.get('project_name') || '').trim();
+const studyTitle  = (winurlparams.get('study_title') || '').trim();
+
+function buildPage( config ) {
+  const missingParams = [];
+  if (!paramConfig) { missingParams.push('params'); }
+  if (!projectName) { missingParams.push('project_name'); }
+
+  if (missingParams.length > 0) {
+     const errMsg = 'Missing required URL parameter(s): <strong>' + missingParams.join(', ') + '</strong><br><br>' +
+                    'Example: ?params=monitors&amp;project_name=Horizon';
+     faddelem('p', document.body, {
+        innerHTML: '<span id="error">⚠️<br><br>' + errMsg + '</span>'
+     });
+  } else {
+    document.getElementById('embed-workspace').style.display = 'block';
+
+    // pull anything off of config that is needed to create url parameters for obs_table.
+    const configParams = buildObsTableParams(config);
+
+    const journalTitle = '<h3>Interactions Data Table</h3>\n';
+    const introHtml =
+      '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
+
+    const mobileUrl = 'https://github.io' +
+        encodeURIComponent(paramConfig) + '&component=studies' + 
+        '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
+        '&outlinks=off&blanktargs=yes&hide_dash=yes';
+
+    const fullScreenBtnHtml =
+      '<p style="text-align: right; margin: 10px 0 24px 0;">\n' +
+      '  <a href="' + mobileUrl + '" target="_blank" rel="noopener noreferrer" ' +
+      'style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a>\n' +
+      '</p>';
+
+    const introEl = document.getElementById('preview-intro');
+    const mobileIframe = document.getElementById('preview-mobile');
+
+    introEl.innerHTML = journalTitle + introHtml;
+    mobileIframe.src = mobileUrl;
+    document.getElementById('preview-fullscreen-wrap').innerHTML = fullScreenBtnHtml;
+  }
+}
+
+</script>
+<script type="text/javascript"   src="../../core/js/ConfigManager.js"></script>
+<script type="text/javascript"   src="../../core/js/api_fetch.js"></script>
+<script>
+  
+async function gatherResources() {
+  let json_path = '../../core/json/' + paramConfig;
+
+  try {
+      const config  = await asyncGetConfiguration( json_path, COMPONENT_STUDIES, studyTitle );
+      console.log(' config ' + JSON.stringify(config));
+      buildPage(config);
+
+  } catch (error) {
+    console.error("An error occurred:", error);
+
+    let displayMsg = error.message;
+    if (error.status === 404 || (error.message && (error.message.includes('404') || error.message.includes('Unexpected token')))) {
+      displayMsg = 'Could not find configuration file: ' + json_path;
+    }
+
+    faddelem('p', document.body, {
+      innerHTML: '<span id="error">⚠️<br><br>' + displayMsg + '</span>'
+    });
+  }
+}
+
+gatherResources();
+
+</script>
+</body>
+</html>
+
