@@ -178,6 +178,9 @@ function buildPage( configManager ) {
                console.log( 'subs ' + config.subIcons);
                let plant_params = buildParameterList(urlState);
 
+               console.log( 'config mgr sub icons: ' + JSON.stringify(configManager.defaultSubIcons) );
+               console.log( 'config sub icons: ' + JSON.stringify(config.subIcons) );
+
                let url  = '../studies/obs_table.html' + plant_params + buildObsTableParams(config, configManager.defaultSubIcons);
                let icon = config.utf8 || CONST_STUDIES_UTF8;
                let name = config.studyTitle;
