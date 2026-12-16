@@ -74,7 +74,7 @@ function parseShowMenu(showParam) {
 }
 
 function buildShowDropdown(navbar) {
-   const showItems = parseShowMenu(winurlparams.get('show'));
+   const showItems = parseShowMenu(appState.show);
    if (showItems.length === 0) return;
 
    const activeTaxonId = getTaxonId(appState);
@@ -124,7 +124,7 @@ function buildShowDropdown(navbar) {
 }
 
 function buildMenu(results) {
-   const hasShowMenu = parseShowMenu(winurlparams.get('show')).length > 0;
+   const hasShowMenu = parseShowMenu(appState.show).length > 0;
 
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
