@@ -20,22 +20,28 @@
 <script type="text/javascript" src="../../core/js/store.js"></script>
 
 <div id="embed-workspace" style="display: none;">
-  <!-- Three-Step Instructions for Journal Authors -->
-  <!-- Three-Step Instructions for Journal Authors -->
+  <!-- Instructions for Journal Authors -->
   <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
     <strong style="display: block; margin-bottom: 6px; font-size: 14px;">How to configure this table in your iNaturalist journal post:</strong>
     <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
       <li>Choose filtration options within the table until you like how it appears.</li>
-      <li>Click <strong>Save Configuration</strong.</li>
+      <li>Click <strong>Save Configuration</strong>.</li>
     </ol>
   </div>
 
   <!-- Bottom Section (Borderless, 100% width, fixed height for sticky headers) -->
   <iframe id="preview-mobile" width="100%" height="450" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
 
-  <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;"></h3>
-  
-  <!-- Full Screen Button Below Bottom Section -->
+  <!-- Dropdown Controls Above the Line -->
+  <div id="config-controls" style="margin: 16px 0 0 0; display: flex; align-items: center; gap: 10px;">
+    <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
+    <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+  </div>
+
+  <!-- Divider Line -->
+  <hr style="border: 0; border-top: 1px solid #dddddd; margin: 16px 0 14px 0;" />
+
+  <!-- Full Screen Button Below Line -->
   <div id="preview-fullscreen-wrap"></div>
 </div>
 
@@ -51,6 +57,30 @@ const paramConfig = (getParams(appState) || winurlparams.get('params') || '').tr
 const projectName = (winurlparams.get('project_name') || '').trim();
 const studyTitle  = (winurlparams.get('study_title') || '').trim();
 
+function populateTaxonDropdown(config, defaultSubIcons = []) {
+  const selectEl = document.getElementById('taxon-select');
+  selectEl.innerHTML = '';
+
+  const allOpt = document.createElement('option');
+  allOpt.value = '';
+  allOpt.textContent = '➕ All';
+  selectEl.appendChild(allOpt);
+
+  const iconsToUse = (config && config.subIcons && config.subIcons.length > 0)
+    ? config.subIcons
+    : defaultSubIcons;
+
+  if (iconsToUse && iconsToUse.length > 0) {
+    for (let r = 0; r < iconsToUse.length; r++) {
+      const item = iconsToUse[r];
+      const opt = document.createElement('option');
+      opt.value = item.taxonId != null ? String(item.taxonId) : '';
+      opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.name || '');
+      selectEl.appendChild(opt);
+    }
+  }
+}
+
 function buildPage( config ) {
   const missingParams = [];
   if (!paramConfig) { missingParams.push('params'); }
@@ -65,24 +95,35 @@ function buildPage( config ) {
   } else {
     document.getElementById('embed-workspace').style.display = 'block';
 
+    populateTaxonDropdown(config);
+
     // pull anything off of config that is needed to create url parameters for obs_table.
     const configParams = buildObsTableParams(config);
+    const baseTableUrl = 'https://' + 'horizonstewards.github.io/live/studies/obs_table.html';
 
-    const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
-        encodeURIComponent(paramConfig) + '&component=studies' + 
-        '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
-        '&outlinks=off&blanktargs=yes&hide_dash=yes';
+    function getCurrentTableUrl() {
+      const selectedTaxon = document.getElementById('taxon-select').value;
+      const taxonParam = selectedTaxon ? '&taxon=' + encodeURIComponent(selectedTaxon) : '';
 
-    const fullScreenBtnHtml =
-      '<p style="text-align: right; margin: 10px 0 24px 0;">\n' +
-      '  <a href="' + mobileUrl + '" target="_blank" rel="noopener noreferrer" ' +
-      'style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a>\n' +
-      '</p>';
+      return baseTableUrl + '?params=' +
+          encodeURIComponent(paramConfig) + '&component=studies' + 
+          '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
+          taxonParam + '&outlinks=off&blanktargs=yes&hide_dash=yes';
+    }
 
-    const mobileIframe = document.getElementById('preview-mobile');
+    function updatePreview() {
+      const mobileUrl = getCurrentTableUrl();
+      document.getElementById('preview-mobile').src = mobileUrl;
 
-    mobileIframe.src = mobileUrl;
-    document.getElementById('preview-fullscreen-wrap').innerHTML = fullScreenBtnHtml;
+      document.getElementById('preview-fullscreen-wrap').innerHTML =
+        '<p style="text-align: right; margin: 10px 0 24px 0;">\n' +
+        '  <a href="' + mobileUrl + '" target="_blank" rel="noopener noreferrer" ' +
+        'style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a>\n' +
+        '</p>';
+    }
+
+    document.getElementById('taxon-select').addEventListener('change', updatePreview);
+    updatePreview();
   }
 }
 
@@ -118,4 +159,5 @@ gatherResources();
 </script>
 </body>
 </html>
+
 
