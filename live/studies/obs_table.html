@@ -129,16 +129,16 @@ function buildMenu(results) {
    let navbar = document.createElement('div');
    navbar.className = 'navbar v2-menu';
 
-   if (appState.hide_dash === 'no') {
-      const p = winurlparams.get('params');
-      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/dashboard.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
-      faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
-   }
-
    if (hasShowMenu) {
       buildShowDropdown(navbar);
    } else {
       buildNavTitle(navbar, appState.title || 'Observations Data Table');
+   }
+
+   if (appState.hide_dash === 'no') {
+      const p = winurlparams.get('params');
+      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/dashboard.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
+      faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
    }
 
    faddelem('p', document.body).appendChild(navbar);
