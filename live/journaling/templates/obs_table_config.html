@@ -128,6 +128,11 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   labelEl.textContent = meta.label;
   selectEl.innerHTML = '';
 
+  const allOpt = document.createElement('option');
+  allOpt.value = '';
+  allOpt.textContent = 'All (' + meta.label.replace(':', '') + ')';
+  selectEl.appendChild(allOpt);
+
   Object.keys(mapObj).forEach(function(key) {
     const opt = document.createElement('option');
     opt.value = key;
@@ -136,8 +141,8 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   });
 
   const noneOpt = document.createElement('option');
-  noneOpt.value = '';
-  noneOpt.textContent = '[ none ]';
+  noneOpt.value = 'null';
+  noneOpt.textContent = '[none]';
   selectEl.appendChild(noneOpt);
 
   if (preselectVal) { selectEl.value = preselectVal; }
