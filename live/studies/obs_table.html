@@ -10,7 +10,7 @@
 <link rel="icon"    type="image/svg+xml"     href="../core/assets/plant-icon-96.svg" />
 <link rel="shortcut icon"                    href="../core/assets/plant-club.ico" />
 <link rel="manifest"                         href="../core/assets/plant_club.webmanifest" />
-<link rel="stylesheet" type="text/css"       href="../core/css/obs_table_skin1.css" />
+<link rel="stylesheet" type="text/css"       href="../core/css/obs_table.css" />
 <meta name="apple-mobile-web-app-title" content="Observations Data Table" />
 <title>Observations Data Table</title>
 </head>
@@ -46,8 +46,17 @@ let p_show_notes    = (winurlparams.get('show_notes') === 'yes') ? 'yes' : 'no';
 let p_lockshow      = winurlparams.get('lockshow') || '';
 let p_obs_fields    = winurlparams.get('obs_fields') || '';
 let p_page          = winurlparams.get('page') || '1';
+let theme           = (winurlparams.get('theme') || '').trim().toLowerCase();
    
 let url = window.location.origin + window.location.pathname;
+
+// dynamically set the theme if a theme is passed as a url parameter
+if (p_theme === 'cnc') {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '../core/css/themes/cnc.css';
+  document.head.appendChild(link);
+}
 
 function parseShowMenu(showParam) {
    if (!showParam) return [];
