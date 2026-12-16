@@ -23,7 +23,7 @@
   <!-- Three-Step Instructions for Journal Authors -->
   <!-- Three-Step Instructions for Journal Authors -->
   <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
-    <strong style="display: block; margin-bottom: 6px; font-size: 14px;">How to embed this in your iNaturalist journal post:</strong>
+    <strong style="display: block; margin-bottom: 6px; font-size: 14px;">How to configure this table in your iNaturalist journal post:</strong>
     <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
       <li>Choose filtration options within the table until you like how it appears.</li>
       <li>Click <strong>Save Configuration</strong.</li>
@@ -31,10 +31,7 @@
   </div>
 
   <!-- Live Preview Divider -->
-  <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;">Live Preview</h3>
-
-  <!-- Top Section (100% width, auto-height to fit text) -->
-  <div id="preview-intro" style="width: 100%; margin: 0 0 16px 0; box-sizing: border-box;"></div>
+  <h3 style="margin: 24px 0 14px 0; padding-bottom: 6px; border-bottom: 1px solid #dddddd; color: #333333; font-size: 15px;"></h3>
 
   <!-- Bottom Section (Borderless, 100% width, fixed height for sticky headers) -->
   <iframe id="preview-mobile" width="100%" height="450" style="border-radius:12px; width: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
@@ -72,10 +69,6 @@ function buildPage( config ) {
     // pull anything off of config that is needed to create url parameters for obs_table.
     const configParams = buildObsTableParams(config);
 
-    const journalTitle = '<h3>Interactions Data Table</h3>\n';
-    const introHtml =
-      '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
-
     const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
         encodeURIComponent(paramConfig) + '&component=studies' + 
         '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
@@ -87,10 +80,8 @@ function buildPage( config ) {
       'style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: \'Helvetica Neue\', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Full Screen \u2197</a>\n' +
       '</p>';
 
-    const introEl = document.getElementById('preview-intro');
     const mobileIframe = document.getElementById('preview-mobile');
 
-    introEl.innerHTML = journalTitle + introHtml;
     mobileIframe.src = mobileUrl;
     document.getElementById('preview-fullscreen-wrap').innerHTML = fullScreenBtnHtml;
   }
