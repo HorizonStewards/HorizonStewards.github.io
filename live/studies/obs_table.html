@@ -138,16 +138,14 @@ function buildMenu() {
    let defaultTitle = appState.title || 'Observations Data Table';
 
    if (hasShowMenu) {
-      if( p_lockshow === 'yes' ) { 
+      if (p_lockshow) { 
           const showItems = parseShowMenu(appState.show);
-          if (showItems.length === 0) { 
-             buildNavTitle(navbar, defaultTitle)  
+          if (showItems.length === 0) {
+              buildNavTitle(navbar, defaultTitle);
           } else {
-             const activeTaxonId = getTaxonId(appState);
-             const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
-             let rawLabel = matchedItem ? matchedItem.nm : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
-
-             buildNavTitle(navbar, capitalizeWords(rawLabel));
+              const matchedItem = showItems.find(item => item.taxon_id === p_lockshow);
+              let rawLabel = matchedItem ? matchedItem.nm : (getTaxonName(appState) || 'Filtered');
+              buildNavTitle(navbar, rawLabel);
           }
       } else {
           buildShowDropdown(navbar);
@@ -607,8 +605,14 @@ function buildPage(xobj) {
 
       const isTaxonLocked = (p_lockshow === 'yes');
 
+      const lockedTaxonId = (p_lockshow || '').trim();
+      const currentTaxonId = String(getTaxonId(appState) || '').trim();
+      const hasTaxonChange = lockedTaxonId
+         ? (currentTaxonId !== lockedTaxonId)
+         : Boolean(currentTaxonId);
+
       const hasAnyFilter = Boolean(
-         (!isTaxonLocked && getTaxonId(appState)) ||
+         hasTaxonChange ||
          getUser(appState) ||
          getLifeStage(appState) ||
          getSex(appState) ||
@@ -622,9 +626,9 @@ function buildPage(xobj) {
       if (hasAnyFilter) {
          let clearedState = Object.assign({}, appState, {
             page: '1',
-            taxonid: isTaxonLocked ? appState.taxonid : '',
-            taxonname: isTaxonLocked ? appState.taxonname : '',
-            menuid: isTaxonLocked ? appState.menuid : '',
+            taxonid: lockedTaxonId || '',
+            taxonname: '',
+            menuid: '',
             placemenuid: '',
             user: '',
             on: '',
@@ -636,8 +640,8 @@ function buildPage(xobj) {
             fieldvalues: getFieldNames(appState).map(() => '')
          });
          let clearUrl = window.location.pathname + buildParameterList(clearedState);
-         if (isTaxonLocked && !clearUrl.includes('lockshow=')) {
-            clearUrl += (clearUrl.includes('?') ? '&' : '?') + 'lockshow=yes';
+         if (lockedTaxonId && !clearUrl.includes('lockshow=')) {
+            clearUrl += (clearUrl.includes('?') ? '&' : '?') + 'lockshow=' + encodeURIComponent(lockedTaxonId);
          }
          faddelem('a', leftGroup, {
             className: 'clear-filters-link',
