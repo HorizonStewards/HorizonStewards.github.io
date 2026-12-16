@@ -140,7 +140,6 @@ function buildMenu() {
    if (hasShowMenu) {
       if( p_lockshow === 'yes' ) { 
           const showItems = parseShowMenu(appState.show);
-          console.log( ' shoe items ' + JSON.stringify(showItems));
           if (showItems.length === 0) { 
              buildNavTitle(navbar, defaultTitle)  
           } else {
@@ -148,7 +147,7 @@ function buildMenu() {
              const matchedItem = showItems.find(item => item.taxon_id === activeTaxonId);
              let rawLabel = matchedItem ? matchedItem.nm : (activeTaxonId ? (getTaxonName(appState) || 'Filtered') : showItems[0].nm);
 
-             buildNavTitle(navbar, rawLabel);
+             buildNavTitle(navbar, capitalizeWords(rawLabel));
           }
       } else {
           buildShowDropdown(navbar);
