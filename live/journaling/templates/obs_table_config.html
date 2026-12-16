@@ -20,16 +20,17 @@
 <script type="text/javascript" src="../../core/js/store.js"></script>
 
 <div id="embed-workspace" style="display: none;">
-  <!-- 1. Instructions for Journal Authors -->
-  <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
-    <strong style="display: block; margin-bottom: 6px; font-size: 14px;">How to configure this table in your iNaturalist journal post:</strong>
-    <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
-      <li>Choose filtration options within the table until you like how it appears.</li>
+  <!-- 1. Collapsible Instructions for Journal Authors -->
+  <details open style="width: 100%; margin: 0 0 12px 0; padding: 10px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
+    <summary style="cursor: pointer; font-weight: bold; font-size: 14px; outline: none;">
+      How to configure this table in your iNaturalist journal post:
+    </summary>
+    <ol style="margin: 8px 0 2px 0; padding-left: 20px; line-height: 1.6;">
+      <li>Choose filtration options above the table until you like how it appears.</li>
       <li>Click <strong>Save Configuration</strong>.</li>
     </ol>
-  </div>
+  </details>
 
-  <!-- 2. Drop-down Controls -->
   <!-- 2. Configuration Controls -->
   <div id="config-controls" style="margin: 16px 0 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
     <div style="display: flex; align-items: center; gap: 8px;">
