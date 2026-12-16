@@ -155,6 +155,26 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
   wrapEl.style.display = 'flex';
 }
 
+function syncPageUrlParams(taxonId, activeParam, selectedVal) {
+  const p = new URLSearchParams(window.location.search);
+  if (taxonId) {
+    p.set('taxonid', taxonId);
+    p.set('lockshow', 'yes');
+  } else {
+    p.delete('taxonid');
+    p.delete('lockshow');
+  }
+
+  ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx'].forEach(k => p.delete(k));
+
+  if (activeParam && ANNOTATION_CONFIG[activeParam]) {
+    p.set(activeParam, 'yes');
+    if (selectedVal) { p.set(ANNOTATION_CONFIG[activeParam].valParam, selectedVal); }
+  }
+  const q = p.toString();
+  window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
+}
+
 function buildPage( config ) {
   const missingParams = [];
   if (!paramConfig) { missingParams.push('params'); }
