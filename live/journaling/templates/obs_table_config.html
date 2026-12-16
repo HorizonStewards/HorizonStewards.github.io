@@ -22,7 +22,7 @@
 <div id="embed-workspace" style="display: none;">
   <!-- Three-Step Instructions for Journal Authors -->
   <div style="width: 100%; margin: 0 0 12px 0; padding: 14px 16px; border: 1px solid #bce8f1; border-radius: 6px; background-color: #f4f9fd; color: #31708f; box-sizing: border-box;">
-    <strong style="display: block; margin-bottom: 6px; font-size: 14px;">This page allows you to adjust how the table will appear to visitors to your journal post.  This is what they will see when they first enter your journal page (and what they will return to if they clear all of their filters within the table).  If the journal post is about butterflies, pick butterflies from the drop down and hit "Save Configuration", for example.</strong>
+    <p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.5;">This page allows you to adjust how the table will appear to visitors to your journal post.  This is what they will see when they first enter your journal page (and what they will return to if they clear all of their filters within the table).  If the journal post is about butterflies, pick butterflies from the drop down and hit "Save Configuration", for example.</p>
     <ol style="margin: 0; padding-left: 20px; line-height: 1.6;">
       <li>Choose filtration options within the table until you like how it appears.</li>
       <li>Click <strong>Save Configuration</strong.</li>
@@ -75,7 +75,7 @@ function buildPage( config ) {
     const introHtml =
       '<p>The interactions data table allows searching and filtering by flora or fauna.  The Identify link allows transfer of control to the iNat identify page for the set of observations in focus.  You can access \"Full Screen\" mode by clicking the blue button below and to the right of the embedded table.  </p>';
 
-    const mobileUrl = 'https://github.io' +
+    const mobileUrl = 'https://horizonstewards.github.io/live/studies/obs_table.html?params=' +
         encodeURIComponent(paramConfig) + '&component=studies' + 
         '&studytitle=' + encodeURIComponent(studyTitle) + configParams + 
         '&outlinks=off&blanktargs=yes&hide_dash=yes';
