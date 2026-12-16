@@ -33,13 +33,23 @@
 
   <!-- 2. Configuration Controls -->
   <div id="config-controls" style="margin: 16px 0 0 0; display: flex; flex-direction: column; gap: 12px;">
-    <!-- Row 1: Taxon Dropdown -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-      <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
-      <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+    <!-- Row 1: Broad Taxon Dropdown & Scoped Flora/Fauna Species Search -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
+        <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+      </div>
+
+      <div style="position: relative; display: flex; align-items: center; gap: 8px;">
+        <label for="species-search" style="font-weight: bold; font-size: 14px; color: #333333;">Or Species:</label>
+        <input type="text" id="species-search" placeholder="Search flora or fauna..." autocomplete="off"
+               style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; width: 220px;" />
+        <button type="button" id="clear-species-btn" title="Clear species" style="display: none; cursor: pointer; padding: 4px 8px; font-size: 13px; border: 1px solid #cccccc; border-radius: 4px; background-color: #f4f4f4;">&times;</button>
+        <div id="species-results" style="display: none; position: absolute; top: 100%; left: 78px; width: 280px; max-height: 220px; overflow-y: auto; background: #ffffff; border: 1px solid #cccccc; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 50;"></div>
+      </div>
     </div>
 
-    <!-- Row 2: Annotation Checkboxes + Map Value Dropdown (Left) & Save Configuration Button (Right) -->
+    <!-- Row 2: Annotation Checkboxes + Map Value Dropdown (Left) & Save Configuration Link (Right) -->
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
         <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #333333;">
@@ -82,10 +92,14 @@ let winurlparams      = new URLSearchParams(winurlsearchstr.substring(1));
 
 appState = buildStateFromParams(winurlparams);
 
-const paramConfig  = (getParams(appState) || winurlparams.get('params') || '').trim();
-const projectName  = (winurlparams.get('project_name') || '').trim();
-const studyTitle   = (winurlparams.get('study_title') || '').trim();
-const initialTaxon = (winurlparams.get('taxonid') || '').trim();
+const paramConfig      = (getParams(appState) || winurlparams.get('params') || '').trim();
+const projectName      = (winurlparams.get('project_name') || '').trim();
+const studyTitle       = (winurlparams.get('study_title') || '').trim();
+const initialTaxon     = (winurlparams.get('taxonid') || '').trim();
+const initialTaxonName = (winurlparams.get('taxonname') || '').trim();
+
+let searchedTaxonId   = '';
+let searchedTaxonName = '';
 
 const ANNOTATION_CONFIG = {
   show_ls:       { label: 'Life Stage:', valParam: 'lifestage', mapRef: () => (typeof LIFE_STAGE_MAP !== 'undefined' ? LIFE_STAGE_MAP : {}) },
@@ -110,7 +124,18 @@ function populateTaxonDropdown(config, defaultSubIcons = []) {
     opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.name || '');
     selectEl.appendChild(opt);
   }
-  if (initialTaxon) { selectEl.value = initialTaxon; }
+
+  if (initialTaxon) {
+    selectEl.value = initialTaxon;
+    // If initialTaxon wasn't in the broad dropdown, restore it in the species search box
+    if (selectEl.value !== initialTaxon) {
+      selectEl.value = '';
+      searchedTaxonId = initialTaxon;
+      searchedTaxonName = initialTaxonName || initialTaxon;
+      document.getElementById('species-search').value = searchedTaxonName;
+      document.getElementById('clear-species-btn').style.display = 'inline-block';
+    }
+  }
 }
 
 function getActiveAnnotationParam() {
@@ -148,21 +173,27 @@ function populateAnnotationValues(activeParam, preselectVal = '') {
 
   const noneOpt = document.createElement('option');
   noneOpt.value = 'null';
-  noneOpt.textContent = '[none]';
+  noneOpt.textContent = '[ none ]';
   selectEl.appendChild(noneOpt);
 
   if (preselectVal) { selectEl.value = preselectVal; }
   wrapEl.style.display = 'flex';
 }
 
-function syncPageUrlParams(taxonId, activeParam, selectedVal) {
+function syncPageUrlParams(taxonId, taxonName, activeParam, selectedVal) {
   const p = new URLSearchParams(window.location.search);
   if (taxonId) {
     p.set('taxonid', taxonId);
     p.set('lockshow', taxonId);
+    if (taxonName) {
+      p.set('taxonname', taxonName);
+    } else {
+      p.delete('taxonname');
+    }
   } else {
     p.delete('taxonid');
     p.delete('lockshow');
+    p.delete('taxonname');
   }
 
   ['show_ls', 'show_evidence', 'show_sex', 'lifestage', 'evidence', 'sx'].forEach(k => p.delete(k));
@@ -173,6 +204,84 @@ function syncPageUrlParams(taxonId, activeParam, selectedVal) {
   }
   const q = p.toString();
   window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
+}
+
+function setupSpeciesLookup(config, updatePreview) {
+  const searchInput  = document.getElementById('species-search');
+  const resultsBox   = document.getElementById('species-results');
+  const clearSpecBtn = document.getElementById('clear-species-btn');
+  let searchDebounce = null;
+
+  searchInput.addEventListener('input', function() {
+    clearTimeout(searchDebounce);
+    const q = this.value.trim();
+    if (q.length < 2) {
+      resultsBox.style.display = 'none';
+      return;
+    }
+
+    searchDebounce = setTimeout(async function() {
+      const baseSpeciesUrl = 'https://' + 'api.inaturalist.org/v2/observations/species_counts';
+      const fieldsParam    = encodeURIComponent('(count:!t,taxon:(id:!t,name:!t,preferred_common_name:!t,rank:!t))');
+      const projectParam   = (config && config.project) ? '&project_id=' + encodeURIComponent(config.project) : '';
+
+      const url = baseSpeciesUrl + '?taxon_id=47126,1' + projectParam +
+                  '&q=' + encodeURIComponent(q) + '&per_page=10&fields=' + fieldsParam;
+
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        resultsBox.innerHTML = '';
+        if (!data.results || data.results.length === 0) {
+          resultsBox.style.display = 'none';
+          return;
+        }
+
+        data.results.forEach(function(item) {
+          const taxon = item.taxon;
+          if (!taxon) return;
+
+          const common = taxon.preferred_common_name ? taxon.preferred_common_name + ' ' : '';
+          const displayLabel = common ? common.trim() : taxon.name;
+          const row = document.createElement('div');
+          row.style.cssText = 'padding: 6px 10px; cursor: pointer; font-size: 13px; border-bottom: 1px solid #eeeeee;';
+          row.innerHTML = '<strong>' + common + '</strong><em>(' + taxon.name + ')</em> <span style="color:#777;">[' + item.count + ']</span>';
+
+          row.addEventListener('click', function() {
+            searchedTaxonId   = String(taxon.id);
+            searchedTaxonName = displayLabel;
+            searchInput.value = displayLabel;
+            clearSpecBtn.style.display = 'inline-block';
+            resultsBox.style.display   = 'none';
+
+            document.getElementById('taxon-select').value = '';
+            updatePreview();
+          });
+
+          resultsBox.appendChild(row);
+        });
+        resultsBox.style.display = 'block';
+      } catch (err) {
+        console.error('Species lookup failed:', err);
+      }
+    }, 300);
+  });
+
+  clearSpecBtn.addEventListener('click', function() {
+    searchedTaxonId   = '';
+    searchedTaxonName = '';
+    searchInput.value = '';
+    clearSpecBtn.style.display = 'none';
+    resultsBox.style.display   = 'none';
+    updatePreview();
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!searchInput.contains(e.target) && !resultsBox.contains(e.target)) {
+      resultsBox.style.display = 'none';
+    }
+  });
 }
 
 function buildPage( config ) {
@@ -207,15 +316,20 @@ function buildPage( config ) {
   const baseTableUrl = 'https://' + 'horizonstewards.github.io/live/studies/obs_table.html';
 
   function updatePreview() {
-    const selectedTaxon = document.getElementById('taxon-select').value;
+    const dropdownTaxon = document.getElementById('taxon-select').value;
+    const activeTaxon   = searchedTaxonId || dropdownTaxon;
+    const activeName    = searchedTaxonId ? searchedTaxonName : '';
     const activeParam   = getActiveAnnotationParam();
     const selectedVal   = document.getElementById('annotation-value-select').value;
 
-    syncPageUrlParams(selectedTaxon, activeParam, selectedVal);
+    syncPageUrlParams(activeTaxon, activeName, activeParam, selectedVal);
 
-    let extraParams = selectedTaxon
-      ? '&taxonid=' + encodeURIComponent(selectedTaxon) + '&lockshow=' + encodeURIComponent(selectedTaxon)
+    let extraParams = activeTaxon
+      ? '&taxonid=' + encodeURIComponent(activeTaxon) + '&lockshow=' + encodeURIComponent(activeTaxon)
       : '';
+    if (activeName) {
+      extraParams += '&taxonname=' + encodeURIComponent(activeName);
+    }
 
     if (activeParam && ANNOTATION_CONFIG[activeParam]) {
       extraParams += '&' + activeParam + '=yes';
@@ -230,9 +344,19 @@ function buildPage( config ) {
 
     document.getElementById('preview-mobile').src = mobileUrl;
 
-    const returnPage = 'plant_monitoring_table.html'; 
+    const returnPage = 'your_target_page.html'; // <-- replace with your destination page
     document.getElementById('save-config-btn').href = returnPage + window.location.search;
   }
+
+  setupSpeciesLookup(config, updatePreview);
+
+  document.getElementById('taxon-select').addEventListener('change', function() {
+    searchedTaxonId   = '';
+    searchedTaxonName = '';
+    document.getElementById('species-search').value = '';
+    document.getElementById('clear-species-btn').style.display = 'none';
+    updatePreview();
+  });
 
   document.querySelectorAll('.annotation-toggle').forEach(cb => {
     cb.addEventListener('change', function() {
@@ -244,7 +368,6 @@ function buildPage( config ) {
     });
   });
 
-  document.getElementById('taxon-select').addEventListener('change', updatePreview);
   document.getElementById('annotation-value-select').addEventListener('change', updatePreview);
   updatePreview();
 }
