@@ -1,4 +1,5 @@
 const COMPONENT_VISITS = 'visits'; 
+const COMPONENT_STUDIES   = 'studies';
 
 function readAppState(params) {
    const sp = params || new URLSearchParams(window.location.search);
