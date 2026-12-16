@@ -32,21 +32,13 @@
   </details>
 
   <!-- 2. Configuration Controls -->
+  <!-- 2. Configuration Controls -->
   <div id="config-controls" style="margin: 16px 0 0 0; display: flex; flex-direction: column; gap: 12px;">
-    <!-- Row 1: Taxon Dropdown (Left) & Theme Dropdown (Right) -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-        <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
-        <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
-      </div>
-
-      <div id="theme-select-wrap" style="display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto;">
-        <label for="theme-select" style="font-weight: bold; font-size: 14px; color: #333333;">Theme:</label>
-        <select id="theme-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;">
-          <option value="">Default (Journal)</option>
-          <option value="cnc">Cincinnati Nature Center</option>
-        </select>
-      </div>
+    <!-- Row 1: Taxon Dropdown -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+      <label for="taxon-select" style="font-weight: bold; font-size: 14px; color: #333333;">Initial Filter (Show):</label>
+      <select id="taxon-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+      <span id="lock-icon-show" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
     </div>
 
     <!-- Row 2: Annotation Checkboxes (Left) & Save Configuration Button (Right) -->
@@ -61,6 +53,7 @@
         <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
           <input type="checkbox" class="annotation-toggle" data-param="show_sex" /> Sex
         </label>
+        <span id="lock-icon-annot" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
       </div>
 
       <a id="save-config-btn" href="#" style="display: inline-block; background-color: #337ab7; color: #ffffff; padding: 8px 18px; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">Save Configuration</a>
@@ -70,8 +63,19 @@
     <div id="annotation-value-wrap" style="display: none; align-items: center; gap: 8px;">
       <label for="annotation-value-select" id="annotation-value-label" style="font-weight: bold; font-size: 14px; color: #333333;">Value:</label>
       <select id="annotation-value-select" style="padding: 6px 10px; font-size: 14px; border: 1px solid #cccccc; border-radius: 4px; background-color: #ffffff; color: #333333;"></select>
+      <span id="lock-icon-annotval" title="Unlocked" style="display: inline-flex; align-items: center; color: #888888;"></span>
     </div>
   </div>
+
+  <!-- 3. Divider Line -->
+  <hr style="border: 0; border-top: 1px solid #dddddd; margin: 16px 0 16px 0;" />
+
+  <!-- 4. Display-Only Scrollable Table Wrapper -->
+  <div style="position: relative; width: 100%; height: 450px; border-radius: 12px; overflow: hidden;">
+    <iframe id="preview-mobile" width="100%" height="450" style="width: 100%; height: 100%; border: none; display: block; margin: 0; padding: 0;" title="Field Study Table"></iframe>
+    <div title="Preview only — use the controls above to configure" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10; cursor: default;"></div>
+  </div>
+</div>
 
 <script>
 let winurlstr         = window.location.href;
@@ -89,6 +93,37 @@ const ANNOTATION_CONFIG = {
   show_evidence: { label: 'Evidence:',   valParam: 'evidence',  mapRef: () => (typeof EVIDENCE_MAP   !== 'undefined' ? EVIDENCE_MAP   : {}) },
   show_sex:      { label: 'Sex:',        valParam: 'sx',        mapRef: () => (typeof SEX_MAP        !== 'undefined' ? SEX_MAP        : {}) }
 };
+
+const PADLOCK_LOCKED_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
+  '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
+  '</svg>';
+
+const PADLOCK_UNLOCKED_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
+  '<path d="M7 11V7a5 5 0 0 1 9.9-1"></path>' +
+  '</svg>';
+
+function setLockIconState(elId, isLocked, lockedTitle) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = isLocked ? PADLOCK_LOCKED_SVG : PADLOCK_UNLOCKED_SVG;
+  el.style.color = isLocked ? '#337ab7' : '#999999';
+  el.title = isLocked ? lockedTitle : 'Unlocked';
+}
+
+function updateLockIcons() {
+  const p = new URLSearchParams(window.location.search);
+  const isShowLocked     = !!(p.get('lockshow') || '').trim();
+  const isAnnotLocked    = (p.get('lockannot') || '').trim() === 'yes';
+  const isAnnotValLocked = (p.get('lockannotval') || '').trim() === 'yes';
+
+  setLockIconState('lock-icon-show',     isShowLocked,     'Locked in journal post (lockshow)');
+  setLockIconState('lock-icon-annot',    isAnnotLocked,    'Locked in journal post (lockannot)');
+  setLockIconState('lock-icon-annotval', isAnnotValLocked, 'Locked in journal post (lockannotval)');
+}
 
 function populateTaxonDropdown(config, defaultSubIcons = []) {
   const selectEl = document.getElementById('taxon-select');
@@ -181,6 +216,7 @@ function syncPageUrlParams(taxonId, activeParam, selectedVal, selectedTheme) {
 
   const q = p.toString();
   window.history.replaceState({}, '', winurlexsearchstr + (q ? '?' + q : ''));
+  updateLockIcons();
 }
 
 function buildPage( config ) {
