@@ -819,10 +819,10 @@ function setupAPIParams( config ) {
 <script type="text/javascript"   src="../core/js/config_manager.js">    </script>
   
 <script>
-
-const configManager = new ConfigManager();
    
 async function gatherResources() {
+   const configManager = new ConfigManager();
+
    let api_base = 'https://' + 'api.inaturalist.org/v2/observations?fields=all';
    const cleanParam = getParams(appState).replace(/^\/+/, '');
    if (!cleanParam) {
