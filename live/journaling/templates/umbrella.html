@@ -252,7 +252,6 @@ function showUnavailableBanner(proj) {
 }
 
 function buildObsTableUrl(rawConfig, proj) {
-  console.log(' raw --> ' + JSON.stringify(rawConfig));
   let  qs = '';
   const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
   const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
@@ -265,6 +264,7 @@ function buildObsTableUrl(rawConfig, proj) {
   
   if( studyConfig.study_title ) { qs += '&studytitle=' + studyConfig.study_title; }
 
+  console.log(' raw2 --> ' + JSON.stringify(rawConfig));
   qs += buildObsTableParams( rawConfig );
 
   return OBS_TABLE_URL + qs;
