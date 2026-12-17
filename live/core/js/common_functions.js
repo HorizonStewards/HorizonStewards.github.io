@@ -70,8 +70,8 @@ const UMBRELLA_PATHS = { rewild: 'rewild/',    '152539': 'rewild/',
                          atx:    'atx/',       '310158': 'atx/',
                          smp:    'smp/',       '174445': 'smp/'   };
 
-function getUmbrellaJsonFolder(umbrellaKey) {
-   const key = (umbrellaKey || '').trim().toLowerCase();
+function getJsonFolder(jsonKey) {
+   const key = (jsonKey || '').trim().toLowerCase();
    return UMBRELLA_PATHS[key] || '';
 }
 
