@@ -94,13 +94,16 @@ function showUnavailableBanner(proj) {
 
 function buildObsTableUrl(cfg, proj, jsonFolder) {
   const projectId = String(cfg.project || proj.id);
-  const params = cfg.toUrlParams({
-    params: jsonFolder + projectId,
-    component: 'studies',
-    studytitle: proj.title || ''
-  });
+  let qs = '?params=' + encodeURIComponent(jsonFolder + projectId);
+  qs += '&component=studies';
 
-  return OBS_TABLE_URL + '?' + params.toString() + buildObsTableParams(cfg);
+  if (proj.title) {
+    qs += '&studytitle=' + encodeURIComponent(proj.title);
+  }
+
+  qs += buildObsTableParams(cfg);
+
+  return OBS_TABLE_URL + qs;
 }
 
 function renderTiles(umbrellaProject, memberProjects) {
