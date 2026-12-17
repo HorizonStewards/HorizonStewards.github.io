@@ -699,7 +699,7 @@ function buildObsTableParams(config, defaultSubIcons = []) {
     const obsFields = config.obs_fields || config.field_id || '';
     const fieldName = config.field_name || '';
 
-    let configParams += obsFields          ? '&obs_fields='  + encodeURIComponent(obsFields) : '';
+    let configParams  = obsFields          ? '&obs_fields='  + encodeURIComponent(obsFields) : '';
     configParams     += fieldName          ? '&fieldname='   + encodeURIComponent(fieldName) : '';
     configParams     += config.field_value ? '&fieldvalue='  + encodeURIComponent(config.field_value) : '';
 
