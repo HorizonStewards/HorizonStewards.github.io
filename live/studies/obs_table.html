@@ -167,7 +167,7 @@ function buildMenu() {
 
    if (appState.hide_dash === 'no') {
       const p = appState.params;
-      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/dashboard.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
+      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/umbrella.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
       faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
    }
 
@@ -742,11 +742,7 @@ function buildPage(xobj) {
       renderEmptyResults();
    }
 }
-</script>
 
-<script type="text/javascript" src="../core/js/api_fetch.js"></script>
-
-<script>
 function setupAPIParams( config ) {
    let api_params = '';
 
@@ -819,18 +815,25 @@ function setupAPIParams( config ) {
 
 </script>
 
-<script type="text/javascript"   src="../core/js/ConfigManager.js"></script>
-<script type="text/javascript"   src="../core/js/api_fetch.js"></script>
-
+<script type="text/javascript"   src="../core/js/api_fetch.js">         </script>
+<script type="text/javascript"   src="../core/js/config_manager.js">    </script>
+  
 <script>
-
+   
 async function gatherResources() {
+   const configManager = new ConfigManager();
+
    let api_base = 'https://' + 'api.inaturalist.org/v2/observations?fields=all';
    const cleanParam = getParams(appState).replace(/^\/+/, '');
-   let json_path = json_root + cleanParam;
+   if (!cleanParam) {
+      renderErrorCard('⚠️<br><br>Project url param missing.');
+      throw new Error('Project url param missing.');
+   }
+
+   const json_path = `${json_root}${cleanParam}.json`;
 
    try {
-      const config = await asyncGetConfiguration(json_path, getComponent(appState), getStudyTitle(appState));
+      const config = await configManager.load(json_path);
 
       const api_params = setupAPIParams(config);
       const api_url = api_base + api_params;
@@ -840,13 +843,12 @@ async function gatherResources() {
       buildPage(obs_data);
    } catch (error) {
       console.error('An error occurred:', error);
-      renderErrorCard('⚠️<br><br>Project url param missing.');
+      renderErrorCard('⚠️<br><br>Unable to load project configuration or observations.');
       throw error;
    }
 }
 
 initAppWithSplash(winurlparams, gatherResources);
-  
 </script>
 </body>
 
