@@ -19,7 +19,7 @@ function readAppState(params) {
 
    return {
       params:         (sp.get('params') || '').trim(),
-      project:        (sp.get('project') || '').trim(),
+      umbrella:        (sp.get('umbrella') || '').trim(),
       studytitle:     (sp.get('studytitle') || '').trim(),
       component:      sp.get('component') || '',
       page:           sp.get('page') || '1',
@@ -57,7 +57,7 @@ let appState = readAppState();
 
 // --- Getters ---
 function getParams(state)         { return state.params || ''; }
-function getProject(state)        { return state.project || ''; }
+function getUmbrella(state)        { return state.umbrella || ''; }
 function getComponent(state)      { return state.component || ''; }
 function getStudyTitle(state)     { return state.studytitle || ''; }
 function getPage(state)           { return state.page || '1'; }
@@ -84,7 +84,7 @@ function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? st
 
 // --- Setters (immutable shallow copies) ---
 function setParams(state, val)         { return Object.assign({}, state, { params: val }); }
-function setProject(state, val)        { return Object.assign({}, state, { project: val }); }
+function setUmbrella(state, val)        { return Object.assign({}, state, { umbrella: val }); }
 function setStudyTitle(state, val)     { return Object.assign({}, state, { studytitle: val }); }
 function setPage(state, val)           { return Object.assign({}, state, { page: val }); }
 function setTitle(state, val)          { return Object.assign({}, state, { title: val }); }
@@ -162,7 +162,7 @@ function buildParameterList(state) {
    const out = new URLSearchParams();
 
    if (state.params)         out.set('params', state.params);
-   if (state.project)        out.set('project', state.project);
+   if (state.umbrella)        out.set('umbrella', state.umbrella);
    if (state.studytitle)     out.set('studytitle', state.studytitle);
    if (state.component)      out.set('component', state.component);
    if (state.page && state.page !== '1') out.set('page', state.page);
