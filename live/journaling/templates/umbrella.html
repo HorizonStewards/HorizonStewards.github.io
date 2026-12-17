@@ -301,20 +301,12 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const generatorBase = '../../studies/obs_table.html';
-    const configParam = jsonFolder + proj.id;
-    const jsonCheckUrl = '../../core/json/' + configParam + '.json';
-
-    const tileParams = new URLSearchParams();
-    tileParams.set('params', configParam);
-    tileParams.set('project_name', proj.title || ('Project ' + proj.id));
-    tileParams.set('study_title', 'Interactions');
-
-    const projectUrl = generatorBase + '?' + tileParams.toString();
+    const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id + '.json';
+    const fallbackHref = OBS_TABLE_URL + '?project=' + encodeURIComponent(proj.id);
 
     const tile = faddelem('a', grid, {
       className: 'project-tile',
-      href: projectUrl,
+      href: fallbackHref,
       rel: 'noopener noreferrer',
       title: proj.title || ''
     });
@@ -325,14 +317,14 @@ function renderTiles(umbrellaProject, memberProjects) {
 
       e.preventDefault();
       try {
-        const resp = await fetch(jsonCheckUrl, { method: 'HEAD' });
+        const resp = await fetch(jsonCheckUrl);
         if (resp.ok) {
           const config = await resp.json();
           window.location.href = buildObsTableUrl(config, proj);
           return;
         }
       } catch (err) {
-        // Network error falls through to banner
+        // Missing or invalid JSON falls through to banner
       }
 
       showUnavailableBanner(proj);
