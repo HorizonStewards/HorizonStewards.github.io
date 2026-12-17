@@ -84,7 +84,7 @@ async function buildPage(manifestData) {
     const listEl = faddelem('ul', detailsEl);
 
     try {
-      const cfgResponse = await fetch('../../core/json/' + encodeURIComponent(paramVal) + '.json');
+      const cfgResponse = await fetch('../../core/json/' + encodeURIComponent(mobileParamVal) + '.json');
       if (!cfgResponse.ok) throw new Error('HTTP ' + cfgResponse.status);
 
       const rawConfig = await cfgResponse.json();
