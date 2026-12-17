@@ -264,7 +264,7 @@ function buildObsTableUrl(rawConfig, proj) {
   
   if( studyConfig.study_title ) { qs += '&studytitle=' + studyConfig.study_title; }
 
-  qs += buildObsTableParams(studyConfig);
+  qs += buildObsTableParams( studyConfig );
 
   return OBS_TABLE_URL + qs;
 }
@@ -321,6 +321,7 @@ function renderTiles(umbrellaProject, memberProjects) {
         const resp = await fetch(jsonCheckUrl);
         if (resp.ok) {
           const config = await resp.json();
+          console.log( 'json --> ' + JSON.stringify(config));
           window.location.href = buildObsTableUrl(config, proj);
           return;
         }
