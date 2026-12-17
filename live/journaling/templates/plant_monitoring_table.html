@@ -159,7 +159,7 @@ function buildPage( config ) {
   
 async function gatherResources() {
   // Resolves the optional subfolder path from the folder map in common_functions.js
-  const jsonFolder = typeof getUmbrellaJsonFolder === 'function'
+  const jsonFolder = typeof getJsonFolder === 'function'
     ? getUmbrellaJsonFolder((winurlparams.get('umbrella') || '').trim())
     : '';
 
