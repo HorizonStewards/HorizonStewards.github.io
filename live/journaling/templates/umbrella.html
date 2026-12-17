@@ -198,7 +198,17 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const projectUrl = INAT_SITE_BASE + '/projects/' + encodeURIComponent(proj.slug || proj.id);
+    const generatorBase = '../journaling/templates/plant_monitoring_table.html';
+    const tileParams = new URLSearchParams();
+    tileParams.set('params', String(proj.id));
+    tileParams.set('project_name', proj.title || ('Project ' + proj.id));
+    tileParams.set('study_title', 'Interactions');
+    if (umbrellaParam) {
+      tileParams.set('umbrella', umbrellaParam);
+    }
+
+    const projectUrl = generatorBase + '?' + tileParams.toString();
+
     const tile = faddelem('a', grid, {
       className: 'project-tile',
       href: projectUrl,
