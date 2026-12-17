@@ -252,30 +252,21 @@ function showUnavailableBanner(proj) {
 }
 
 function buildObsTableUrl(rawConfig, proj) {
-  const qs = new URLSearchParams();
+  let  qs = '';
   const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
   const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
 
   let jsonFolder = getJsonFolder(umbrellaParam);
-  const projectId = String(studyConfig.project || proj.id);
-  qs.set('params', jsonFolder + projectId);
-  qs.set('component', 'studies');
+  let projectId  = String(studyConfig.project || proj.id);
+  
+  qs += '?params=' + jsonFolder + projectId;
+  qs += '&component=studies';
+  
+  if( studyConfig.study_title ) { qs += '&studytitle=' + studyConfig.study_title; }
 
-  const obsFields = studyConfig.obs_fields || studyConfig.field_id;
-  if (Array.isArray(obsFields) && obsFields.length > 0) {
-    qs.set('obs_fields', obsFields.join(','));
-  } else if (obsFields !== undefined && obsFields !== null && String(obsFields).trim() !== '') {
-    qs.set('obs_fields', String(obsFields).trim());
-  }
+  qs += buildObsTableParams(studyConfig);
 
-  const subIcons = studyConfig.sub_icons || rawConfig.default_sub_icons || rawConfig.sub_icons;
-  if (Array.isArray(subIcons) && subIcons.length > 0) {
-    qs.set('sub_icons', JSON.stringify(subIcons));
-  } else if (typeof subIcons === 'string' && subIcons.trim() !== '') {
-    qs.set('sub_icons', subIcons.trim());
-  }
-
-  return OBS_TABLE_URL + '?' + qs.toString();
+  return OBS_TABLE_URL + qs;
 }
 
 function renderTiles(umbrellaProject, memberProjects) {
