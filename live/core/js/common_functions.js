@@ -692,6 +692,7 @@ function sortWithNull(arr, ascending = true) {
 
 function buildObsTableParams(config, defaultSubIcons = []) {
     if (!config) {
+        console.log('No config passed to buildObsTableParams');
         return '';
     }
 
