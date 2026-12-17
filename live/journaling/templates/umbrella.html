@@ -274,7 +274,7 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const generatorBase = '../templates/plant_monitoring_table.html';
+    const generatorBase = '../templates/obs_table.html';
     const configParam = jsonFolder + proj.id;
     const jsonCheckUrl = '../../core/json/' + configParam + '.json';
 
