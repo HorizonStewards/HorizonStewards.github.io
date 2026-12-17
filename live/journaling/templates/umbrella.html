@@ -180,6 +180,24 @@ function getUniqueAdmins(project) {
   return list;
 }
 
+async function resolveMemberConfigParam(projId, jsonFolder) {
+  if (!jsonFolder) return String(projId);
+
+  const candidate = jsonFolder + projId;
+  const checkUrl = '../../core/json/' + candidate + '.json';
+
+  try {
+    const resp = await fetch(checkUrl, { method: 'HEAD' });
+    if (resp.ok) {
+      return candidate;
+    }
+  } catch (e) {
+    // Missing file or network issue falls through to default_interactions
+  }
+
+  return jsonFolder + 'default_interactions';
+}
+
 function renderTiles(umbrellaProject, memberProjects) {
   const app = document.getElementById('app');
   app.innerHTML = '';
@@ -200,12 +218,14 @@ function renderTiles(umbrellaProject, memberProjects) {
   sortedProjects.forEach(proj => {
     const generatorBase = '../templates/plant_monitoring_table.html';
     const tileParams = new URLSearchParams();
-    tileParams.set('params', String(proj.id));
+    const configParam = proj._resolvedParam || String(proj.id);
+
+    tileParams.set('params', configParam);
+    if (configParam.endsWith('default_interactions')) {
+      tileParams.set('project', String(proj.id));
+    }
     tileParams.set('project_name', proj.title || ('Project ' + proj.id));
     tileParams.set('study_title', 'Interactions');
-    if (umbrellaParam) {
-      tileParams.set('umbrella', umbrellaParam);
-    }
 
     const projectUrl = generatorBase + '?' + tileParams.toString();
 
@@ -313,6 +333,15 @@ async function initUmbrellaTiles() {
       memberProjects = (membersResp && membersResp.results) || [];
     }
 
+    // 3. Resolve subfolder paths and check for custom <id>.json vs default_interactions
+    const jsonFolder = typeof getJsonFolder === 'function'
+      ? (getJsonFolder(umbrellaParam) || getJsonFolder(String(umbrellaProject.id)))
+      : '';
+
+    await Promise.all(memberProjects.map(async proj => {
+      proj._resolvedParam = await resolveMemberConfigParam(proj.id, jsonFolder);
+    }));
+
     sessionStorage.setItem(cacheKey, JSON.stringify({
       umbrellaProject: umbrellaProject,
       memberProjects: memberProjects
@@ -330,3 +359,4 @@ initUmbrellaTiles();
 
 </body>
 </html>
+
