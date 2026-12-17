@@ -138,6 +138,9 @@
 const urlParams = new URLSearchParams(window.location.search);
 const umbrellaParam = (urlParams.get('project') || '').trim();
 
+const INAT_SITE_BASE = 'https://' + 'www.inaturalist.org';
+const INAT_API_V2    = 'https://' + 'api.inaturalist.org/v2';
+
 const PROJECT_FIELDS =
   '(id:!t,title:!t,slug:!t,header_image_url:!t,icon:!t,' +
   'project_observation_rules:(operand_id:!t,operand_type:!t),' +
@@ -195,7 +198,7 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const projectUrl = 'https://inaturalist.org' + encodeURIComponent(proj.slug || proj.id);
+    const projectUrl = INAT_SITE_BASE + '/projects/' + encodeURIComponent(proj.slug || proj.id);
     const tile = faddelem('a', grid, {
       className: 'project-tile',
       href: projectUrl,
@@ -236,7 +239,7 @@ function renderTiles(umbrellaProject, memberProjects) {
 
       visibleAdmins.forEach(u => {
         const displayName = u.name ? `${u.name} (@${u.login})` : `@${u.login}`;
-        const iconSrc = u.icon_url || 'https://inaturalist.org';
+        const iconSrc = u.icon_url || ('https://' + 'static.inaturalist.org/attachments/users/icons/missing.png');
         faddelem('img', avatarWrap, {
           className: 'admin-avatar',
           src: iconSrc,
@@ -280,7 +283,7 @@ async function initUmbrellaTiles() {
 
   try {
     // 1. Fetch the umbrella project
-    const umbrellaUrl = 'https://inaturalist.org' +
+    const umbrellaUrl = INAT_API_V2 + '/projects/' +
       encodeURIComponent(umbrellaParam) + '?fields=' + PROJECT_FIELDS;
     const umbrellaResp = await apiFetch(umbrellaUrl);
     const umbrellaProject = umbrellaResp && umbrellaResp.results && umbrellaResp.results[0];
@@ -295,7 +298,7 @@ async function initUmbrellaTiles() {
 
     // 2. Batch-fetch all child projects in one v2 call
     if (memberIds.length > 0) {
-      const membersUrl = 'https://inaturalist.org' +
+      const membersUrl = INAT_API_V2 + '/projects?id=' +
         memberIds.join(',') + '&per_page=200&fields=' + PROJECT_FIELDS;
       const membersResp = await apiFetch(membersUrl);
       memberProjects = (membersResp && membersResp.results) || [];
@@ -315,5 +318,6 @@ async function initUmbrellaTiles() {
 
 initUmbrellaTiles();
 </script>
+
 </body>
 </html>
