@@ -66,9 +66,14 @@ const SEX_MAP = {
   '20': 'cannot be determined'
 };
 
-// over cnc
-//const CONST_MAP_CENTER      = '&centerlat=39.125110765542274&centerlng=-84.2456670686007';   
-//const CONST_LS_MAP_EXTENT   = { nelat:39.13893773451089,nelng:-84.2301281663201,swlat:39.112503771727305,swlng:-84.26446044171072 };
+const UMBRELLA_PATHS = { rewild: 'rewild/',    '152539': 'rewild/',
+                         atx:    'atx/',       '310158': 'atx/',
+                         smp:    'smp/',       '174445': 'smp/'   };
+
+function getUmbrellaJsonFolder(umbrellaKey) {
+   const key = (umbrellaKey || '').trim().toLowerCase();
+   return UMBRELLA_PATHS[key] || '';
+}
 
 // over horizon
 const CONST_MAP_CENTER      = '&centerlat=39.133784221824364&centerlng=-84.352573347849';   
