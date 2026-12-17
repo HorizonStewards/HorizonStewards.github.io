@@ -10,22 +10,12 @@
 <link rel="icon" type="image/svg+xml"        href="../../core/assets/plant-icon-96.svg" />
 <link rel="shortcut icon"                    href="../../core/assets/plant-club.ico" />
 <link rel="manifest"                         href="../../core/assets/plant_club.webmanifest" />
-<link rel="stylesheet" type="text/css"       href="../../core/css/journal.css" />
+<link rel="stylesheet" type="text/css"       href="../../core/css/umbrella.css" />
 <title>Umbrella Member Projects</title>
-<style>
-  /*body {
-    margin: 0;
-    padding: 16px;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: #121212;
-    color: #e0e0e0;
-    box-sizing: border-box;
-  }*/
-</style>
 </head>
 <body>
 <script type="text/javascript" src="../../core/js/common_functions.js"></script>
-<script type="text/javascript" src="../../core/js/ConfigManager.js"></script>
+<script type="text/javascript" src="../../core/js/config_manager.js"></script>
 <script type="text/javascript" src="../../core/js/api_fetch.js"></script>
 
 <div id="app"></div>
@@ -37,6 +27,8 @@ const umbrellaParam = (urlParams.get('project') || '').trim();
 const INAT_SITE_BASE = 'https://' + 'www.inaturalist.org';
 const INAT_API_V2    = 'https://' + 'api.inaturalist.org/v2';
 const OBS_TABLE_URL  = '../../studies/obs_table.html';
+
+const configManager = new ConfigManager();
 
 const PROJECT_FIELDS =
   '(id:!t,title:!t,slug:!t,header_image_url:!t,icon:!t,' +
@@ -100,23 +92,15 @@ function showUnavailableBanner(proj) {
   banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-function buildObsTableUrl(rawConfig, proj) {
-  let  qs = '';
-  const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
-  const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
+function buildObsTableUrl(cfg, proj, jsonFolder) {
+  const projectId = String(cfg.project || proj.id);
+  const params = cfg.toUrlParams({
+    params: jsonFolder + projectId,
+    component: 'studies',
+    studytitle: proj.title || ''
+  });
 
-  let jsonFolder = getJsonFolder(umbrellaParam);
-  let projectId  = String(studyConfig.project || proj.id);
-  
-  qs += '?params=' + jsonFolder + projectId;
-  qs += '&component=studies';
-  
-  if( studyConfig.study_title ) { qs += '&studytitle=' + studyConfig.study_title; }
-
-  console.log(' raw2 --> ' + JSON.stringify(rawConfig.configurations[0]));
-  qs += buildObsTableParams( rawConfig.configurations[0] );
-
-  return OBS_TABLE_URL + qs;
+  return OBS_TABLE_URL + '?' + params.toString();
 }
 
 function renderTiles(umbrellaProject, memberProjects) {
@@ -151,11 +135,9 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const projectUrl   = '../../studies/obs_table.html?project=' + encodeURIComponent(proj.id);
-    const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id;
+    const projectUrl   = OBS_TABLE_URL + '?project=' + encodeURIComponent(proj.id);
+    const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id + '.json';
 
-    console.log('json url ' + jsonCheckUrl );
-    
     const tile = faddelem('a', grid, {
       className: 'project-tile',
       href: projectUrl,
@@ -167,21 +149,14 @@ function renderTiles(umbrellaProject, memberProjects) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
 
-      console.log('Fetching JSON:', jsonCheckUrl);
-      const resp = await asyncGetConfiguration(jsonCheckUrl, 'studies', 'Interactions');;
-
-      if (!resp.ok) {
-        console.warn('JSON not found:', resp.status, jsonCheckUrl);
+      try {
+        const cfg = await configManager.load(jsonCheckUrl);
+        const targetUrl = buildObsTableUrl(cfg, proj, jsonFolder);
+        window.location.href = targetUrl;
+      } catch (err) {
+        console.warn('Config not found or invalid:', jsonCheckUrl, err);
         showUnavailableBanner(proj);
-        return;
       }
-
-      const config = await resp.json();
-      const targetUrl = buildObsTableUrl(config, proj);
-      console.log('Navigating to:', targetUrl);
-      console.log('json --> ' + JSON.stringify(config));
-      throw new Error("console");
-      window.location.href = targetUrl;
     });
 
     if (proj.header_image_url) {
@@ -298,5 +273,3 @@ initUmbrellaTiles();
 
 </body>
 </html>
-
-
