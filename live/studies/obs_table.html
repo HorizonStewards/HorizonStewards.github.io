@@ -826,18 +826,8 @@ function setupAPIParams( config ) {
 
 async function gatherResources() {
    let api_base = 'https://' + 'api.inaturalist.org/v2/observations?fields=all';
-   const rawParam = getParams(appState);
-
-   // Resolves the optional subfolder path from the folder map in common_functions.js
-   const jsonFolder = typeof getUmbrellaJsonFolder === 'function'
-      ? getUmbrellaJsonFolder((typeof getUmbrella === 'function' ? getUmbrella(appState) : '') || (winurlparams.get('umbrella') || '').trim())
-      : '';
-
-   const resolvedParam = rawParam.includes('/')
-      ? rawParam
-      : (jsonFolder + rawParam);
-
-   let json_path = json_root + resolvedParam;
+   const cleanParam = getParams(appState).replace(/^\/+/, '');
+   let json_path = json_root + cleanParam;
 
    try {
       const config = await asyncGetConfiguration(json_path, getComponent(appState), getStudyTitle(appState));
