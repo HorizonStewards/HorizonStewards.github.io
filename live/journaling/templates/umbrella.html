@@ -198,7 +198,7 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
-    const generatorBase = '../journaling/templates/plant_monitoring_table.html';
+    const generatorBase = '../templates/plant_monitoring_table.html';
     const tileParams = new URLSearchParams();
     tileParams.set('params', String(proj.id));
     tileParams.set('project_name', proj.title || ('Project ' + proj.id));
