@@ -47,6 +47,7 @@ function readAppState(params) {
       lockannot:      sp.get('lockannot') === 'yes' ? 'yes' : '',
       lockannotval:   sp.get('lockannotval') === 'yes' ? 'yes' : '',
       theme:          (sp.get('theme') || '').trim().toLowerCase(),
+      umbrella:       (sp.get('umbrella') || '').trim(),
       fieldnames:     fieldnames,
       fieldvalues:    fieldvalues
    };
@@ -77,6 +78,7 @@ function getLockShow(state)       { return state.lockshow || ''; }
 function getLockAnnot(state)      { return state.lockannot || ''; }
 function getLockAnnotVal(state)   { return state.lockannotval || ''; }
 function getTheme(state)          { return state.theme || ''; }
+function getUmbrella(state)       { return state.umbrella || ''; }
 function getFieldNames(state)     { return Array.isArray(state.fieldnames) ? state.fieldnames.slice() : []; }
 function getFieldValues(state)    { return Array.isArray(state.fieldvalues) ? state.fieldvalues.slice() : []; }
 
@@ -100,6 +102,7 @@ function setActivityFilter(state, val) { return Object.assign({}, state, { activ
 function setLockShow(state, val)       { return Object.assign({}, state, { lockshow: val }); }
 function setTheme(state, val)          { return Object.assign({}, state, { theme: (val || '').trim().toLowerCase() }); }
 function setObsFields(state, val)      { return Object.assign({}, state, { obs_fields: val }); }
+function setUmbrella(state, val)       { return Object.assign({}, state, { umbrella: (val || '').trim() }); }
 
 // Add or update a single fieldname/fieldvalue filter pair (or pass '' for value to require existence only)
 function setFieldFilter(state, name, value) {
@@ -181,6 +184,7 @@ function buildParameterList(state) {
    if (state.lockannot)      out.set('lockannot', state.lockannot);
    if (state.lockannotval)   out.set('lockannotval', state.lockannotval);
    if (state.theme)          out.set('theme', state.theme);
+   if (state.umbrella)       out.set('umbrella', state.umbrella);
 
    if (state.hide_dash && state.hide_dash !== 'no') out.set('hide_dash', state.hide_dash);
    if (showLs)               out.set('show_ls', showLs);
