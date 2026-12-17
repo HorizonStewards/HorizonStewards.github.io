@@ -253,18 +253,25 @@ function showUnavailableBanner(proj) {
 
 function buildObsTableUrl(rawConfig, proj) {
   const qs = new URLSearchParams();
-  const studyConfig = rawConfig.configurations[0];
-  const jsonFolder = getJsonFolder(umbrellaParam);
+  const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
+  const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
 
-  qs.set('params', jsonFolder + (studyConfig.project || proj.id));
-  qs.set('component', 'studies');
+  let jsonFolder = getJsonFolder(umbrellaParam);
+  const projectId = String(studyConfig.project || proj.id);
+  qs.set('params', jsonFolder + projectId);
 
-  if (studyConfig.obs_fields) {
-    qs.set('obs_fields', studyConfig.obs_fields);
+  const obsFields = studyConfig.obs_fields || studyConfig.field_id;
+  if (Array.isArray(obsFields) && obsFields.length > 0) {
+    qs.set('obs_fields', obsFields.join(','));
+  } else if (obsFields !== undefined && obsFields !== null && String(obsFields).trim() !== '') {
+    qs.set('obs_fields', String(obsFields).trim());
   }
 
-  if (rawConfig.default_sub_icons) {
-    qs.set('sub_icons', JSON.stringify(rawConfig.default_sub_icons));
+  const subIcons = studyConfig.sub_icons || rawConfig.default_sub_icons || rawConfig.sub_icons;
+  if (Array.isArray(subIcons) && subIcons.length > 0) {
+    qs.set('sub_icons', JSON.stringify(subIcons));
+  } else if (typeof subIcons === 'string' && subIcons.trim() !== '') {
+    qs.set('sub_icons', subIcons.trim());
   }
 
   return OBS_TABLE_URL + '?' + qs.toString();
