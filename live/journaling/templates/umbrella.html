@@ -301,12 +301,12 @@ function renderTiles(umbrellaProject, memberProjects) {
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
+    const projectUrl   = '../../studies/obs_table.html?project=' + encodeURIComponent(proj.id);
     const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id + '.json';
-    const fallbackHref = OBS_TABLE_URL + '?project=' + encodeURIComponent(proj.id);
 
     const tile = faddelem('a', grid, {
       className: 'project-tile',
-      href: fallbackHref,
+      href: projectUrl,
       rel: 'noopener noreferrer',
       title: proj.title || ''
     });
