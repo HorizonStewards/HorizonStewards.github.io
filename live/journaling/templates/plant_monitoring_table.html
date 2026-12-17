@@ -18,6 +18,7 @@
 <body>
 <script type="text/javascript" src="../../core/js/common_functions.js"></script>
 <script type="text/javascript" src="../../core/js/obs_store.js"></script>
+<script type="text/javascript" src="../../core/js/config_manager.js"></script>
 
 <div id="embed-workspace" style="display: none;">
   <!-- Three-Step Instructions for Journal Authors -->
@@ -152,17 +153,21 @@ function buildPage( config ) {
     });
   }
 }
-</script>
-<script type="text/javascript" src="../../core/js/ConfigManager.js"></script>
-<script type="text/javascript" src="../../core/js/api_fetch.js"></script>
-<script>
-  
+
 async function gatherResources() {
+  if (!paramConfig || !projectName) {
+    buildPage(null);
+    return;
+  }
+
+  const configManager = new ConfigManager();
   const cleanParam = paramConfig.replace(/^\/+/, '');
-  let json_path = '../../core/json/' + cleanParam;
+  const json_path = cleanParam.endsWith('.json')
+    ? '../../core/json/' + cleanParam
+    : '../../core/json/' + cleanParam + '.json';
 
   try {
-    const config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
+    const config = await configManager.load(json_path);
 
     console.log(' config ' + JSON.stringify(config));
     buildPage(config);
@@ -182,9 +187,6 @@ async function gatherResources() {
 }
 
 gatherResources();
-  
 </script>
 </body>
 </html>
-
-
