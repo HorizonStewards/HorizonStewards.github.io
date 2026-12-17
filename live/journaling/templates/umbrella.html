@@ -20,6 +20,45 @@
     font-weight: 600;
   }
 
+  #status-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #1e241f;
+    border: 1px solid #3c4d3e;
+    color: #d6e4d8;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #status-banner.visible {
+    display: flex;
+  }
+
+  #status-banner a {
+    color: #8bc34a;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  #status-close {
+    background: none;
+    border: none;
+    color: #9e9e9e;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  #status-close:hover {
+    color: #ffffff;
+  }
+
   .umbrella-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -180,22 +219,27 @@ function getUniqueAdmins(project) {
   return list;
 }
 
-async function resolveMemberConfigParam(projId, jsonFolder) {
-  if (!jsonFolder) return String(projId);
+function showUnavailableBanner(proj) {
+  const banner = document.getElementById('status-banner');
+  const textEl = document.getElementById('status-text');
+  if (!banner || !textEl) return;
 
-  const candidate = jsonFolder + projId;
-  const checkUrl = '../../core/json/' + candidate + '.json';
+  const title = proj.title || ('Project #' + proj.id);
+  const inatUrl = INAT_SITE_BASE + '/projects/' + encodeURIComponent(proj.slug || proj.id);
 
-  try {
-    const resp = await fetch(checkUrl, { method: 'HEAD' });
-    if (resp.ok) {
-      return candidate;
-    }
-  } catch (e) {
-    // Missing file or network issue falls through to default_interactions
-  }
+  textEl.innerHTML = '';
+  textEl.appendChild(document.createTextNode(
+    `A custom dashboard isn't configured for "${title}" yet. `
+  ));
+  faddelem('a', textEl, {
+    href: inatUrl,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    textContent: 'View on iNaturalist'
+  });
 
-  return jsonFolder + 'default_interactions';
+  banner.classList.add('visible');
+  banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function renderTiles(umbrellaProject, memberProjects) {
@@ -207,23 +251,35 @@ function renderTiles(umbrellaProject, memberProjects) {
     textContent: umbrellaProject.title || 'Umbrella Member Projects'
   });
 
+  const banner = faddelem('div', app, { id: 'status-banner', role: 'status' });
+  faddelem('span', banner, { id: 'status-text' });
+  const closeBtn = faddelem('button', banner, {
+    id: 'status-close',
+    type: 'button',
+    title: 'Dismiss',
+    textContent: '×'
+  });
+  closeBtn.addEventListener('click', () => banner.classList.remove('visible'));
+
   if (!memberProjects.length) {
     faddelem('p', app, { textContent: 'No member projects found for this umbrella.' });
     return;
   }
+
+  const jsonFolder = typeof getJsonFolder === 'function'
+    ? (getJsonFolder(umbrellaParam) || getJsonFolder(String(umbrellaProject.id)))
+    : '';
 
   const sortedProjects = memberProjects.slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
   const grid = faddelem('div', app, { className: 'umbrella-grid' });
 
   sortedProjects.forEach(proj => {
     const generatorBase = '../templates/plant_monitoring_table.html';
-    const tileParams = new URLSearchParams();
-    const configParam = proj._resolvedParam || String(proj.id);
+    const configParam = jsonFolder + proj.id;
+    const jsonCheckUrl = '../../core/json/' + configParam + '.json';
 
+    const tileParams = new URLSearchParams();
     tileParams.set('params', configParam);
-    if (configParam.endsWith('default_interactions')) {
-      tileParams.set('project', String(proj.id));
-    }
     tileParams.set('project_name', proj.title || ('Project ' + proj.id));
     tileParams.set('study_title', 'Interactions');
 
@@ -234,6 +290,24 @@ function renderTiles(umbrellaProject, memberProjects) {
       href: projectUrl,
       rel: 'noopener noreferrer',
       title: proj.title || ''
+    });
+
+    tile.addEventListener('click', async (e) => {
+      // Allow Ctrl/Cmd-click or middle-click to open in a new tab naturally
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+
+      e.preventDefault();
+      try {
+        const resp = await fetch(jsonCheckUrl, { method: 'HEAD' });
+        if (resp.ok) {
+          window.location.href = projectUrl;
+          return;
+        }
+      } catch (err) {
+        // Network error falls through to banner
+      }
+
+      showUnavailableBanner(proj);
     });
 
     if (proj.header_image_url) {
@@ -333,15 +407,6 @@ async function initUmbrellaTiles() {
       memberProjects = (membersResp && membersResp.results) || [];
     }
 
-    // 3. Resolve subfolder paths and check for custom <id>.json vs default_interactions
-    const jsonFolder = typeof getJsonFolder === 'function'
-      ? (getJsonFolder(umbrellaParam) || getJsonFolder(String(umbrellaProject.id)))
-      : '';
-
-    await Promise.all(memberProjects.map(async proj => {
-      proj._resolvedParam = await resolveMemberConfigParam(proj.id, jsonFolder);
-    }));
-
     sessionStorage.setItem(cacheKey, JSON.stringify({
       umbrellaProject: umbrellaProject,
       memberProjects: memberProjects
@@ -359,4 +424,5 @@ initUmbrellaTiles();
 
 </body>
 </html>
+
 
