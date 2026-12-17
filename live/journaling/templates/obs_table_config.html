@@ -18,6 +18,7 @@
 <body>
 <script type="text/javascript" src="../../core/js/common_functions.js"></script>
 <script type="text/javascript" src="../../core/js/obs_store.js"></script>
+<script type="text/javascript" src="../../core/js/config_manager.js"></script>
 
 <div id="embed-workspace" style="display: none;">
   <!-- 1. Collapsible Instructions for Journal Authors -->
@@ -101,12 +102,15 @@ function populateTaxonDropdown(config, defaultSubIcons = []) {
   allOpt.textContent = '➕ All';
   selectEl.appendChild(allOpt);
 
-  const iconsToUse = (config && config.subIcons && config.subIcons.length > 0) ? config.subIcons : defaultSubIcons;
+  const iconsToUse = (config && config.default_sub_icons && config.default_sub_icons.length > 0)
+    ? config.default_sub_icons
+    : defaultSubIcons;
+
   for (let r = 0; r < iconsToUse.length; r++) {
     const item = iconsToUse[r];
     const opt = document.createElement('option');
-    opt.value = item.taxonId != null ? String(item.taxonId) : '';
-    opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.name || '');
+    opt.value = item.taxon_id != null ? String(item.taxon_id) : '';
+    opt.textContent = (item.icon ? item.icon + ' ' : '') + (item.nm || '');
     selectEl.appendChild(opt);
   }
   if (initialTaxon) { selectEl.value = initialTaxon; }
@@ -262,7 +266,7 @@ function buildPage( config ) {
 
     document.getElementById('preview-mobile').src = mobileUrl;
 
-    const returnPage = 'plant_monitoring_table.html'; 
+    const returnPage = 'plant_monitoring_table.html';
     document.getElementById('save-config-btn').href = returnPage + window.location.search;
   }
 
@@ -284,17 +288,20 @@ function buildPage( config ) {
   updatePreview();
 }
 
-</script>
-<script type="text/javascript"   src="../../core/js/ConfigManager.js"></script>
-<script type="text/javascript"   src="../../core/js/api_fetch.js"></script>
-<script>
-  
 async function gatherResources() {
+  if (!paramConfig || !projectName) {
+    buildPage(null);
+    return;
+  }
+
+  const configManager = new ConfigManager();
   const cleanParam = paramConfig.replace(/^\/+/, '');
-  let json_path = '../../core/json/' + cleanParam;
+  const json_path = cleanParam.endsWith('.json')
+    ? '../../core/json/' + cleanParam
+    : '../../core/json/' + cleanParam + '.json';
 
   try {
-    const config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
+    const config = await configManager.load(json_path);
 
     console.log(' config ' + JSON.stringify(config));
     buildPage(config);
@@ -314,7 +321,7 @@ async function gatherResources() {
 }
 
 gatherResources();
-
 </script>
 </body>
 </html>
+
