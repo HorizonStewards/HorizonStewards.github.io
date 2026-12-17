@@ -304,7 +304,7 @@ function renderTiles(umbrellaProject, memberProjects) {
 
   sortedProjects.forEach(proj => {
     const projectUrl   = '../../studies/obs_table.html?project=' + encodeURIComponent(proj.id);
-    const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id + '.json';
+    const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id;
 
     console.log('json url ' + jsonCheckUrl );
     
