@@ -158,40 +158,19 @@ function buildPage( config ) {
 <script>
   
 async function gatherResources() {
-  const umbrellaParam  = (winurlparams.get('umbrella') || '').trim();
-  const umbrellaFolder = typeof getUmbrellaJsonFolder === 'function'
-    ? getUmbrellaJsonFolder(umbrellaParam)
+  // Resolves the optional subfolder path from the folder map in common_functions.js
+  const jsonFolder = typeof getUmbrellaJsonFolder === 'function'
+    ? getUmbrellaJsonFolder((winurlparams.get('umbrella') || '').trim())
     : '';
 
   const resolvedParam = paramConfig.includes('/')
     ? paramConfig
-    : (umbrellaFolder + paramConfig);
+    : (jsonFolder + paramConfig);
 
   let json_path = '../../core/json/' + resolvedParam;
-  const baseSegment = resolvedParam.split('/').pop().replace(/\.json$/i, '');
 
   try {
-    let config;
-    try {
-      config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
-    } catch (innerErr) {
-      const is404 = innerErr.status === 404 ||
-        (innerErr.message && (innerErr.message.includes('404') || innerErr.message.includes('Unexpected token')));
-
-      if (is404 && /^\d+$/.test(baseSegment)) {
-        const defaultPath = '../../core/json/' + umbrellaFolder + 'default_interactions';
-        config = await asyncGetConfiguration(defaultPath, COMPONENT_STUDIES, studyTitle);
-        config.project = baseSegment;
-        if (config.originalConfig) {
-          config.originalConfig.project = baseSegment;
-        }
-        if (projectName) {
-          config.title = projectName;
-        }
-      } else {
-        throw innerErr;
-      }
-    }
+    const config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
 
     console.log(' config ' + JSON.stringify(config));
     buildPage(config);
