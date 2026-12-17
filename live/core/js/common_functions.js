@@ -714,7 +714,7 @@ function buildObsTableParams(config, defaultSubIcons = []) {
         }
         configParams += '&show=' + encodeURIComponent(subIconsStr);
     }
-
+console.log('config params ' + configParams);
     return configParams;
 }
 
