@@ -304,6 +304,8 @@ function renderTiles(umbrellaProject, memberProjects) {
     const projectUrl   = '../../studies/obs_table.html?project=' + encodeURIComponent(proj.id);
     const jsonCheckUrl = '../../core/json/' + jsonFolder + proj.id + '.json';
 
+    console.log('json url ' + jsonCheckUrl );
+    
     const tile = faddelem('a', grid, {
       className: 'project-tile',
       href: projectUrl,
