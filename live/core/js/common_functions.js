@@ -696,25 +696,28 @@ function buildObsTableParams(config, defaultSubIcons = []) {
         return '';
     }
 
-    let configParams = config.project    ? '&project='     + encodeURIComponent(config.project) : '';
-    configParams    += config.obsFields  ? '&obs_fields='  + encodeURIComponent(config.obsFields) : '';
-    configParams    += config.fieldName  ? '&fieldname='   + encodeURIComponent(config.fieldName) : '';
-    configParams    += config.fieldValue ? '&fieldvalue='  + encodeURIComponent(config.fieldValue) : '';
+    const obsFields = config.obs_fields || config.field_id || '';
+    const fieldName = config.field_name || '';
 
-    const iconsToUse = (config.subIcons && config.subIcons.length > 0)
-        ? config.subIcons
+    let configParams = config.project    ? '&project='     + encodeURIComponent(config.project) : '';
+    configParams    += obsFields         ? '&obs_fields='  + encodeURIComponent(obsFields) : '';
+    configParams    += fieldName         ? '&fieldname='   + encodeURIComponent(fieldName) : '';
+    configParams    += config.field_value ? '&fieldvalue=' + encodeURIComponent(config.field_value) : '';
+
+    const iconsToUse = (config.default_sub_icons && config.default_sub_icons.length > 0)
+        ? config.default_sub_icons
         : defaultSubIcons;
 
     if (iconsToUse && iconsToUse.length > 0) {
         let subIconsStr = '➕:All:';
         for (let r = 0; r < iconsToUse.length; r++) {
             subIconsStr += ',' + iconsToUse[r].icon + ':';
-            subIconsStr += iconsToUse[r].name + ':';
-            subIconsStr += iconsToUse[r].taxonId;
+            subIconsStr += iconsToUse[r].nm + ':';
+            subIconsStr += iconsToUse[r].taxon_id;
         }
         configParams += '&show=' + encodeURIComponent(subIconsStr);
     }
-console.log('config params ' + configParams);
+
     return configParams;
 }
 
