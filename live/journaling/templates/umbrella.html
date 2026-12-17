@@ -100,7 +100,7 @@ function buildObsTableUrl(cfg, proj, jsonFolder) {
     studytitle: proj.title || ''
   });
 
-  return OBS_TABLE_URL + '?' + params.toString();
+  return OBS_TABLE_URL + '?' + params.toString() + buildObsTableParams(cfg);
 }
 
 function renderTiles(umbrellaProject, memberProjects) {
