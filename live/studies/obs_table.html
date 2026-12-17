@@ -827,37 +827,20 @@ function setupAPIParams( config ) {
 async function gatherResources() {
    let api_base = 'https://' + 'api.inaturalist.org/v2/observations?fields=all';
    const rawParam = getParams(appState);
-   const umbrellaParam = (typeof getUmbrella === 'function' ? getUmbrella(appState) : '') || (winurlparams.get('umbrella') || '').trim();
-   const umbrellaFolder = typeof getUmbrellaJsonFolder === 'function'
-      ? getUmbrellaJsonFolder(umbrellaParam)
+
+   // Resolves the optional subfolder path from the folder map in common_functions.js
+   const jsonFolder = typeof getUmbrellaJsonFolder === 'function'
+      ? getUmbrellaJsonFolder((typeof getUmbrella === 'function' ? getUmbrella(appState) : '') || (winurlparams.get('umbrella') || '').trim())
       : '';
 
    const resolvedParam = rawParam.includes('/')
       ? rawParam
-      : (umbrellaFolder + rawParam);
+      : (jsonFolder + rawParam);
 
    let json_path = json_root + resolvedParam;
-   const baseSegment = resolvedParam.split('/').pop().replace(/\.json$/i, '');
 
    try {
-      let config;
-      try {
-         config = await asyncGetConfiguration(json_path, getComponent(appState), getStudyTitle(appState));
-      } catch (innerErr) {
-         const is404 = innerErr.status === 404 ||
-            (innerErr.message && (innerErr.message.includes('404') || innerErr.message.includes('Unexpected token')));
-
-         if (is404 && /^\d+$/.test(baseSegment)) {
-            const defaultPath = json_root + umbrellaFolder + 'default_interactions';
-            config = await asyncGetConfiguration(defaultPath, getComponent(appState), getStudyTitle(appState));
-            config.project = baseSegment;
-            if (config.originalConfig) {
-               config.originalConfig.project = baseSegment;
-            }
-         } else {
-            throw innerErr;
-         }
-      }
+      const config = await asyncGetConfiguration(json_path, getComponent(appState), getStudyTitle(appState));
 
       const api_params = setupAPIParams(config);
       const api_url = api_base + api_params;
