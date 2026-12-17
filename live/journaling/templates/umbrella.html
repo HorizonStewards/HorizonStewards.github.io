@@ -252,6 +252,7 @@ function showUnavailableBanner(proj) {
 }
 
 function buildObsTableUrl(rawConfig, proj) {
+  console.log(' raw --> ' + JSON.stringify(rawConfig));
   let  qs = '';
   const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
   const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
