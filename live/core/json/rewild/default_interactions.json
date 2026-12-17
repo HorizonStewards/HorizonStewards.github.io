@@ -1,9 +1,5 @@
 {
-  "component": "studies",          "title": "Interactions Data Table",
-  "study_title": "Interactions",   "study_desc": "Flora / Fauna interactions matrix.",
-  "field_id": "7623",              "field_name": "plant that the organism was found on",
-  "obs_fields": "7623",
-  "sub_icons": [
+  "default_sub_icons": [
     { "name": "insects", "taxonId": "47158", "icon": "🦟" },
     { "name": "birds", "taxonId": "3", "icon": "🐦" },
     { "name": "amphibians", "taxonId": "20978", "icon": "🐸" },
@@ -15,5 +11,18 @@
     { "name": "butterflies", "taxonId": "47157", "icon": "🦋" },
     { "name": "beetles", "taxonId": "47208", "icon": "🪲" },
     { "name": "bees", "taxonId": "47222", "icon": "🐝" }
+  ],
+  "configs": [
+    {
+      "component": "studies",
+      "project": "",
+      "title": "Interactions Data Table",
+      "study_title": "Interactions",
+      "study_desc": "Flora / Fauna interactions matrix.",
+      "field_id": "7623",
+      "field_name": "plant that the organism was found on",
+      "obs_fields": "7623",
+      "identify_enabled": "yes"
+    }
   ]
 }
