@@ -248,10 +248,9 @@ function buildObsTableUrl(rawConfig, proj) {
   const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
   const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
 
-  // 1. Project ID
-  qs.set('project', String(studyConfig.project || proj.id));
+  const projectId = String(studyConfig.project || proj.id);
+  qs.set('params', projectId);
 
-  // 2. Observation fields (from studyConfig.obs_fields or fallback to studyConfig.field_id)
   const obsFields = studyConfig.obs_fields || studyConfig.field_id;
   if (Array.isArray(obsFields) && obsFields.length > 0) {
     qs.set('obs_fields', obsFields.join(','));
@@ -259,7 +258,6 @@ function buildObsTableUrl(rawConfig, proj) {
     qs.set('obs_fields', String(obsFields).trim());
   }
 
-  // 3. Sub-icons (checks study-level override first, then root default_sub_icons)
   const subIcons = studyConfig.sub_icons || rawConfig.default_sub_icons || rawConfig.sub_icons;
   if (Array.isArray(subIcons) && subIcons.length > 0) {
     qs.set('sub_icons', JSON.stringify(subIcons));
