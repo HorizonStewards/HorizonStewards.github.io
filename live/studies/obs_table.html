@@ -825,11 +825,39 @@ function setupAPIParams( config ) {
 <script>
 
 async function gatherResources() {
-   let api_base  = 'https://api.inaturalist.org/v2/observations?fields=all';
-   let json_path = json_root + getParams(appState);
-    
+   let api_base = 'https://' + 'api.inaturalist.org/v2/observations?fields=all';
+   const rawParam = getParams(appState);
+   const umbrellaParam = (typeof getUmbrella === 'function' ? getUmbrella(appState) : '') || (winurlparams.get('umbrella') || '').trim();
+   const umbrellaFolder = typeof getUmbrellaJsonFolder === 'function'
+      ? getUmbrellaJsonFolder(umbrellaParam)
+      : '';
+
+   const resolvedParam = rawParam.includes('/')
+      ? rawParam
+      : (umbrellaFolder + rawParam);
+
+   let json_path = json_root + resolvedParam;
+   const baseSegment = resolvedParam.split('/').pop().replace(/\.json$/i, '');
+
    try {
-      const config  = await asyncGetConfiguration( json_path, getComponent(appState), getStudyTitle(appState) );
+      let config;
+      try {
+         config = await asyncGetConfiguration(json_path, getComponent(appState), getStudyTitle(appState));
+      } catch (innerErr) {
+         const is404 = innerErr.status === 404 ||
+            (innerErr.message && (innerErr.message.includes('404') || innerErr.message.includes('Unexpected token')));
+
+         if (is404 && /^\d+$/.test(baseSegment)) {
+            const defaultPath = json_root + umbrellaFolder + 'default_interactions';
+            config = await asyncGetConfiguration(defaultPath, getComponent(appState), getStudyTitle(appState));
+            config.project = baseSegment;
+            if (config.originalConfig) {
+               config.originalConfig.project = baseSegment;
+            }
+         } else {
+            throw innerErr;
+         }
+      }
 
       const api_params = setupAPIParams(config);
       const api_url = api_base + api_params;
