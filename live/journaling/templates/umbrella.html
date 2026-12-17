@@ -329,7 +329,7 @@ function renderTiles(umbrellaProject, memberProjects) {
       const config = await resp.json();
       const targetUrl = buildObsTableUrl(config, proj);
       console.log('Navigating to:', targetUrl);
-      throw;
+      throw new Error("console");
       window.location.href = targetUrl;
     });
 
