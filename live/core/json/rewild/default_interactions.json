@@ -1,28 +1,25 @@
-{
-  "default_sub_icons": [
-    { "name": "insects", "taxonId": "47158", "icon": "🦟" },
-    { "name": "birds", "taxonId": "3", "icon": "🐦" },
-    { "name": "amphibians", "taxonId": "20978", "icon": "🐸" },
-    { "name": "reptiles", "taxonId": "26036", "icon": "🐍" },
-    { "name": "spiders", "taxonId": "47118", "icon": "🕷" },
-    { "name": "mammals", "taxonId": "40151", "icon": "🐻" },
-    { "name": "snails", "taxonId": "47115", "icon": "🐌" },
-    { "name": "mushrooms", "taxonId": "47170", "icon": "🍄" },
-    { "name": "butterflies", "taxonId": "47157", "icon": "🦋" },
-    { "name": "beetles", "taxonId": "47208", "icon": "🪲" },
-    { "name": "bees", "taxonId": "47222", "icon": "🐝" }
-  ],
-  "configs": [
+{   
+  "configurations":     
+  [
     {
-      "component": "studies",
-      "project": "",
-      "title": "Interactions Data Table",
-      "study_title": "Interactions",
-      "study_desc": "Flora / Fauna interactions matrix.",
-      "field_id": "7623",
-      "field_name": "plant that the organism was found on",
-      "obs_fields": "7623",
-      "identify_enabled": "yes"
+        "component": "studies",               "title": "iNat Data Curation",  
+        "study_title": "Interactions",        "study_desc": "Flora / Fauna interactions matrix.",         
+        "field_id": "7623",                   "obs_fields": "7623",
+        "field_name": "plant that the organism was found on"
     }
+  ],
+  "default_sub_icons": 
+  [
+              { "nm": "insects",     "taxon_id": "47158", "icon": "🦟" }, 
+              { "nm": "birds",       "taxon_id": "3",     "icon": "🐦" }, 
+              { "nm": "amphibians",  "taxon_id": "20978", "icon": "🐸" }, 
+              { "nm": "reptiles",    "taxon_id": "26036", "icon": "🐍" }, 
+              { "nm": "spiders",     "taxon_id": "47118", "icon": "🕷" }, 
+              { "nm": "mammals",     "taxon_id": "40151", "icon": "🐻" }, 
+              { "nm": "snails",      "taxon_id": "47115", "icon": "🐌" }, 
+              { "nm": "mushrooms",   "taxon_id": "47170", "icon": "🍄" }, 
+              { "nm": "butterflies", "taxon_id": "47157", "icon": "🦋" }, 
+              { "nm": "beetles",     "taxon_id": "47208", "icon": "🪲" },
+              { "nm": "bees",        "taxon_id": "47222", "icon": "🐝" }
   ]
 }
