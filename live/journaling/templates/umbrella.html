@@ -219,7 +219,7 @@ function getUniqueAdmins(project) {
   return list;
 }
 
-function showUnavailableBanner(proj) {
+function showUnavailableBanner(proj, debugInfo) {
   const banner = document.getElementById('status-banner');
   const textEl = document.getElementById('status-text');
   if (!banner || !textEl) return;
@@ -229,7 +229,7 @@ function showUnavailableBanner(proj) {
 
   textEl.innerHTML = '';
   textEl.appendChild(document.createTextNode(
-    `A custom dashboard isn't configured for "${title}" yet. `
+    `Could not load config for "${title}" (${debugInfo}). `
   ));
   faddelem('a', textEl, {
     href: inatUrl,
@@ -314,10 +314,11 @@ function renderTiles(umbrellaProject, memberProjects) {
     });
 
     tile.addEventListener('click', async (e) => {
-      // Allow Ctrl/Cmd-click or middle-click to open in a new tab naturally
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
 
       e.preventDefault();
+      const fullUrl = new URL(jsonCheckUrl, window.location.href).href;
+
       try {
         const resp = await fetch(jsonCheckUrl);
         if (resp.ok) {
@@ -325,11 +326,10 @@ function renderTiles(umbrellaProject, memberProjects) {
           window.location.href = buildObsTableUrl(config, proj);
           return;
         }
+        showUnavailableBanner(proj, `HTTP ${resp.status} at ${fullUrl}`);
       } catch (err) {
-        // Missing or invalid JSON falls through to banner
+        showUnavailableBanner(proj, `${err.message} at ${fullUrl}`);
       }
-
-      showUnavailableBanner(proj);
     });
 
     if (proj.header_image_url) {
