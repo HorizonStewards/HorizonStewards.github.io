@@ -320,7 +320,7 @@ function renderTiles(umbrellaProject, memberProjects) {
       e.preventDefault();
 
       console.log('Fetching JSON:', jsonCheckUrl);
-      const resp = await fetch(jsonCheckUrl);
+      const resp = await asyncGetConfiguration(jsonCheckUrl, COMPONENT_STUDIES, studyTitle);;
 
       if (!resp.ok) {
         console.warn('JSON not found:', resp.status, jsonCheckUrl);
