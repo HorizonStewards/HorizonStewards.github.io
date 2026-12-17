@@ -220,7 +220,7 @@ function getUniqueAdmins(project) {
   return list;
 }
 
-function showUnavailableBanner(proj, debugInfo) {
+function showUnavailableBanner(proj) {
   const banner = document.getElementById('status-banner');
   const textEl = document.getElementById('status-text');
   if (!banner || !textEl) return;
@@ -230,7 +230,7 @@ function showUnavailableBanner(proj, debugInfo) {
 
   textEl.innerHTML = '';
   textEl.appendChild(document.createTextNode(
-    `Could not load config for "${title}" (${debugInfo}). `
+    `A custom table isn't configured for "${title}" yet. `
   ));
   faddelem('a', textEl, {
     href: inatUrl,
@@ -318,8 +318,6 @@ function renderTiles(umbrellaProject, memberProjects) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
 
       e.preventDefault();
-      const fullUrl = new URL(jsonCheckUrl, window.location.href).href;
-
       try {
         const resp = await fetch(jsonCheckUrl);
         if (resp.ok) {
@@ -327,10 +325,11 @@ function renderTiles(umbrellaProject, memberProjects) {
           window.location.href = buildObsTableUrl(config, proj);
           return;
         }
-        showUnavailableBanner(proj, `HTTP ${resp.status} at ${fullUrl}`);
       } catch (err) {
-        showUnavailableBanner(proj, `${err.message} at ${fullUrl}`);
+        console.error('Error loading project config:', err);
       }
+
+      showUnavailableBanner(proj);
     });
 
     if (proj.header_image_url) {
