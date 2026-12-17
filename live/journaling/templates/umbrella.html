@@ -3,6 +3,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="apple-mobile-web-app-title" content="iNat Umbrella Member Projects" />
+<meta name="description" content="iNat Umbrella Member Projects" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../core/assets/plant-icon-192.png" />
+<link rel="icon" type="image/png"            href="../../core/assets/plant-icon-96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml"        href="../../core/assets/plant-icon-96.svg" />
+<link rel="shortcut icon"                    href="../../core/assets/plant-club.ico" />
+<link rel="manifest"                         href="../../core/assets/plant_club.webmanifest" />
+<link rel="stylesheet" type="text/css"       href="../../core/css/journal.css" />
 <title>Umbrella Member Projects</title>
 <style>
   body {
@@ -249,6 +257,7 @@ function buildObsTableUrl(rawConfig, proj) {
   const jsonFolder = getJsonFolder(umbrellaParam);
 
   qs.set('params', jsonFolder + (studyConfig.project || proj.id));
+  qs.set('component', 'studies');
 
   if (studyConfig.obs_fields) {
     qs.set('obs_fields', studyConfig.obs_fields);
