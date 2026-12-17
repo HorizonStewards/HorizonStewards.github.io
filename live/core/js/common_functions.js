@@ -70,6 +70,11 @@ const UMBRELLA_PATHS = { rewild: 'rewild/',    '152539': 'rewild/',
                          atx:    'atx/',       '310158': 'atx/',
                          smp:    'smp/',       '174445': 'smp/'   };
 
+unction getJsonFolder(jsonKey) {
+   const key = (jsonKey || '').trim().toLowerCase();
+   return UMBRELLA_PATHS[key] || '';
+}
+
 // over horizon
 const CONST_MAP_CENTER      = '&centerlat=39.133784221824364&centerlng=-84.352573347849';   
 const CONST_LS_MAP_EXTENT   = { nelat:39.13652110135628,nelng:-84.3476428020592,swlat:39.12904776433699,swlng:-84.35708417779162 }; 
