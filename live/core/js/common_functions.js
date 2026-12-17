@@ -888,3 +888,35 @@ function initAppWithSplash(winurlparams, startCallback) {
         startCallback();
     });
 }
+
+async function gatherResources() {
+  // Resolves the optional subfolder path from the folder map in common_functions.js
+  const jsonFolder = typeof getUmbrellaJsonFolder === 'function'
+    ? getUmbrellaJsonFolder((winurlparams.get('umbrella') || '').trim())
+    : '';
+
+  const resolvedParam = paramConfig.includes('/')
+    ? paramConfig
+    : (jsonFolder + paramConfig);
+
+  let json_path = '../../core/json/' + resolvedParam;
+
+  try {
+    const config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
+
+    console.log(' config ' + JSON.stringify(config));
+    buildPage(config);
+
+  } catch (error) {
+    console.error("An error occurred:", error);
+
+    let displayMsg = error.message;
+    if (error.status === 404 || (error.message && (error.message.includes('404') || error.message.includes('Unexpected token')))) {
+      displayMsg = 'Could not find configuration file: ' + json_path;
+    }
+
+    faddelem('p', document.body, {
+      innerHTML: '<span id="error">⚠️<br><br>' + displayMsg + '</span>'
+    });
+  }
+}
