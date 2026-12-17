@@ -259,6 +259,7 @@ function buildObsTableUrl(rawConfig, proj) {
   let jsonFolder = getJsonFolder(umbrellaParam);
   const projectId = String(studyConfig.project || proj.id);
   qs.set('params', jsonFolder + projectId);
+  qs.set('component', 'studies');
 
   const obsFields = studyConfig.obs_fields || studyConfig.field_id;
   if (Array.isArray(obsFields) && obsFields.length > 0) {
