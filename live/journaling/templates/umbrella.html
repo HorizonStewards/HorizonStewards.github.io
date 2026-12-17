@@ -264,7 +264,7 @@ function buildObsTableUrl(rawConfig, proj) {
   
   if( studyConfig.study_title ) { qs += '&studytitle=' + studyConfig.study_title; }
 
-  console.log(' raw2 --> ' + JSON.stringify(rawConifg.configurations[0]));
+  console.log(' raw2 --> ' + JSON.stringify(rawConfig.configurations[0]));
   qs += buildObsTableParams( rawConfig.configurations[0] );
 
   return OBS_TABLE_URL + qs;
