@@ -47,14 +47,17 @@
 
 <body>
 <script type="text/javascript" src="../../core/js/common_functions.js"></script>
-<script type="text/javascript" src="../../core/js/config_manager.js"></script>
 
 <script>
-async function buildPage(entries) {
+async function buildPage(manifestData) {
   faddelem('h2', document.body, { textContent: 'iNaturalist Journal Templates' });
   faddelem('p', document.body, { textContent: 'Select a project below to view and copy its journal post embed codes:' });
 
-  if (!Array.isArray(entries) || entries.length === 0) {
+  const entries = Array.isArray(manifestData)
+    ? manifestData
+    : (manifestData && (manifestData.list || manifestData.results || manifestData.data)) || [];
+
+  if (entries.length === 0) {
     faddelem('p', document.body, { textContent: 'No journal configurations found in journal_manifest.json.' });
     return;
   }
@@ -64,7 +67,7 @@ async function buildPage(entries) {
   for (const entry of entries) {
     const mobileParamVal = (entry.mobile_params || '').trim();
     const paramVal       = (entry.params || mobileParamVal).trim();
-    const projectName    = (entry.projectName || paramVal || mobileParamVal).trim();
+    const projectName    = (entry.projectName || entry.project_name || paramVal || mobileParamVal).trim();
     const labelText      = entry.label || projectName || paramVal;
 
     if (!mobileParamVal && !paramVal) continue;
@@ -89,8 +92,8 @@ async function buildPage(entries) {
       const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
 
       const hasObservers = configs.some(c => (c.component || '').trim().toLowerCase() === 'observers');
-      const interactionsConfig = configs.find(c => (c.component || '').trim().toLowerCase() === 'studies' &&
-                                                   (c.study_title || '').trim().toLowerCase() === 'interactions');
+      const interactionsConfig = configs.find( c => (c.component || '').trim().toLowerCase() === 'studies' &&
+                                                    (c.study_title || '').trim().toLowerCase() === 'interactions');
 
       let linksAdded = 0;
 
@@ -142,17 +145,23 @@ async function buildPage(entries) {
 }
 
 async function gatherResources() {
-  const manifestManager = new ManifestManager();
-  const json_path = '../../core/json/journal_manifest.json';
+  let json_path = '../../core/json/journal_manifest.json';
 
   try {
-    const entries = await manifestManager.load(json_path);
-    await buildPage(entries);
+    const response = await fetch(json_path);
+    if (!response.ok) {
+      const err = new Error('HTTP ' + response.status);
+      err.status = response.status;
+      throw err;
+    }
+
+    const manifestData = await response.json();
+    await buildPage(manifestData);
   } catch (error) {
     console.error("An error occurred:", error);
 
     let displayMsg = error.message;
-    if (error.message && (error.message.includes('404') || error.message.includes('Unexpected token'))) {
+    if (error.status === 404 || (error.message && (error.message.includes('404') || error.message.includes('Unexpected token')))) {
       displayMsg = 'Could not find configuration file: ' + json_path;
     }
 
@@ -167,5 +176,6 @@ gatherResources();
 </body>
 
 </html>
+
 
 
