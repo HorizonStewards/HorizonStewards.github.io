@@ -313,21 +313,24 @@ function renderTiles(umbrellaProject, memberProjects) {
       title: proj.title || ''
     });
 
-    tile.addEventListener('click', async (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+tile.addEventListener('click', async (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
 
-      e.preventDefault();
-      try {
-        const resp = await fetch(jsonCheckUrl);
-        if (resp.ok) {
-          const config = await resp.json();
-          console.log( 'json --> ' + JSON.stringify(config));
-          window.location.href = buildObsTableUrl(config, proj);
-          return;
-        }
-      } catch (err) {
-        console.error('Error loading project config:', err);
-      }
+  console.log('Fetching JSON:', jsonCheckUrl);
+  const resp = await fetch(jsonCheckUrl);
+
+  if (!resp.ok) {
+    console.warn('JSON not found:', resp.status, jsonCheckUrl);
+    showUnavailableBanner(proj);
+    return;
+  }
+
+  const config = await resp.json();
+  const targetUrl = buildObsTableUrl(config, proj);
+  console.log('Navigating to:', targetUrl);
+  window.location.href = targetUrl;
+});
 
       showUnavailableBanner(proj);
     });
