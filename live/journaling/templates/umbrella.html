@@ -242,6 +242,33 @@ function showUnavailableBanner(proj) {
   banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+function buildObsTableUrl(rawConfig, proj) {
+  const qs = new URLSearchParams();
+  const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
+  const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
+
+  // 1. Project ID
+  qs.set('project', String(studyConfig.project || proj.id));
+
+  // 2. Observation fields (from studyConfig.obs_fields or fallback to studyConfig.field_id)
+  const obsFields = studyConfig.obs_fields || studyConfig.field_id;
+  if (Array.isArray(obsFields) && obsFields.length > 0) {
+    qs.set('obs_fields', obsFields.join(','));
+  } else if (obsFields !== undefined && obsFields !== null && String(obsFields).trim() !== '') {
+    qs.set('obs_fields', String(obsFields).trim());
+  }
+
+  // 3. Sub-icons (checks study-level override first, then root default_sub_icons)
+  const subIcons = studyConfig.sub_icons || rawConfig.default_sub_icons || rawConfig.sub_icons;
+  if (Array.isArray(subIcons) && subIcons.length > 0) {
+    qs.set('sub_icons', JSON.stringify(subIcons));
+  } else if (typeof subIcons === 'string' && subIcons.trim() !== '') {
+    qs.set('sub_icons', subIcons.trim());
+  }
+
+  return OBS_TABLE_URL + '?' + qs.toString();
+}
+
 function renderTiles(umbrellaProject, memberProjects) {
   const app = document.getElementById('app');
   app.innerHTML = '';
@@ -300,7 +327,8 @@ function renderTiles(umbrellaProject, memberProjects) {
       try {
         const resp = await fetch(jsonCheckUrl, { method: 'HEAD' });
         if (resp.ok) {
-          window.location.href = projectUrl;
+          const config = await resp.json();
+          window.location.href = buildObsTableUrl(config, proj);
           return;
         }
       } catch (err) {
