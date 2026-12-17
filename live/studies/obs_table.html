@@ -166,8 +166,8 @@ function buildMenu() {
    }
 
    if (appState.hide_dash === 'no') {
-      const p = appState.params;
-      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), { href: '../admin/umbrella.html' + (p ? '?params=' + encodeURIComponent(p) : '') });
+      const hLink = faddelem('a', faddelem('div', navbar, { id: 'home' }), 
+                    { href: '../admin/umbrella.html' + '?umbrella=' + encodeURIComponent(getUmbrella(appState)) });
       faddelem('span', hLink, { innerHTML: '&#x276E; Back' });
    }
 
