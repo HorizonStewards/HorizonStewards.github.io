@@ -2,7 +2,7 @@
   "configurations":     
   [
     {
-        "component": "studies",               "title": "iNat Data Curation",  
+        "component": "studies",               "project": "186908",   "title": "iNat Data Curation",  
         "study_title": "Interactions",        "study_desc": "Flora / Fauna interactions matrix.",         
         "field_id": "7623",                   "obs_fields": "7623",
         "field_name": "plant that the organism was found on"
