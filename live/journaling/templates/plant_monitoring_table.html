@@ -156,13 +156,45 @@ function buildPage( config ) {
 <script type="text/javascript" src="../../core/js/ConfigManager.js"></script>
 <script type="text/javascript" src="../../core/js/api_fetch.js"></script>
 <script>
+  
 async function gatherResources() {
-  let json_path = '../../core/json/' + paramConfig;
+  const umbrellaParam  = (winurlparams.get('umbrella') || '').trim();
+  const umbrellaFolder = typeof getUmbrellaJsonFolder === 'function'
+    ? getUmbrellaJsonFolder(umbrellaParam)
+    : '';
+
+  const resolvedParam = paramConfig.includes('/')
+    ? paramConfig
+    : (umbrellaFolder + paramConfig);
+
+  let json_path = '../../core/json/' + resolvedParam;
+  const baseSegment = resolvedParam.split('/').pop().replace(/\.json$/i, '');
 
   try {
-      const config  = await asyncGetConfiguration( json_path, COMPONENT_STUDIES, studyTitle );
-      console.log(' config ' + JSON.stringify(config));
-      buildPage(config);
+    let config;
+    try {
+      config = await asyncGetConfiguration(json_path, COMPONENT_STUDIES, studyTitle);
+    } catch (innerErr) {
+      const is404 = innerErr.status === 404 ||
+        (innerErr.message && (innerErr.message.includes('404') || innerErr.message.includes('Unexpected token')));
+
+      if (is404 && /^\d+$/.test(baseSegment)) {
+        const defaultPath = '../../core/json/' + umbrellaFolder + 'default_interactions';
+        config = await asyncGetConfiguration(defaultPath, COMPONENT_STUDIES, studyTitle);
+        config.project = baseSegment;
+        if (config.originalConfig) {
+          config.originalConfig.project = baseSegment;
+        }
+        if (projectName) {
+          config.title = projectName;
+        }
+      } else {
+        throw innerErr;
+      }
+    }
+
+    console.log(' config ' + JSON.stringify(config));
+    buildPage(config);
 
   } catch (error) {
     console.error("An error occurred:", error);
@@ -179,6 +211,7 @@ async function gatherResources() {
 }
 
 gatherResources();
+  
 </script>
 </body>
 </html>
