@@ -248,8 +248,9 @@ function buildObsTableUrl(rawConfig, proj) {
   const configs = Array.isArray(rawConfig.configurations) ? rawConfig.configurations : [];
   const studyConfig = configs.find(c => c && c.component === 'studies') || configs[0] || rawConfig;
 
+  let jsonFolder = getJsonFolder(umbrellaParam);
   const projectId = String(studyConfig.project || proj.id);
-  qs.set('params', projectId);
+  qs.set('params', jsonFolder + projectId);
 
   const obsFields = studyConfig.obs_fields || studyConfig.field_id;
   if (Array.isArray(obsFields) && obsFields.length > 0) {
