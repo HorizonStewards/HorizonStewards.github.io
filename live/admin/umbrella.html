@@ -158,7 +158,7 @@ function renderTiles(umbrellaProject, memberProjects) {
         const targetUrl = buildObsTableUrl(cfg, proj, jsonFolder);
         window.location.href = targetUrl;
       } catch (err) {
-        console.warn('Config not found or invalid:', jsonCheckUrl, err);
+        console.log('Custom table not configured yet:' + jsonCheckUrl);
         showUnavailableBanner(proj);
       }
     });
